@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "description": "Public site for moxml — the serializer engine for XML, JSON, TOML and YAML across Ruby, Python, TypeScript and C.",
+  "description": "Public site for moxml \u2014 the serializer engine for XML, JSON, TOML and YAML across Ruby, Python, TypeScript and C.",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build && node scripts/emit-newsml.mjs",
@@ -15,7 +15,6 @@
     "test:watch": "vitest"
   },
   "dependencies": {
-    "@astrojs/mdx": "^7.0.7",
     "@astrojs/sitemap": "^3.7.4",
     "@astrojs/vue": "^7.0.2",
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",

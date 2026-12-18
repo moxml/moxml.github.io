@@ -1,13 +1,12 @@
 // @ts-check
 import { defineConfig } from 'astro/config';
 import vue from '@astrojs/vue';
-import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
   site: 'https://www.moxml.org',
-  integrations: [vue(), mdx(), sitemap()],
+  integrations: [vue(), sitemap()],
   vite: {
     plugins: [tailwindcss()],
   },
