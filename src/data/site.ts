@@ -13,7 +13,7 @@ export const SITE = {
   githubC: 'https://github.com/moxml/moxml-c',
   rubygems: 'https://rubygems.org/gems/moxml',
   crates: 'https://crates.io/crates/moxml',
-  npm: 'https://www.npmjs.com/package/@lutaml/moxml',
+  npm: 'https://www.npmjs.com/package/moxml',
 } as const;
 
 export const VERSIONS = {
@@ -68,7 +68,7 @@ export const DOCS_NAV: DocsEntry[] = [
   {
     href: '/docs/typescript',
     label: 'TypeScript',
-    blurb: 'The @lutaml/moxml package over the WebAssembly runtime.',
+    blurb: 'The moxml package over the WebAssembly runtime.',
   },
   {
     href: '/docs/python',

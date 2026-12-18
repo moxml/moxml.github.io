@@ -14,7 +14,7 @@ This repo contains **only the website**. The product lives in:
 
 - Ruby gem: `github.com/moxml/moxml-ruby`
 - Rust runtime: `github.com/moxml/moxml-rs`
-- TypeScript runtime: `github.com/moxml/moxml-ts` (`@lutaml/moxml`)
+- TypeScript runtime: `github.com/moxml/moxml-ts` (`moxml`)
 - Conformance suite: `github.com/moxml/moxml-testsuite`
 
 The site is a **curated view** of those repos' documentation. The repos are

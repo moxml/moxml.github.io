@@ -20,7 +20,7 @@ the languages programs live in:
 
 - **Ruby** — the `moxml` gem, built over magnus;
 - **Python** — the pyo3 runtime, in development;
-- **TypeScript** — `@lutaml/moxml` over WebAssembly;
+- **TypeScript** — `moxml` over WebAssembly;
 - **C** — a C library over a stable ABI, on the roadmap.
 
 ## Four formats, one model

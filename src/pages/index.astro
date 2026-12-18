@@ -25,7 +25,7 @@ puts doc.to_xml         # the serialized document`,
   {
     label: 'TypeScript',
     html: await hl(
-      `import { parse } from "@lutaml/moxml";
+      `import { parse } from "moxml";
 
 const doc = await parse('<record id="1042">hello</record>');
 console.log(doc.xpathCount("//record"));  // 1
@@ -103,7 +103,7 @@ const formats = [
 const runtimes = [
   { name: 'Ruby', how: 'magnus', href: '/docs/ruby', note: 'the moxml gem' },
   { name: 'Python', how: 'pyo3', href: '/docs/python', note: 'in development' },
-  { name: 'TypeScript', how: 'WebAssembly', href: '/docs/typescript', note: '@lutaml/moxml' },
+  { name: 'TypeScript', how: 'WebAssembly', href: '/docs/typescript', note: 'moxml' },
   { name: 'C', how: 'C ABI', href: '/docs/c', note: 'on the roadmap' },
 ];
 ---
@@ -338,9 +338,9 @@ println!("{}", doc.to_xml()?);`}</pre>
         </div>
         <div class="install-card reveal" data-d="1">
           <h4>TypeScript — npm</h4>
-          <pre>{`npm install @lutaml/moxml
+          <pre>{`npm install moxml
 
-import { parse } from "@lutaml/moxml";
+import { parse } from "moxml";
 const doc = await parse("<record>hello</record>");
 console.log(doc.toXml());`}</pre>
         </div>
@@ -368,7 +368,7 @@ console.log(doc.toXml());`}</pre>
         XML, JSON, TOML and YAML — one Rust core, one committed answer,
         every runtime.
       </p>
-      <div class="reveal" data-d="2"> <code class="quick">gem install moxml · cargo add moxml · npm install @lutaml/moxml</code>
+      <div class="reveal" data-d="2"> <code class="quick">gem install moxml · cargo add moxml · npm install moxml</code>
       </div>
       <div class="hero-actions reveal" data-d="3" style="justify-content:center"> <a class="btn solid" href={SITE.githubOrg}>GitHub</a> <a class="btn" href="/about">Why “moxml”?</a>
       </div>

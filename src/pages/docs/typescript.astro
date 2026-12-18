@@ -7,18 +7,18 @@ import { SITE, VERSIONS } from '~/data/site';
 
 <BaseLayout
   title="TypeScript — moxml docs"
-  description="The @lutaml/moxml TypeScript package: the moxml model over a WebAssembly runtime, in browsers and Node."
+  description="The moxml TypeScript package: the moxml model over a WebAssembly runtime, in browsers and Node."
 >
   <DocsShell
     crumb="TypeScript"
-    title="TypeScript — @lutaml/moxml"
+    title="TypeScript — moxml"
     lede="The moxml model in TypeScript over the WebAssembly runtime. The same engine and the same committed answers, in browsers and Node."
   >
     <h2>Install</h2>
-    <CodeBlock lang="bash" code={`npm install @lutaml/moxml`} />
+    <CodeBlock lang="bash" code={`npm install moxml`} />
 
     <h2>Parse and serialize</h2>
-    <CodeBlock lang="typescript" title="ts-parse.ts" code={`import { parse } from "@lutaml/moxml";
+    <CodeBlock lang="typescript" title="ts-parse.ts" code={`import { parse } from "moxml";
 
 const doc = await parse('<record id="1042"><name>Ada</name></record>');
 console.log(doc.rootName());          // "record"
