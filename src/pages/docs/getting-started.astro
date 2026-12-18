@@ -1,0 +1,59 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Getting started — moxml docs"
+  description="Install the moxml runtime for Ruby, Rust or TypeScript and serialize your first document; Python and C runtimes are in development."
+>
+  <DocsShell
+    crumb="Getting started"
+    title="Getting started"
+    lede="Pick a runtime, install the package and serialize your first document. The same model answers underneath every runtime."
+  >
+    <h2>Pick a runtime</h2>
+    <table>
+      <tr><th>runtime</th><th>package</th><th>install</th></tr>
+      <tr><td>Ruby (magnus)</td><td><code>moxml</code> v{VERSIONS.gem}</td><td><code>gem install moxml</code></td></tr>
+      <tr><td>Rust</td><td><code>moxml</code> v{VERSIONS.rs}</td><td><code>cargo add moxml</code></td></tr>
+      <tr><td>TypeScript (wasm)</td><td><code>@lutaml/moxml</code> v{VERSIONS.ts}</td><td><code>npm install @lutaml/moxml</code></td></tr>
+      <tr><td>Python (pyo3)</td><td>in development</td><td><a href="/docs/python">guide</a></td></tr>
+      <tr><td>C (C ABI)</td><td>roadmap</td><td><a href="/docs/c">guide</a></td></tr>
+    </table>
+
+    <h2>Ruby</h2>
+    <CodeBlock lang="ruby" title="first-parse.rb" code={`require "moxml"
+
+ctx = Moxml.new(:leptris)
+doc = ctx.parse('<record id="1042"><name>Ada</name></record>')
+
+puts doc.at_xpath("//record").text   # => "Ada"
+puts doc.to_xml`} />
+
+    <h2>Rust</h2>
+    <CodeBlock lang="rust" title="first_parse.rs" code={`use moxml::document::Document;
+
+fn main() -> Result<(), moxml::Error> {
+    let doc = Document::parse(b"<record id=\\"1042\\">Ada</record>")?;
+    println!("{}", doc.to_xml()?);
+    Ok(())
+}`} />
+
+    <h2>TypeScript</h2>
+    <CodeBlock lang="typescript" title="first-parse.ts" code={`import { parse } from "@lutaml/moxml";
+
+const doc = await parse('<record id="1042">Ada</record>');
+console.log(doc.xpathCount("//record")); // 1
+console.log(doc.toXml());`} />
+
+    <h2>What comes next</h2>
+    <ul>
+      <li><a href="/docs/formats">Formats</a> — XML, JSON, TOML and YAML over one model.</li>
+      <li><a href="/docs/architecture">Architecture</a> — the engine, the model, and the runtimes.</li>
+      <li><a href="/docs/conformance">Conformance</a> — the shared dataset that pins them together.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

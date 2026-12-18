@@ -1,0 +1,48 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="TypeScript — moxml docs"
+  description="The @lutaml/moxml TypeScript package: the moxml model over a WebAssembly runtime, in browsers and Node."
+>
+  <DocsShell
+    crumb="TypeScript"
+    title="TypeScript — @lutaml/moxml"
+    lede="The moxml model in TypeScript over the WebAssembly runtime. The same engine and the same committed answers, in browsers and Node."
+  >
+    <h2>Install</h2>
+    <CodeBlock lang="bash" code={`npm install @lutaml/moxml`} />
+
+    <h2>Parse and serialize</h2>
+    <CodeBlock lang="typescript" title="ts-parse.ts" code={`import { parse } from "@lutaml/moxml";
+
+const doc = await parse('<record id="1042"><name>Ada</name></record>');
+console.log(doc.rootName());          // "record"
+console.log(doc.xpathCount("//record")); // 1
+console.log(doc.toXml());`} />
+
+    <h2>What the package exposes</h2>
+    <ul>
+      <li><code>parse(xml)</code> — returns a <code>Document</code> over the model.</li>
+      <li><code>Document</code> — <code>root()</code>, <code>rootName()</code>, <code>xpath()</code>, <code>xpathCount()</code>, <code>elementRows()</code>, <code>toXml()</code>.</li>
+      <li>The harmonization faces mirrored from the Rust implementation.</li>
+    </ul>
+
+    <h2>The runtime</h2>
+    <p>
+      The WebAssembly runtime is the same engine everywhere — no
+      browser-versus-Node divergence. TypeScript is a binding over the
+      engine, not a second implementation of the model.
+    </p>
+
+    <h2>Release and source</h2>
+    <ul>
+      <li>Current release: <strong>v{VERSIONS.ts}</strong> on <a href={SITE.npm}>npm</a>.</li>
+      <li>Source and acceptance tests: <a href={SITE.githubTs}>moxml-ts</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

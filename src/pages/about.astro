@@ -1,0 +1,88 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import Logo from '~/components/Logo.astro';
+---
+
+<BaseLayout
+  title="About — moxml"
+  description="moxml is the serializer engine for XML, JSON, TOML and YAML — four strokes, one M, one committed answer across Ruby, Python, TypeScript and C."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">About</p>
+      <h1 class="sec-title">Why <em>moxml</em>?</h1>
+      <p class="sec-lede">
+        Four serialization formats, one engine, one committed answer.
+      </p>
+    </div>
+  </section>
+
+  <div class="prose">
+    <div style="text-align:center; margin: 1rem 0 0">
+      <Logo variant="full" size={420} alt="the moxml mark — four strokes, one M" />
+    </div>
+    <p class="medallion-caption">four strokes, one M — XML · JSON · TOML · YAML</p>
+
+    <h2>The mark</h2>
+    <p>
+      The moxml mark is <strong>four strokes, one M</strong>. Each stroke is a
+      serialization format in its own permanent colour: <strong>XML</strong>
+      in vermilion, <strong>JSON</strong> in amber, <strong>TOML</strong> in
+      iris, <strong>YAML</strong> in teal. Together they draw a single <strong>M</strong> — the letter of the name, and the engine that carries
+      all four formats through one model.
+    </p>
+    <p>
+      Where the strokes meet sits a paper-coloured node: the engine itself.
+      Every format passes through the same committed answer. The strokes sit
+      on a rounded chip tile so the mark keeps its silhouette at favicon size
+      and on any page background, in light and dark palettes alike.
+    </p>
+
+    <hr class="asterism" />
+
+    <h2>The name</h2>
+    <p> <strong>moxml</strong> began as the XML processing model: the single
+      committed answer to every semantic question behind a Ruby XML facade —
+      node identity, document order, namespaces, XPath 1.0 result semantics,
+      serialization, canonicalization, validation. It has grown into the
+      serializer engine for <strong>XML, JSON, TOML and YAML</strong>, with a
+      Rust core and runtimes for Ruby, Python, TypeScript and C.
+    </p>
+    <p>
+      The name stayed because the idea stayed: <em>which engine is running is
+      a deployment decision, never an API decision.</em>
+    </p>
+
+    <hr class="asterism" />
+
+    <h2>What the engine promises</h2>
+    <p> <strong>One committed answer.</strong> moxml owns the answer to every
+      semantic question — not each runtime, not each engine. The processing
+      model is written down normatively and pinned as executable
+      expectations; equivalence is to the model, not merely adapter to
+      adapter. Two engines can agree and both be wrong; the model is what
+      settles it.
+    </p>
+    <p> <strong>Loud, never silent.</strong> Where an engine cannot deliver a
+      capability, the runtime raises a named error instead of returning a
+      different answer. Where engines genuinely diverge, the divergence is
+      registered and pinned — an undocumented difference is a bug.
+    </p>
+    <p> <strong>Every runtime, one behaviour.</strong> The engine is Rust;
+      bindings carry the same model to Ruby (magnus), Python (pyo3),
+      TypeScript (WebAssembly), and C. A program written against one runtime
+      produces the same observable outcome on every other.
+    </p>
+
+    <hr class="asterism" />
+
+    <h2>Using the mark</h2>
+    <ul>
+      <li>The <strong>icon</strong> is the everyday mark — masthead, favicon, footer, hero medallion.</li>
+      <li>The <strong>full</strong> logo appears only where the mark itself is being explained — this page, and the homepage’s mark section.</li>
+      <li>Always use the light and dark variants with their own background; never recolour the four format strokes.</li>
+    </ul>
+    <p> <a href="/docs">Read the docs&nbsp;→</a> · <a href="/changelog">The changelog&nbsp;→</a>
+    </p>
+  </div>
+</BaseLayout>

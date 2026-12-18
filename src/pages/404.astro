@@ -1,0 +1,20 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import Logo from '~/components/Logo.astro';
+---
+
+<BaseLayout title="Not found — moxml" description="This page is not part of the moxml model.">
+  <section class="sec" style="padding:6rem 0">
+    <div class="wrap" style="text-align:center">
+      <div class="orbit" style="display:inline-block">
+        <Logo size={90} alt="moxml" />
+      </div>
+      <h1 class="sec-title" style="margin-top:1.6rem">This page isn’t in the model</h1>
+      <p class="sec-lede" style="margin:0 auto 2rem">
+        Nothing answers here. Try the front page, or the docs.
+      </p>
+      <div class="hero-actions" style="justify-content:center"> <a class="btn solid" href="/">Home</a> <a class="btn" href="/docs">Docs</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

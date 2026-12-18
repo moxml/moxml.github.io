@@ -1,0 +1,45 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+---
+
+<BaseLayout
+  title="C — moxml docs"
+  description="The moxml C library: a stable C ABI over the same Rust engine and model. On the roadmap."
+>
+  <DocsShell
+    crumb="C"
+    title="C — the C library"
+    lede="A C library exposes the same engine and the same model over a stable C ABI. It is on the roadmap."
+  >
+    <h2>Status</h2>
+    <p> <span class="pill periwinkle">roadmap</span> The C library will bind
+      the engine through a stable <strong>C ABI</strong>, giving C programs
+      the same serializer engine and the same committed answers as the
+      language runtimes. No header or package is published yet.
+    </p>
+
+    <h2>What it will be</h2>
+    <ul>
+      <li>One stable ABI over the Rust engine.</li>
+      <li>The same processing model — not a C-specific dialect.</li>
+      <li>XML, JSON, TOML and YAML over one document model.</li>
+      <li>The natural substrate for other language runtimes.</li>
+    </ul>
+
+    <h2>Why a C library</h2>
+    <p>
+      A C ABI is the widest interoperation boundary available: every language
+      that speaks C can bind it, and systems code can embed it without a
+      runtime. The C library makes the engine reachable from the whole of
+      that surface.
+    </p>
+
+    <h2>Follow along</h2>
+    <ul>
+      <li><a href="/docs/architecture">Architecture</a> — the engine, the model, and the runtimes.</li>
+      <li><a href="/docs/conformance">Conformance</a> — the shared executable contract.</li>
+      <li><a href="/changelog">Changelog</a> — releases as they ship.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

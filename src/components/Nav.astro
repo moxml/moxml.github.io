@@ -1,0 +1,49 @@
+---
+import Logo from './Logo.astro';
+import ThemeToggle from './ThemeToggle.astro';
+import { NAV, SITE } from '~/data/site';
+
+const current = Astro.url.pathname;
+const isActive = (href: string) =>
+  href === '/' ? current === '/' : current.startsWith(href);
+---
+
+<header class="masthead">
+  <div class="wrap">
+    <Logo size={30} alt="moxml — four strokes, one M" /> <a class="wordmark" href="/">MOXML</a>
+    <button
+      type="button"
+      class="nav-toggle"
+      aria-label="Toggle navigation menu"
+      aria-expanded="false"
+      aria-controls="site-nav"
+      data-nav-toggle
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+        <line x1="4" y1="7" x2="20" y2="7"></line>
+        <line x1="4" y1="12" x2="20" y2="12"></line>
+        <line x1="4" y1="17" x2="20" y2="17"></line>
+      </svg>
+    </button>
+    <nav id="site-nav" aria-label="Main">
+      {NAV.map((item) => ( <a
+          href={item.href}
+          class={item.href === '/docs' || item.href === '/about' ? '' : 'nav-extra'}
+          aria-current={isActive(item.href) ? 'page' : undefined}
+        >
+          {item.label}
+        </a>
+      ))} <a href={SITE.githubOrg} class="nav-gh">GitHub</a>
+      <ThemeToggle />
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector('.masthead');
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  toggle?.addEventListener('click', () => {
+    const open = header?.classList.toggle('nav-open') ?? false;
+    toggle.setAttribute('aria-expanded', String(open));
+  });
+</script>

@@ -1,0 +1,57 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import { SITE } from '~/data/site';
+---
+
+<BaseLayout
+  title="Conformance — moxml docs"
+  description="The moxml processing model and the shared conformance dataset: 177 cases across seven families, driven row for row by every runtime."
+>
+  <DocsShell
+    crumb="Conformance"
+    title="The shared executable contract"
+    lede="One model, pinned as data. The conformance dataset drives every runtime row for row — a mismatch on any row is a model finding, not a dialect difference."
+  >
+    <h2>The processing model</h2>
+    <p>
+      The normative contract is the moxml processing model in <a href={`${SITE.githubRuby}/blob/main/docs/_references/processing-model.adoc`}>the moxml repository</a>,
+      pinned as executable expectations in the consistency suite. It is
+      living and versioned — the authority of the model document is what is
+      fixed, not its contents.
+    </p>
+
+    <h2>The dataset</h2>
+    <p>
+      The conformance dataset (schema 5) is those answers as data: <strong>177
+      cases across seven families</strong>.
+    </p>
+    <table>
+      <tr><th>family</th><th>cases</th><th>facade face</th></tr>
+      <tr><td><code>builtin_lexical</code></td><td>81</td><td>builtin lexical validation</td></tr>
+      <tr><td><code>xsd_regex_translation</code></td><td>21</td><td>XSD regex translation</td></tr>
+      <tr><td><code>schema_wildcards</code></td><td>24</td><td>wildcard coverage and exclusion</td></tr>
+      <tr><td><code>entity_registry</code></td><td>11</td><td>entity declaration and registry</td></tr>
+      <tr><td><code>serialization</code></td><td>20</td><td>parse and serialize</td></tr>
+      <tr><td><code>c14n</code></td><td>14</td><td>canonicalization</td></tr>
+      <tr><td><code>xsd_structural</code></td><td>6</td><td>structural schema validation</td></tr>
+    </table>
+
+    <h2>The one-directional contract</h2>
+    <p>
+      The model’s degradation is one-directional: an engine that cannot
+      evaluate a construct stays silent (under-report); it never produces a
+      different answer. The suite pins that too — &ldquo;answered wrong&rdquo;
+      and &ldquo;answered differently per engine&rdquo; are both failures.
+      Equivalence is to the model, not merely engine to engine.
+    </p>
+
+    <h2>Runners</h2>
+    <ul>
+      <li>The Ruby runner: <a href={SITE.githubTestsuite}>moxml-testsuite</a>.</li>
+      <li>The cross-language runners mirror the rows per implementation
+        (<a href={SITE.githubRs}>Rust</a>, <a href={SITE.githubTs}>TypeScript</a>).</li>
+      <li>Known engine differences are recorded in the <a href={`${SITE.githubRuby}/blob/main/docs/_pages/divergences.adoc`}>divergence register</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

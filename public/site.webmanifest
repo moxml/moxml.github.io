@@ -1,0 +1,15 @@
+{
+  "name": "moxml",
+  "short_name": "moxml",
+  "description": "The serializer engine for XML, JSON, TOML and YAML — one Rust engine, every runtime.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fbf9f4",
+  "theme_color": "#1a1820",
+  "icons": [
+    { "src": "/web-app-manifest-light-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/web-app-manifest-light-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/web-app-manifest-dark-192x192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/web-app-manifest-dark-512x512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

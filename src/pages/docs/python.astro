@@ -1,0 +1,46 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+---
+
+<BaseLayout
+  title="Python — moxml docs"
+  description="The moxml Python runtime: the same Rust engine and the same model, bound through pyo3. In development."
+>
+  <DocsShell
+    crumb="Python"
+    title="Python — the pyo3 runtime"
+    lede="The Python runtime binds the same Rust engine and the same model through pyo3. It is in development; no package is published yet."
+  >
+    <h2>Status</h2>
+    <p> <span class="pill">in development</span> The Python runtime is being
+      built on <strong>pyo3</strong> as a binding of the same engine and the
+      same processing model as the Ruby, TypeScript and C runtimes. There is
+      no PyPI package yet — when it ships, it will carry the same committed
+      answers as every other runtime.
+    </p>
+
+    <h2>What it will be</h2>
+    <ul>
+      <li>The serializer engine for XML, JSON, TOML and YAML, from Python.</li>
+      <li>The same model — node identity, document order, namespaces, result
+        semantics, serialization shapes, errors — not a Python-specific dialect.</li>
+      <li>Conformance-checked against the shared dataset row for row.</li>
+    </ul>
+
+    <h2>Target surface</h2>
+    <CodeBlock lang="python" title="python-parse.py (target surface)" code={`from moxml import parse
+
+doc = parse('<record id="1042"><name>Ada</name></record>')
+print(doc.xpath("//record"))
+print(doc.to_xml())`} />
+
+    <h2>Follow along</h2>
+    <ul>
+      <li><a href="/docs/architecture">Architecture</a> — how the runtimes bind the engine.</li>
+      <li><a href="/docs/conformance">Conformance</a> — the dataset every runtime is measured against.</li>
+      <li><a href="/changelog">Changelog</a> — releases as they ship.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

@@ -1,0 +1,61 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Ruby — moxml docs"
+  description="The moxml Ruby gem: the XML processing model for Ruby over multiple XML engines, with leptris as the primary adapter."
+>
+  <DocsShell
+    crumb="Ruby"
+    title="Ruby — the moxml gem"
+    lede="The moxml gem exposes the processing model through one unified API over multiple XML engines. leptris is the primary adapter."
+  >
+    <h2>Install</h2>
+    <CodeBlock lang="bash" code={`gem install moxml`} />
+
+    <h2>Parse and query</h2>
+    <CodeBlock lang="ruby" title="ruby-parse.rb" code={`require "moxml"
+
+ctx = Moxml.new(:leptris)
+doc = ctx.parse('<record id="1042"><name>Ada</name></record>')
+
+record = doc.at_xpath("//record")
+puts record.text          # => "Ada"
+puts doc.to_xml`} />
+
+    <h2>Adapters</h2>
+    <p>
+      moxml declares no runtime gem dependencies: you bundle the adapter gem
+      you want. The same program runs against each adapter, and the
+      consistency suite keeps the answers aligned.
+    </p>
+    <table>
+      <tr><th>adapter</th><th>status</th></tr>
+      <tr><td><code>:leptris</code></td><td>Primary adapter; enforces its binding version floor at load time.</td></tr>
+      <tr><td><code>:nokogiri</code></td><td>Supported.</td></tr>
+      <tr><td><code>:rexml</code></td><td>Supported — pure Ruby, always available.</td></tr>
+      <tr><td><code>:ox</code> · <code>:oga</code> · <code>:libxml</code></td><td>Deprecated adapter paths.</td></tr>
+    </table>
+
+    <h2>XPath</h2>
+    <p>
+      XPath 1.0 over the model: axes, predicates, functions and variables,
+      with node-set comparison semantics pinned to the specification. Where
+      an engine falls back to the Ruby XPath engine, it answers the same
+      way as a native engine.
+    </p>
+    <CodeBlock lang="ruby" code={`doc.xpath("//record[@id='1042']")
+doc.xpath("//dc:title", "dc" => "http://purl.org/dc/elements/1.1/")`} />
+
+    <h2>The model, the divergence register, the suite</h2>
+    <ul>
+      <li>The normative <a href={`${SITE.githubRuby}/blob/main/docs/_references/processing-model.adoc`}>processing model</a>.</li>
+      <li>The <a href={`${SITE.githubRuby}/blob/main/docs/_pages/divergences.adoc`}>divergence register</a> — every known engine difference, pinned.</li>
+      <li>Current release: <strong>v{VERSIONS.gem}</strong> on <a href={SITE.rubygems}>RubyGems</a>; source at <a href={SITE.githubRuby}>moxml/moxml</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

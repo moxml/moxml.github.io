@@ -1,0 +1,73 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+---
+
+<BaseLayout
+  title="Architecture — moxml docs"
+  description="The moxml architecture: one Rust engine, one shared processing model, and runtime bindings for Ruby (magnus), Python (pyo3), TypeScript (WebAssembly) and C."
+>
+  <DocsShell
+    crumb="Architecture"
+    title="One engine, one model, every runtime"
+    lede="moxml separates what parses and evaluates from what owns the answer. The engine is Rust; the model is the contract; the runtimes are bindings of the same two."
+  >
+    <h2>The layers</h2>
+    <table>
+      <tr><th>layer</th><th>owns</th><th>face</th></tr>
+      <tr><td><strong>Engine</strong></td><td>Parse, evaluate, serialize — the work over the input.</td><td>Rust engine, one per format</td></tr>
+      <tr><td><strong>Model + harmonization</strong></td><td>One committed answer to every semantic question: identity, order, namespaces, result semantics, serialization shapes, validation, errors.</td><td>moxml processing model</td></tr>
+      <tr><td><strong>Runtime binding</strong></td><td>The same model in the language your program lives in.</td><td>Ruby · Python · TypeScript · C</td></tr>
+    </table>
+
+    <h2>The engine</h2>
+    <p>
+      The engine is a <strong>Rust</strong> core. It does the work — parsing,
+      querying, serialization, canonicalization, validation — and the model
+      decides what every observable result means. Which engine runs is a
+      deployment decision, never an API decision.
+    </p>
+
+    <h2>The model is the contract</h2>
+    <p>
+      Every semantic question the engine can be asked has one committed
+      answer, written down normatively and pinned as executable expectations:
+    </p>
+    <ul>
+      <li>node kinds, node identity and document order;</li>
+      <li>name and namespace resolution;</li>
+      <li>XPath 1.0 result semantics;</li>
+      <li>serialization, canonicalization and digest shapes;</li>
+      <li>validation semantics and structured error rows;</li>
+      <li>the error taxonomy — loud degradation, never silent divergence.</li>
+    </ul>
+    <p>
+      The model is <strong>living and versioned</strong> — its authority is
+      what is fixed, not its contents. When the model evolves, the change is
+      made in the model first and every runtime converges to it.
+    </p>
+
+    <h2>The runtimes</h2>
+    <ul>
+      <li><strong>Ruby</strong> — the <code>moxml</code> gem, built over <strong>magnus</strong>.</li>
+      <li><strong>Python</strong> — in development, built over <strong>pyo3</strong>.</li>
+      <li><strong>TypeScript</strong> — <code>@lutaml/moxml</code>, compiled to <strong>WebAssembly</strong>.</li>
+      <li><strong>C</strong> — the C library, a stable C ABI over the engine.</li>
+    </ul>
+
+    <h2>The formats</h2>
+    <p>
+      XML, JSON, TOML and YAML all land on the same engine and the same
+      model. A format is a syntax — never a second dialect. Read <a href="/docs/formats">the formats guide</a> for the four.
+    </p>
+
+    <h2>Conformance is the guarantee</h2>
+    <p>
+      Three implementations of a model drift within a year unless the model
+      is executable. The shared conformance dataset is that executable
+      contract: identical fixtures and expected answers run against every
+      runtime, and a mismatch on any row is a model finding, not a dialect
+      difference. See <a href="/docs/conformance">Conformance</a>.
+    </p>
+  </DocsShell>
+</BaseLayout>

@@ -1,0 +1,5 @@
+id: moxml
+name: Moxml
+base: https://www.moxml.org
+contentDir: src/content/blog
+outDir: dist/news-data

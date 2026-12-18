@@ -1,0 +1,37 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '~/components/BaseLayout.astro';
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+---
+
+<BaseLayout
+  title="Blog — moxml"
+  description="Releases, engineering stories, and the honest benchmark ledger — from the moxml team."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Blog</p>
+      <h1 class="sec-title">Notes from <em>the engine</em></h1>
+      <p class="sec-lede">
+        Releases, engineering notes, and the model’s committed answers — written down as they ship.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:3rem">
+    <div class="wrap">
+      <div class="card-grid">
+        {posts.map((post) => ( <a class="card" href={`/blog/${post.id}/`}> <span class="card-tag">
+              {post.data.pubDate.toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+            </span>
+            <h3>{post.data.title} <span class="arrow">→</span></h3>
+            <p>{post.data.description}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

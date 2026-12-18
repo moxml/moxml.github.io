@@ -1,0 +1,52 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Changelog — moxml"
+  description="Releases of moxml across the Ruby gem, the Rust crate, the TypeScript package and the shared conformance suite."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Changelog</p>
+      <h1 class="sec-title">The engine, <em>released</em></h1>
+      <p class="sec-lede">
+        The runtimes release on their own cadence, in lockstep when a binding
+        rides an engine release. This page carries the headlines; the
+        repositories carry the full history.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding-top:3rem">
+    <div class="wrap prose" style="max-width:60rem">
+      <h2>moxml gem <span class="pill">v{VERSIONS.gem}</span></h2>
+      <p> <span class="pill periwinkle">{VERSIONS.gemDate}</span> — the Ruby
+        runtime of the moxml model. The <code>moxml</code> gem exposes the
+        processing model through a unified API over multiple XML engines; <code>leptris</code> is the primary adapter and carries a version
+        floor that the adapter enforces at load time. Full release notes: <a href={`${SITE.githubRuby}/releases`}>GitHub releases</a>.
+      </p>
+
+      <h2>moxml Rust crate <span class="pill">v{VERSIONS.rs}</span></h2>
+      <p> <span class="pill sage">{VERSIONS.rsDate}</span> — the Rust runtime:
+        the document API, the harmonization faces and the conformance rows
+        mirrored from the model. Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
+      </p>
+
+      <h2>@lutaml/moxml <span class="pill">v{VERSIONS.ts}</span></h2>
+      <p> <span class="pill sage">{VERSIONS.tsDate}</span> — the TypeScript
+        runtime over WebAssembly. Published on <a href={SITE.npm}>npm</a>; canonical source at <a href={SITE.githubTs}>moxml-ts</a>.
+      </p>
+
+      <h2>Conformance suite <span class="pill">schema 5</span></h2>
+      <p>
+        The shared dataset — 177 cases across seven families — drives every
+        runtime row for row. Provenance and runner: <a href={SITE.githubTestsuite}>moxml-testsuite</a>.
+      </p>
+
+      <p style="margin-top:2.4rem"> <a href="/docs/conformance">The conformance model&nbsp;→</a> · <a href="/blog">From the blog&nbsp;→</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

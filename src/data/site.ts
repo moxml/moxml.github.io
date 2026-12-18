@@ -1,0 +1,86 @@
+export const SITE = {
+  name: 'moxml',
+  title: 'moxml — the serializer engine for XML, JSON, TOML and YAML',
+  description:
+    'moxml is the serializer engine for XML, JSON, TOML and YAML: one Rust engine with runtimes for Ruby, Python, TypeScript and C.',
+  url: 'https://www.moxml.org',
+  githubOrg: 'https://github.com/moxml',
+  githubRuby: 'https://github.com/moxml/moxml',
+  githubRs: 'https://github.com/moxml/moxml-rs',
+  githubTs: 'https://github.com/lutaml/moxml-ts',
+  githubTestsuite: 'https://github.com/lutaml/moxml-testsuite',
+  rubygems: 'https://rubygems.org/gems/moxml',
+  crates: 'https://crates.io/crates/moxml',
+  npm: 'https://www.npmjs.com/package/@lutaml/moxml',
+} as const;
+
+export const VERSIONS = {
+  gem: '0.6.57',
+  gemDate: '2026-12-18',
+  rs: '0.1.9',
+  rsDate: '2026-12-16',
+  ts: '0.1.8',
+  tsDate: '2026-11-23',
+} as const;
+
+export interface NavEntry {
+  href: string;
+  label: string;
+}
+
+export const NAV: NavEntry[] = [
+  { href: '/', label: 'Home' },
+  { href: '/docs', label: 'Docs' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/changelog', label: 'Changelog' },
+  { href: '/about', label: 'About' },
+];
+
+export interface DocsEntry {
+  href: string;
+  label: string;
+  blurb: string;
+}
+
+export const DOCS_NAV: DocsEntry[] = [
+  {
+    href: '/docs/getting-started',
+    label: 'Getting started',
+    blurb: 'Install a runtime and serialize your first document.',
+  },
+  {
+    href: '/docs/formats',
+    label: 'Formats',
+    blurb: 'XML, JSON, TOML and YAML — one engine, one model, four syntaxes.',
+  },
+  {
+    href: '/docs/architecture',
+    label: 'Architecture',
+    blurb: 'The Rust engine, the shared model, and the runtimes that bind them.',
+  },
+  {
+    href: '/docs/ruby',
+    label: 'Ruby',
+    blurb: 'The moxml gem — the XML processing model for Ruby.',
+  },
+  {
+    href: '/docs/typescript',
+    label: 'TypeScript',
+    blurb: 'The @lutaml/moxml package over the WebAssembly runtime.',
+  },
+  {
+    href: '/docs/python',
+    label: 'Python',
+    blurb: 'The Python runtime over pyo3 — in development.',
+  },
+  {
+    href: '/docs/c',
+    label: 'C',
+    blurb: 'The C library — one ABI over the engine.',
+  },
+  {
+    href: '/docs/conformance',
+    label: 'Conformance',
+    blurb: 'The moxml processing model and the shared conformance suite.',
+  },
+];

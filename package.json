@@ -1,0 +1,46 @@
+{
+  "name": "moxml.github.io",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Public site for moxml — the serializer engine for XML, JSON, TOML and YAML across Ruby, Python, TypeScript and C.",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/emit-newsml.mjs",
+    "preview": "astro preview",
+    "check": "astro check",
+    "check:conformance": "node scripts/site-conformance-check.mjs",
+    "lint": "eslint .",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "dependencies": {
+    "@astrojs/mdx": "^7.0.7",
+    "@astrojs/sitemap": "^3.7.4",
+    "@astrojs/vue": "^7.0.2",
+    "@fontsource-variable/bricolage-grotesque": "^5.3.2",
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@tailwindcss/vite": "^4.3.3",
+    "astro": "^7.2.0",
+    "js-yaml": "^4.1.0",
+    "tailwindcss": "^4.3.3",
+    "vue": "^3.5.41"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@eslint/js": "^9.34.0",
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^22.10.0",
+    "eslint": "^9.34.0",
+    "eslint-plugin-astro": "^1.3.1",
+    "marked": "^18.0.13",
+    "newsmlg2": "^0.3.1",
+    "typescript": "^5.7.3",
+    "typescript-eslint": "^8.40.0",
+    "vitest": "^4.1.10"
+  },
+  "engines": {
+    "node": ">=22.12.0"
+  }
+}

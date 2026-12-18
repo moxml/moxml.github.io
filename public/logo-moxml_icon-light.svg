@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="moxml-title">
+  <title id="moxml-title">moxml</title>
+  <rect width="64" height="64" rx="14" fill="#1a1820"/>
+  <g fill="none" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M17 47V17" stroke="#ff6b47"/>
+    <path d="M17 17L32 38" stroke="#f4b83c"/>
+    <path d="M32 38L47 17" stroke="#a99bff"/>
+    <path d="M47 17V47" stroke="#3fd6bd"/>
+  </g>
+  <circle cx="32" cy="38" r="3.4" fill="#fbf9f4"/>
+</svg>
