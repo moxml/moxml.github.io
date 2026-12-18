@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '~/components/BaseLayout.astro';
 import DocsShell from '~/components/DocsShell.astro';
+import { SITE } from '~/data/site';
 ---
 
 <BaseLayout
@@ -37,6 +38,7 @@ import DocsShell from '~/components/DocsShell.astro';
 
     <h2>Follow along</h2>
     <ul>
+      <li>Source: <a href={SITE.githubC}>moxml/moxml-c</a></li>
       <li><a href="/docs/architecture">Architecture</a> — the engine, the model, and the runtimes.</li>
       <li><a href="/docs/conformance">Conformance</a> — the shared executable contract.</li>
       <li><a href="/changelog">Changelog</a> — releases as they ship.</li>

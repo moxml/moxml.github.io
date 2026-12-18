@@ -37,7 +37,7 @@ families — drives every runtime row for row. Read the
 ## The mark
 
 The new mark is four strokes, one **M**: each stroke is a format in its own
-colour — XML in vermilion, JSON in amber, TOML in iris, YAML in teal — and
+colour — XML in magenta, JSON in violet, TOML in azure, YAML in cyan — and
 together they draw the letter of the name. The node where they meet is the
 engine. The [about page](/about) tells the full story.
 
@@ -46,5 +46,5 @@ engine. The [about page](/about) tells the full story.
 - [Getting started](/docs/getting-started)
 - [The formats](/docs/formats)
 - [The Ruby runtime](/docs/ruby) and the [TypeScript runtime](/docs/typescript)
-- The source: [moxml/moxml](https://github.com/moxml/moxml) and
+- The source: [moxml/moxml-ruby](https://github.com/moxml/moxml-ruby) and
   [moxml/moxml-rs](https://github.com/moxml/moxml-rs)

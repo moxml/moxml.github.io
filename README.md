@@ -37,8 +37,8 @@ the four-stroke mark, light and dark variants, full logo and icon. The site
 keeps in `public/` only what it serves: theme-aware logo variants, favicon
 set and the web manifest.
 
-The mark is **four strokes, one M** — one stroke per format (XML vermilion,
-JSON amber, TOML iris, YAML teal), with the engine node where they meet.
+The mark is **four strokes, one M** — one stroke per format (XML magenta,
+JSON violet, TOML azure, YAML cyan), with the engine node where they meet.
 The **icon** is the everyday mark; the **full** logo appears only where the
 mark itself is explained (the about page, the homepage's mark section).
 

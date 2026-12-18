@@ -2,6 +2,7 @@
 import BaseLayout from '~/components/BaseLayout.astro';
 import DocsShell from '~/components/DocsShell.astro';
 import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE } from '~/data/site';
 ---
 
 <BaseLayout
@@ -38,6 +39,7 @@ print(doc.to_xml())`} />
 
     <h2>Follow along</h2>
     <ul>
+      <li>Source: <a href={SITE.githubPy}>moxml/moxml-py</a></li>
       <li><a href="/docs/architecture">Architecture</a> — how the runtimes bind the engine.</li>
       <li><a href="/docs/conformance">Conformance</a> — the dataset every runtime is measured against.</li>
       <li><a href="/changelog">Changelog</a> — releases as they ship.</li>

@@ -28,19 +28,19 @@
        id="g4">
       <path
          d="M17 47V17"
-         stroke="#ff6b47"
+         stroke="#ff5c9a"
          id="path1" />
       <path
          d="M17 17L32 38"
-         stroke="#f4b83c"
+         stroke="#c084fc"
          id="path2" />
       <path
          d="M32 38L47 17"
-         stroke="#a99bff"
+         stroke="#6aa8ff"
          id="path3" />
       <path
          d="M47 17V47"
-         stroke="#3fd6bd"
+         stroke="#3ed9f2"
          id="path4" />
     </g>
     <circle

@@ -12,10 +12,10 @@ engine with runtimes for Ruby (magnus), Python (pyo3), TypeScript
 
 This repo contains **only the website**. The product lives in:
 
-- Ruby gem: `github.com/moxml/moxml`
+- Ruby gem: `github.com/moxml/moxml-ruby`
 - Rust runtime: `github.com/moxml/moxml-rs`
-- TypeScript runtime: `github.com/lutaml/moxml-ts` (`@lutaml/moxml`)
-- Conformance suite: `github.com/lutaml/moxml-testsuite`
+- TypeScript runtime: `github.com/moxml/moxml-ts` (`@lutaml/moxml`)
+- Conformance suite: `github.com/moxml/moxml-testsuite`
 
 The site is a **curated view** of those repos' documentation. The repos are
 canonical: every docs page links back to the source, and content facts
@@ -62,8 +62,8 @@ text; signals carry surfaces and accents. Dark mode swaps the same variables
 under `prefers-color-scheme: dark` and `[data-theme='dark']`. Fonts are
 self-hosted via Fontsource (Bricolage Grotesque + IBM Plex Sans/Mono).
 
-The mark: **four strokes, one M** — XML (vermilion), JSON (amber), TOML
-(iris), YAML (teal). Rules and canonical assets:
+The mark: **four strokes, one M** — XML (magenta), JSON (violet), TOML
+(azure), YAML (cyan). Rules and canonical assets:
 `~/src/moxml/branding/` (never delete; `README.adoc` there explains the mark).
 
 `src/components/Logo.astro` is the **only** place that decides which variant

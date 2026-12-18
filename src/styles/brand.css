@@ -1,6 +1,6 @@
-/* moxml.github.io — the four-stroke mark palette:
-   XML vermilion #d94f2b · JSON amber #c8920a · TOML iris #5b4bd6 · YAML teal #0f8a78 (light)
-   XML #ff7a54 · JSON #f4c24f · TOML #a99bff · YAML #3fd6bd (dark)
+/* moxml.github.io — the four-stroke mark palette (magenta → cyan spectrum):
+   XML magenta #d63b7e · JSON violet #9d5cf0 · TOML azure #3b82f6 · YAML cyan #06b6d4 (light)
+   XML #ff6fa8 · JSON #c084fc · TOML #7cb3ff · YAML #3ed9f2 (dark)
    Deep variants carry text; signals carry surfaces and accents.
    Tailwind 4 CSS-first config. Bricolage Grotesque (display) · IBM Plex Sans (body) · IBM Plex Mono (code).
    Light is default; dark via prefers-color-scheme or [data-theme="dark"]. */
@@ -32,17 +32,17 @@
   --color-line-soft: #ece7da;
 
   /* XML */
-  --color-rose: #d94f2b;
-  --color-rose-deep: #a63a1a;
+  --color-rose: #d63b7e;
+  --color-rose-deep: #a81a52;
   /* TOML */
-  --color-periwinkle: #5b4bd6;
-  --color-periwinkle-deep: #4234a8;
+  --color-periwinkle: #3b82f6;
+  --color-periwinkle-deep: #1d4ed8;
   /* YAML */
-  --color-sage: #0f8a78;
-  --color-sage-deep: #0b6558;
+  --color-sage: #06b6d4;
+  --color-sage-deep: #0e7490;
   /* JSON */
-  --color-amber: #c8920a;
-  --color-amber-deep: #8a6400;
+  --color-amber: #9d5cf0;
+  --color-amber-deep: #6d28d9;
 
   --color-night: #16141d;
 }
@@ -57,14 +57,14 @@
     --color-ink-faint: rgba(242, 237, 225, 0.5);
     --color-line: #363242;
     --color-line-soft: #2c2837;
-    --color-rose: #ff7a54;
-    --color-rose-deep: #ff9b7a;
-    --color-periwinkle: #a99bff;
-    --color-periwinkle-deep: #c0b6ff;
-    --color-sage: #3fd6bd;
-    --color-sage-deep: #72e8d3;
-    --color-amber: #f4c24f;
-    --color-amber-deep: #ffd27a;
+    --color-rose: #ff6fa8;
+    --color-rose-deep: #ffa1cb;
+    --color-periwinkle: #7cb3ff;
+    --color-periwinkle-deep: #a9cdff;
+    --color-sage: #3ed9f2;
+    --color-sage-deep: #7ce9f8;
+    --color-amber: #c084fc;
+    --color-amber-deep: #d9b6ff;
     --color-night: #0e0d14;
   }
 }
@@ -78,14 +78,14 @@
   --color-ink-faint: rgba(242, 237, 225, 0.5);
   --color-line: #363242;
   --color-line-soft: #2c2837;
-  --color-rose: #ff7a54;
-  --color-rose-deep: #ff9b7a;
-  --color-periwinkle: #a99bff;
-  --color-periwinkle-deep: #c0b6ff;
-  --color-sage: #3fd6bd;
-  --color-sage-deep: #72e8d3;
-  --color-amber: #f4c24f;
-  --color-amber-deep: #ffd27a;
+  --color-rose: #ff6fa8;
+  --color-rose-deep: #ffa1cb;
+  --color-periwinkle: #7cb3ff;
+  --color-periwinkle-deep: #a9cdff;
+  --color-sage: #3ed9f2;
+  --color-sage-deep: #7ce9f8;
+  --color-amber: #c084fc;
+  --color-amber-deep: #d9b6ff;
   --color-night: #0e0d14;
 }
 
@@ -95,41 +95,41 @@
   color-scheme: light;
 
   /* hero / stats band, light */
-  --hero-grad: linear-gradient(150deg, #efeae0 0%, #e4dfd0 46%, #f1e2da 100%);
+  --hero-grad: linear-gradient(150deg, #ece6f6 0%, #e2dff1 46%, #f5e0ec 100%);
   --hero-text: #1a1820;
   --hero-text-soft: rgba(26, 24, 32, 0.8);
-  --hero-em: #a63a1a;
-  --hero-glow: rgba(91, 75, 214, 0.22);
+  --hero-em: #a81a52;
+  --hero-glow: rgba(124, 92, 255, 0.2);
   --hero-shade: rgba(26, 24, 32, 0.09);
-  --stat-bg: #ede8dc;
-  --stat-num: #4234a8;
+  --stat-bg: #eae6f3;
+  --stat-num: #1d4ed8;
   --stat-label: rgba(26, 24, 32, 0.55);
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --hero-grad: linear-gradient(150deg, #241f3d 0%, #1a1728 48%, #2d1d22 100%);
+    --hero-grad: linear-gradient(150deg, #1f1845 0%, #191531 48%, #2c1830 100%);
     --hero-text: #f2ede1;
     --hero-text-soft: rgba(242, 237, 225, 0.8);
-    --hero-em: #ff9b7a;
-    --hero-glow: rgba(169, 155, 255, 0.18);
+    --hero-em: #ffa1cb;
+    --hero-glow: rgba(124, 179, 255, 0.16);
     --hero-shade: rgba(0, 0, 0, 0.3);
-    --stat-bg: #1e1b2b;
-    --stat-num: #ff9b7a;
+    --stat-bg: #1e1a30;
+    --stat-num: #ffa1cb;
     --stat-label: rgba(242, 237, 225, 0.55);
     color-scheme: dark;
   }
 }
 
 [data-theme='dark'] {
-  --hero-grad: linear-gradient(150deg, #241f3d 0%, #1a1728 48%, #2d1d22 100%);
+  --hero-grad: linear-gradient(150deg, #1f1845 0%, #191531 48%, #2c1830 100%);
   --hero-text: #f2ede1;
   --hero-text-soft: rgba(242, 237, 225, 0.8);
-  --hero-em: #ff9b7a;
-  --hero-glow: rgba(169, 155, 255, 0.18);
+  --hero-em: #ffa1cb;
+  --hero-glow: rgba(124, 179, 255, 0.16);
   --hero-shade: rgba(0, 0, 0, 0.3);
-  --stat-bg: #1e1b2b;
-  --stat-num: #ff9b7a;
+  --stat-bg: #1e1a30;
+  --stat-num: #ffa1cb;
   --stat-label: rgba(242, 237, 225, 0.55);
   color-scheme: dark;
 }
@@ -152,12 +152,12 @@ body {
 }
 
 ::selection {
-  background: rgba(91, 75, 214, 0.25);
+  background: rgba(157, 92, 240, 0.25);
   color: var(--color-ink);
 }
 [data-theme='dark'] ::selection,
 :root:not([data-theme='light']) ::selection {
-  background: rgba(169, 155, 255, 0.3);
+  background: rgba(190, 160, 255, 0.3);
   color: var(--color-ink);
 }
 
