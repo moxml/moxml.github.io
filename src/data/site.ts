@@ -69,6 +69,11 @@ export const DOCS_NAV: DocsEntry[] = [
     blurb: 'The moxml gem — the XML processing model for Ruby.',
   },
   {
+    href: '/docs/rust',
+    label: 'Rust',
+    blurb: 'The moxml crate — the model, C14N and the document layer in Rust.',
+  },
+  {
     href: '/docs/typescript',
     label: 'TypeScript',
     blurb: 'The moxml package over the WebAssembly runtime.',

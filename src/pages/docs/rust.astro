@@ -1,0 +1,104 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Rust — moxml docs"
+  description="The moxml Rust crate: the XML processing model in Rust — document parse/build/serialize, inclusive C14N and the canonical digest, and the harmonization faces every runtime binds."
+>
+  <DocsShell
+    crumb="Rust"
+    title="Rust — the moxml crate"
+    lede="The Rust crate is the home of the model: the document layer, inclusive C14N and canonical digest, and the harmonization faces every runtime binds."
+  >
+    <h2>Install</h2>
+    <CodeBlock lang="bash" code={`cargo add moxml`} />
+    <p>Rust 1.85+. Current release:
+      <strong>v{VERSIONS.rs}</strong> on <a href={SITE.crates}>crates.io</a> ·
+      <span class="pill periwinkle">{VERSIONS.rsDate}</span>
+    </p>
+
+    <h2>Parse and serialize</h2>
+    <CodeBlock lang="rust" title="rust-parse.rs" code={`use moxml::document::Document;
+
+fn main() -> Result<(), moxml::document::Error> {
+    let doc = Document::parse(b"<record id=\\"1042\\"><name>Ada</name></record>")?;
+    println!("{}", doc.to_xml()?);
+
+    for row in doc.element_rows() {
+        println!("{} {} {:?}", row.ordinal, row.name.qualified(), row.attributes);
+    }
+    Ok(())
+}`} />
+
+    <h2>Parser policy</h2>
+    <p><code>Document::parse</code> runs the safe default policy: DOCTYPE is
+      rejected, so neither XXE nor entity expansion can start.
+      <code>Document::parse_with(&amp;ParserPolicy)</code> accepts an internal
+      DOCTYPE subset (general internal entities only) under a
+      <code>max_entity_expansion</code> byte cap and a <code>max_depth</code>
+      nesting cap; external entities, external subsets and parameter entities
+      are always rejected.</p>
+
+    <h2>Canonical XML and the digest</h2>
+    <CodeBlock lang="rust" title="rust-c14n.rs" code={`use moxml::c14n::{canonical_digest_xml, canonicalize_xml, CanonicalizeOptions};
+
+let canonical = canonicalize_xml(b"<r b=\\"2\\" a=\\"1\\"/>", &CanonicalizeOptions::default())?;
+// <r a="1" b="2"></r>
+let digest = canonical_digest_xml(b"<r b=\\"2\\" a=\\"1\\"/>", &CanonicalizeOptions::default())?;
+// lowercase SHA-256 of the canonical form`} />
+    <p><code>Document::canonicalize()</code> and
+      <code>Document::canonical_digest()</code> answer the same on an
+      already-parsed document; pass
+      <code>CanonicalizeOptions::with_comments()</code> to keep comments
+      (dropped by default).</p>
+
+    <h2>Build a tree in one call</h2>
+    <CodeBlock lang="rust" title="rust-build.rs" code={`use moxml::document::{Document, ElementSpec, QName};
+
+let doc = Document::build(
+    ElementSpec::new(QName::local("record"))
+        .attr(QName::local("id"), "1042")
+        .text("Ada"),
+)?;
+println!("{}", doc.to_xml()?);`} />
+
+    <h2>What the crate exposes</h2>
+    <ul>
+      <li><code>document</code> — <code>Document</code> (<code>parse</code>,
+        <code>parse_with</code>, <code>build</code>, <code>to_xml</code>,
+        <code>element_rows</code>, <code>canonicalize</code>,
+        <code>canonical_digest</code>), the <code>NodeId</code> handle layer,
+        <code>QName</code>, <code>ElementSpec</code> and the
+        <code>Engine</code> seam.</li>
+      <li><code>c14n</code> — inclusive Canonical XML 1.0/1.1 and the
+        lowercase SHA-256 canonical digest.</li>
+      <li><code>lexical</code> — the XSD built-in lexical table
+        (<code>valid</code> / <code>names</code>).</li>
+      <li><code>wildcard</code>, <code>strict_admission</code>,
+        <code>entity_registry</code>, <code>xsd_regex</code> — the
+        harmonization faces the other runtimes bind.</li>
+      <li><code>wasmface</code> — the wasm-bindgen faces behind the
+        moxml-wasm bundle (on <code>wasm32</code>, default
+        <code>wasm-bindings</code> feature).</li>
+    </ul>
+
+    <h2>Conformance</h2>
+    <p>The crate pins the model families in
+      <code>tests/data/moxml-conformance.json</code> against the Ruby
+      reference — builtin lexical, XSD-regex translation, schema wildcards,
+      entity registry, serialization, C14N and XSD structural.</p>
+
+    <h2>Release and source</h2>
+    <ul>
+      <li>Current release: <strong>v{VERSIONS.rs}</strong> on <a href={SITE.crates}>crates.io</a>.</li>
+      <li>Source and tests: <a href={SITE.githubRs}>moxml/moxml-rs</a>.</li>
+      <li><a href="/docs/architecture">Architecture</a> — how the runtimes bind the engine.</li>
+      <li><a href="/docs/conformance">Conformance</a> — the dataset every runtime is measured against.</li>
+      <li><a href="/changelog">Changelog</a> — releases as they ship.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

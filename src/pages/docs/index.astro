@@ -5,7 +5,7 @@ import { DOCS_NAV, SITE, VERSIONS } from '~/data/site';
 
 <BaseLayout
   title="Docs — moxml"
-  description="Guides and reference for moxml: the serializer engine for XML, JSON, TOML and YAML across Ruby, Python, TypeScript and C."
+  description="Guides and reference for moxml: the serializer engine for XML, JSON, TOML and YAML across Rust, Ruby, Python, TypeScript and C."
 >
   <section class="page-head">
     <div class="wrap">
@@ -29,10 +29,10 @@ import { DOCS_NAV, SITE, VERSIONS } from '~/data/site';
             <p>{entry.blurb}</p>
           </a>
         ))} <a class="card" href="/changelog"> <span class="card-tag">reference</span>
-          <h3><span class="num">09</span>Changelog <span class="arrow">→</span></h3>
+          <h3><span class="num">{String(DOCS_NAV.length + 1).padStart(2, '0')}</span>Changelog <span class="arrow">→</span></h3>
           <p>Releases across the runtimes, with canonical links.</p>
         </a> <a class="card" href={`${SITE.githubRuby}/tree/main/docs`}> <span class="card-tag">canonical</span>
-          <h3><span class="num">10</span>Repo docs <span class="arrow">→</span></h3>
+          <h3><span class="num">{String(DOCS_NAV.length + 2).padStart(2, '0')}</span>Repo docs <span class="arrow">→</span></h3>
           <p>The processing model, divergence register and conformance notes — in the source tree.</p>
         </a>
       </div>

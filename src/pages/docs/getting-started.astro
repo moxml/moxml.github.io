@@ -36,7 +36,7 @@ puts doc.to_xml`} />
     <h2>Rust</h2>
     <CodeBlock lang="rust" title="first_parse.rs" code={`use moxml::document::Document;
 
-fn main() -> Result<(), moxml::Error> {
+fn main() -> Result<(), moxml::document::Error> {
     let doc = Document::parse(b"<record id=\\"1042\\">Ada</record>")?;
     println!("{}", doc.to_xml()?);
     Ok(())
