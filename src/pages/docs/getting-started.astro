@@ -7,7 +7,7 @@ import { VERSIONS } from '~/data/site';
 
 <BaseLayout
   title="Getting started — moxml docs"
-  description="Install the moxml runtime for Ruby, Rust or TypeScript and serialize your first document; Python and C runtimes are in development."
+  description="Install the moxml runtime for Ruby, Rust, TypeScript or Python and serialize your first document; the C library is in development."
 >
   <DocsShell
     crumb="Getting started"
@@ -20,7 +20,7 @@ import { VERSIONS } from '~/data/site';
       <tr><td>Ruby (magnus)</td><td><code>moxml</code> v{VERSIONS.gem}</td><td><code>gem install moxml</code></td></tr>
       <tr><td>Rust</td><td><code>moxml</code> v{VERSIONS.rs}</td><td><code>cargo add moxml</code></td></tr>
       <tr><td>TypeScript (wasm)</td><td><code>moxml</code> v{VERSIONS.ts}</td><td><code>npm install moxml</code></td></tr>
-      <tr><td>Python (pyo3)</td><td>in development</td><td><a href="/docs/python">guide</a></td></tr>
+      <tr><td>Python (pyo3)</td><td><code>moxml</code> v{VERSIONS.py}</td><td><code>pip install moxml</code></td></tr>
       <tr><td>C (C ABI)</td><td>roadmap</td><td><a href="/docs/c">guide</a></td></tr>
     </table>
 
@@ -48,6 +48,12 @@ fn main() -> Result<(), moxml::Error> {
 const doc = await parse('<record id="1042">Ada</record>');
 console.log(doc.xpathCount("//record")); // 1
 console.log(doc.toXml());`} />
+
+    <h2>Python</h2>
+    <CodeBlock lang="python" title="first_parse.py" code={`from moxml import parse
+
+doc = parse('<record id="1042">Ada</record>')
+print(doc.to_xml())`} />
 
     <h2>What comes next</h2>
     <ul>

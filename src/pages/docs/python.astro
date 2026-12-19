@@ -2,44 +2,66 @@
 import BaseLayout from '~/components/BaseLayout.astro';
 import DocsShell from '~/components/DocsShell.astro';
 import CodeBlock from '~/components/CodeBlock.astro';
-import { SITE } from '~/data/site';
+import { SITE, VERSIONS } from '~/data/site';
 ---
 
 <BaseLayout
   title="Python — moxml docs"
-  description="The moxml Python runtime: the same Rust engine and the same model, bound through pyo3. In development."
+  description="The moxml Python runtime: the moxml model bound through PyO3 — the same committed answers as every runtime."
 >
   <DocsShell
     crumb="Python"
     title="Python — the pyo3 runtime"
-    lede="The Python runtime binds the same Rust engine and the same model through pyo3. It is in development; no package is published yet."
+    lede="The Python runtime binds the moxml processing model (moxml-rs) through PyO3 — one shared answer, from Python."
   >
-    <h2>Status</h2>
-    <p> <span class="pill">in development</span> The Python runtime is being
-      built on <strong>pyo3</strong> as a binding of the same engine and the
-      same processing model as the Ruby, TypeScript and C runtimes. There is
-      no PyPI package yet — when it ships, it will carry the same committed
-      answers as every other runtime.
+    <h2>Install</h2>
+    <CodeBlock lang="bash" code={`pip install moxml`} />
+    <p>Python 3.10+ (abi3 wheels). Current release:
+      <strong>v{VERSIONS.py}</strong> on <a href={SITE.pypi}>PyPI</a> ·
+      <span class="pill periwinkle">{VERSIONS.pyDate}</span>
     </p>
 
-    <h2>What it will be</h2>
-    <ul>
-      <li>The serializer engine for XML, JSON, TOML and YAML, from Python.</li>
-      <li>The same model — node identity, document order, namespaces, result
-        semantics, serialization shapes, errors — not a Python-specific dialect.</li>
-      <li>Conformance-checked against the shared dataset row for row.</li>
-    </ul>
-
-    <h2>Target surface</h2>
-    <CodeBlock lang="python" title="python-parse.py (target surface)" code={`from moxml import parse
+    <h2>Parse and serialize</h2>
+    <CodeBlock lang="python" title="python-parse.py" code={`from moxml import parse
 
 doc = parse('<record id="1042"><name>Ada</name></record>')
-print(doc.xpath("//record"))
-print(doc.to_xml())`} />
+print(doc.to_xml())
 
-    <h2>Follow along</h2>
+for row in doc.element_rows():
+    print(row["ordinal"], row["name"], row["attributes"])`} />
+
+    <h2>Canonical XML and the digest</h2>
+    <CodeBlock lang="python" title="python-c14n.py" code={`from moxml import canonicalize_xml, canonical_digest_xml
+
+canonicalize_xml('<r b="2" a="1"/>')      # '<r a="1" b="2"></r>'
+canonical_digest_xml('<r b="2" a="1"/>')  # lowercase SHA-256 of the canonical form`} />
+
+    <h2>What the package exposes</h2>
     <ul>
-      <li>Source: <a href={SITE.githubPy}>moxml/moxml-py</a></li>
+      <li><code>parse(xml, *, allow_doctype=False, ...)</code> — the safe
+        default policy (DOCTYPE rejected) → a <code>Document</code>.</li>
+      <li><code>Document</code> — <code>to_xml()</code>, <code>element_rows()</code>
+        (one row per element in document order), <code>canonicalize()</code>,
+        <code>canonical_digest()</code>, and the node handle layer
+        (<code>root</code>, <code>name</code>, <code>attributes</code>,
+        <code>children</code>, <code>text</code>, <code>append_element</code>,
+        <code>set_attribute</code>, <code>declare_namespace</code> …).</li>
+      <li>Model faces — <code>valid_lexical</code> / <code>lexical_names</code>
+        (the XSD builtin lexical table), <code>Wildcard</code>,
+        <code>EntityRegistry</code>, <code>strict_admission_findings</code>,
+        <code>translate_regex_js</code>.</li>
+    </ul>
+
+    <h2>Conformance</h2>
+    <p>The Python tier drives every row of the four model families it serves
+      (<code>builtin_lexical</code>, <code>schema_wildcards</code>,
+      <code>entity_registry</code>, <code>c14n</code>) against the shared
+      conformance dataset — 0 divergences.</p>
+
+    <h2>Release and source</h2>
+    <ul>
+      <li>Current release: <strong>v{VERSIONS.py}</strong> on <a href={SITE.pypi}>PyPI</a>.</li>
+      <li>Source and tests: <a href={SITE.githubPy}>moxml/moxml-py</a>.</li>
       <li><a href="/docs/architecture">Architecture</a> — how the runtimes bind the engine.</li>
       <li><a href="/docs/conformance">Conformance</a> — the dataset every runtime is measured against.</li>
       <li><a href="/changelog">Changelog</a> — releases as they ship.</li>

@@ -5,7 +5,7 @@ import { SITE, VERSIONS } from '~/data/site';
 
 <BaseLayout
   title="Changelog — moxml"
-  description="Releases of moxml across the Ruby gem, the Rust crate, the TypeScript package and the shared conformance suite."
+  description="Releases of moxml across the Ruby gem, the Rust crate, the TypeScript package, the Python package and the shared conformance suite."
 >
   <section class="page-head">
     <div class="wrap">
@@ -31,12 +31,30 @@ import { SITE, VERSIONS } from '~/data/site';
       <h2>moxml Rust crate <span class="pill">v{VERSIONS.rs}</span></h2>
       <p> <span class="pill sage">{VERSIONS.rsDate}</span> — the Rust runtime:
         the document API, the harmonization faces and the conformance rows
-        mirrored from the model. Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
+        mirrored from the model. This release adds the XML C14N and
+        canonical digest faces (<code>canonicalize</code>,
+        <code>canonical_digest</code>, the one-crossing helpers) and pins
+        the c14n conformance family. Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
       </p>
 
       <h2>moxml <span class="pill">v{VERSIONS.ts}</span></h2>
       <p> <span class="pill sage">{VERSIONS.tsDate}</span> — the TypeScript
-        runtime over WebAssembly. Published on <a href={SITE.npm}>npm</a>; canonical source at <a href={SITE.githubTs}>moxml-ts</a>.
+        runtime over WebAssembly. Rides the moxml-rs v0.1.10 pin and
+        exposes the model C14N and canonical digest faces
+        (<code>canonicalizeXml</code>, <code>canonicalDigestXml</code>);
+        a failed <code>initEngine</code>/<code>initModel</code> is no
+        longer memoized, so a retry with a module can bind after a failed
+        auto-init. Published on <a href={SITE.npm}>npm</a>; canonical source at <a href={SITE.githubTs}>moxml-ts</a>.
+      </p>
+
+      <h2>moxml Python package <span class="pill">v{VERSIONS.py}</span></h2>
+      <p> <span class="pill sage">{VERSIONS.pyDate}</span> — the Python
+        runtime: PyO3 bindings over moxml-rs — <code>parse</code>,
+        <code>Document</code> (<code>to_xml</code>,
+        <code>element_rows</code>, <code>canonicalize</code>,
+        <code>canonical_digest</code>, node handles), the model faces and
+        the four conformance families the tier serves. Published on
+        <a href={SITE.pypi}>PyPI</a>; canonical source at <a href={SITE.githubPy}>moxml-py</a>.
       </p>
 
       <h2>Conformance suite <span class="pill">schema 5</span></h2>

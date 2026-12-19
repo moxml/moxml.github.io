@@ -46,12 +46,11 @@ println!("{}", doc.to_xml()?);`,
   {
     label: 'Python',
     html: await hl(
-      `from moxml import parse
+      `from moxml import parse, canonicalize_xml
 
 doc = parse('<record id="1042">hello</record>')
-print(doc.xpath("//record"))
-
-# the Python runtime (pyo3) is in development`,
+print(doc.to_xml())
+print(canonicalize_xml('<r b="2" a="1"/>'))`,
       'python',
     ),
   },
@@ -102,7 +101,7 @@ const formats = [
 
 const runtimes = [
   { name: 'Ruby', how: 'magnus', href: '/docs/ruby', note: 'the moxml gem' },
-  { name: 'Python', how: 'pyo3', href: '/docs/python', note: 'in development' },
+  { name: 'Python', how: 'pyo3', href: '/docs/python', note: 'pip install moxml' },
   { name: 'TypeScript', how: 'WebAssembly', href: '/docs/typescript', note: 'moxml' },
   { name: 'C', how: 'C ABI', href: '/docs/c', note: 'on the roadmap' },
 ];
@@ -316,8 +315,8 @@ const runtimes = [
       <h2 class="sec-title reveal">Install, <em>your runtime</em></h2>
       <p class="sec-lede reveal" data-d="1">
         Current releases: the Ruby gem <strong>v{VERSIONS.gem}</strong>, the
-        Rust crate <strong>v{VERSIONS.rs}</strong>, the TypeScript package <strong>v{VERSIONS.ts}</strong>. The Python runtime and the C library
-        are in development.
+        Rust crate <strong>v{VERSIONS.rs}</strong>, the TypeScript package <strong>v{VERSIONS.ts}</strong>,
+        the Python package <strong>v{VERSIONS.py}</strong>. The C library is in development.
       </p>
       <div class="install-grid">
         <div class="install-card reveal">
@@ -345,13 +344,14 @@ const doc = await parse("<record>hello</record>");
 console.log(doc.toXml());`}</pre>
         </div>
         <div class="install-card reveal" data-d="2">
-          <h4>Python · C — in development</h4>
-          <pre>{`# Python runtime (pyo3) — in development
-# C library (C ABI) — on the roadmap
+          <h4>Python — PyPI</h4>
+          <pre>{`pip install moxml
 
-# follow the guides:
-#   /docs/python
-#   /docs/c`}</pre>
+from moxml import parse
+doc = parse('<record id="1042">hello</record>')
+print(doc.to_xml())
+
+# C library (C ABI) — on the roadmap: /docs/c`}</pre>
         </div>
       </div>
       <p class="sec-lede reveal" data-d="2" style="margin-top:2.4rem; margin-bottom:0">
@@ -368,7 +368,7 @@ console.log(doc.toXml());`}</pre>
         XML, JSON, TOML and YAML — one Rust core, one committed answer,
         every runtime.
       </p>
-      <div class="reveal" data-d="2"> <code class="quick">gem install moxml · cargo add moxml · npm install moxml</code>
+      <div class="reveal" data-d="2"> <code class="quick">gem install moxml · cargo add moxml · npm install moxml · pip install moxml</code>
       </div>
       <div class="hero-actions reveal" data-d="3" style="justify-content:center"> <a class="btn solid" href={SITE.githubOrg}>GitHub</a> <a class="btn" href="/about">Why “moxml”?</a>
       </div>

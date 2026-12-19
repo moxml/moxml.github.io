@@ -14,15 +14,18 @@ export const SITE = {
   rubygems: 'https://rubygems.org/gems/moxml',
   crates: 'https://crates.io/crates/moxml',
   npm: 'https://www.npmjs.com/package/moxml',
+  pypi: 'https://pypi.org/project/moxml/',
 } as const;
 
 export const VERSIONS = {
   gem: '0.6.57',
   gemDate: '2026-12-18',
-  rs: '0.1.9',
-  rsDate: '2026-12-16',
-  ts: '0.1.8',
-  tsDate: '2026-11-23',
+  rs: '0.1.10',
+  rsDate: '2026-12-19',
+  ts: '0.1.9',
+  tsDate: '2026-12-19',
+  py: '0.1.0',
+  pyDate: '2026-12-19',
 } as const;
 
 export interface NavEntry {
@@ -73,7 +76,7 @@ export const DOCS_NAV: DocsEntry[] = [
   {
     href: '/docs/python',
     label: 'Python',
-    blurb: 'The Python runtime over pyo3 — in development.',
+    blurb: 'The Python runtime over pyo3 — the same model, from Python.',
   },
   {
     href: '/docs/c',
