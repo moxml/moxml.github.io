@@ -1,0 +1,101 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+---
+
+<BaseLayout
+  title="Engines — moxml docs"
+  description="The leptris engine family — leptris (XML), yeptris (YAML and JSON) and teptris (TOML) — the primary engines moxml uses across every runtime."
+>
+  <DocsShell
+    crumb="Engines"
+    title="The engines — leptris, yeptris, teptris"
+    lede="moxml is the model and the harmonization layer. The engines do the parsing and evaluation: leptris for XML, yeptris for YAML and JSON, teptris for TOML — the primary engines on every moxml runtime."
+  >
+    <h2>The engine family</h2>
+    <table>
+      <tr><th>engine</th><th>format</th><th>owns</th><th>source</th></tr>
+      <tr>
+        <td><strong>leptris</strong></td>
+        <td>XML</td>
+        <td>Parsing, XPath 1.0, XSLT, XQuery, canonicalization, HTML modes</td>
+        <td><a href="https://github.com/leptris/leptris">leptris/leptris</a></td>
+      </tr>
+      <tr>
+        <td><strong>yeptris</strong></td>
+        <td>YAML, JSON</td>
+        <td>YAML 1.2 parsing/writing/streaming, the JSON syntax</td>
+        <td><a href="https://github.com/leptris/yeptris">leptris/yeptris</a></td>
+      </tr>
+      <tr>
+        <td><strong>teptris</strong></td>
+        <td>TOML</td>
+        <td>TOML 1.1 (strict superset of 1.0) parsing and emission</td>
+        <td><a href="https://github.com/leptris/teptris">leptris/teptris</a></td>
+      </tr>
+    </table>
+    <p>
+      Each is a pure C engine with zero required runtime dependencies and a
+      stable C ABI — a pool-based memory model, opaque handles, and binding
+      repositories for every language moxml reaches.
+    </p>
+
+    <h2>Bindings for every runtime</h2>
+    <table>
+      <tr><th>runtime</th><th>leptris</th><th>yeptris</th><th>teptris</th></tr>
+      <tr>
+        <td>Ruby</td>
+        <td><a href="https://github.com/leptris/leptris-ruby">leptris-ruby</a></td>
+        <td><a href="https://github.com/leptris/yeptris-ruby">yeptris-ruby</a></td>
+        <td><a href="https://github.com/leptris/teptris-ruby">teptris-ruby</a></td>
+      </tr>
+      <tr>
+        <td>Python</td>
+        <td><a href="https://github.com/leptris/leptris-py">leptris-py</a></td>
+        <td><a href="https://github.com/leptris/yeptris-py">yeptris-py</a></td>
+        <td><a href="https://github.com/leptris/teptris-py">teptris-py</a></td>
+      </tr>
+      <tr>
+        <td>Rust</td>
+        <td><a href="https://github.com/leptris/leptris-rs">leptris-rs</a></td>
+        <td><a href="https://github.com/leptris/yeptris-rs">yeptris-rs</a></td>
+        <td><a href="https://github.com/leptris/teptris-rs">teptris-rs</a></td>
+      </tr>
+      <tr>
+        <td>TypeScript</td>
+        <td><a href="https://github.com/leptris/leptris-ts">leptris-ts</a></td>
+        <td><a href="https://github.com/leptris/yeptris-ts">yeptris-ts</a></td>
+        <td><a href="https://github.com/leptris/teptris-ts">teptris-ts</a></td>
+      </tr>
+    </table>
+    <p>
+      The bindings ship the compiled engine bundled per platform (native
+      libraries or WebAssembly), so installing a binding needs no extra
+      setup.
+    </p>
+
+    <h2>How moxml uses them</h2>
+    <p>
+      moxml does not parse XML, YAML, JSON or TOML itself — the engines do.
+      moxml owns the single committed answer to every semantic question
+      (document order, namespaces, XPath result semantics, serialization
+      shapes, canonicalization, validation, error taxonomy). Every runtime
+      binds the model over the primary engines: <strong>leptris</strong> for
+      XML, <strong>yeptris</strong> for YAML and JSON, <strong>teptris</strong>
+      for TOML.
+    </p>
+    <p>
+      Which engine runs is a deployment decision, never an API decision:
+      the model is what settles the answer, and the shared
+      <a href="/docs/conformance">conformance dataset</a> pins the agreement
+      row for row.
+    </p>
+
+    <h2>Read on</h2>
+    <ul>
+      <li><a href="/docs/architecture">Architecture</a> — the engines, the model, and the runtimes.</li>
+      <li><a href="/docs/formats">Formats</a> — the four syntaxes and their primary engines.</li>
+      <li><a href="/docs/conformance">Conformance</a> — the shared executable contract.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

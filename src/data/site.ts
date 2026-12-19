@@ -64,6 +64,11 @@ export const DOCS_NAV: DocsEntry[] = [
     blurb: 'The leptris/yeptris/teptris engines, the shared model, and the runtimes that bind them.',
   },
   {
+    href: '/docs/engines',
+    label: 'Engines',
+    blurb: 'The leptris engine family — leptris (XML), yeptris (YAML and JSON), teptris (TOML).',
+  },
+  {
     href: '/docs/ruby',
     label: 'Ruby',
     blurb: 'The moxml gem — the XML processing model for Ruby.',
