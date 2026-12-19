@@ -5,14 +5,14 @@ import Logo from '~/components/Logo.astro';
 
 <BaseLayout
   title="About — moxml"
-  description="moxml is the serializer engine for XML, JSON, TOML and YAML — four strokes, one M, one committed answer across Ruby, Python, TypeScript and C."
+  description="moxml is the serializer engine for XML, JSON, TOML and YAML — four strokes, one M, one model over the leptris, yeptris and teptris engines, across Ruby, Rust, Python, TypeScript and C."
 >
   <section class="page-head">
     <div class="wrap">
       <p class="sec-label">About</p>
       <h1 class="sec-title">Why <em>moxml</em>?</h1>
       <p class="sec-lede">
-        Four serialization formats, one engine, one committed answer.
+        Four serialization formats, one model, one committed answer.
       </p>
     </div>
   </section>
@@ -28,11 +28,11 @@ import Logo from '~/components/Logo.astro';
       The moxml mark is <strong>four strokes, one M</strong>. Each stroke is a
       serialization format in its own permanent colour: <strong>XML</strong>
       in magenta, <strong>JSON</strong> in violet, <strong>TOML</strong> in
-      azure, <strong>YAML</strong> in cyan. Together they draw a single <strong>M</strong> — the letter of the name, and the engine that carries
+      azure, <strong>YAML</strong> in cyan. Together they draw a single <strong>M</strong> — the letter of the name, and the model that carries
       all four formats through one model.
     </p>
     <p>
-      Where the strokes meet sits a paper-coloured node: the engine itself.
+      Where the strokes meet sits a paper-coloured node: the model itself.
       Every format passes through the same committed answer. The strokes sit
       on a rounded chip tile so the mark keeps its silhouette at favicon size
       and on any page background, in light and dark palettes alike.
@@ -45,8 +45,10 @@ import Logo from '~/components/Logo.astro';
       committed answer to every semantic question behind a Ruby XML facade —
       node identity, document order, namespaces, XPath 1.0 result semantics,
       serialization, canonicalization, validation. It has grown into the
-      serializer engine for <strong>XML, JSON, TOML and YAML</strong>, with a
-      Rust core and runtimes for Ruby, Python, TypeScript and C.
+      serializer engine for <strong>XML, JSON, TOML and YAML</strong>, using
+      the primary engines <strong>leptris</strong> (XML),
+      <strong>yeptris</strong> (YAML and JSON) and <strong>teptris</strong>
+      (TOML), with runtimes for Ruby, Rust, Python, TypeScript and C.
     </p>
     <p>
       The name stayed because the idea stayed: <em>which engine is running is
@@ -55,7 +57,7 @@ import Logo from '~/components/Logo.astro';
 
     <hr class="asterism" />
 
-    <h2>What the engine promises</h2>
+    <h2>What moxml promises</h2>
     <p> <strong>One committed answer.</strong> moxml owns the answer to every
       semantic question — not each runtime, not each engine. The processing
       model is written down normatively and pinned as executable
@@ -68,10 +70,11 @@ import Logo from '~/components/Logo.astro';
       different answer. Where engines genuinely diverge, the divergence is
       registered and pinned — an undocumented difference is a bug.
     </p>
-    <p> <strong>Every runtime, one behaviour.</strong> The engine is Rust;
-      bindings carry the same model to Ruby (magnus), Python (pyo3),
-      TypeScript (WebAssembly), and C. A program written against one runtime
-      produces the same observable outcome on every other.
+    <p> <strong>Every runtime, one behaviour.</strong> The leptris, yeptris
+      and teptris engines do the parsing and evaluation; the runtimes carry
+      the same model to Ruby, Rust, Python, TypeScript and C. A program
+      written against one runtime produces the same observable outcome on
+      every other.
     </p>
 
     <hr class="asterism" />

@@ -1,6 +1,6 @@
 ---
-title: "Introducing moxml: one engine for XML, JSON, TOML and YAML"
-description: "moxml has a new home at github.com/moxml and www.moxml.org — the serializer engine for four formats, one Rust engine, runtimes for Ruby, Python, TypeScript and C."
+title: "Introducing moxml: one model for XML, JSON, TOML and YAML"
+description: "moxml has a new home at github.com/moxml and www.moxml.org — the serializer engine for four formats, one model over the leptris, yeptris and teptris engines, runtimes for Ruby, Rust, Python, TypeScript and C."
 pubDate: 2026-12-18
 author: the moxml team
 tags:
@@ -15,11 +15,13 @@ processing model was built for — and the scope is now wider.
 
 **moxml is the serializer engine for XML, JSON, TOML and YAML.**
 
-One Rust engine owns the answers, and the runtimes bring the same model to
-the languages programs live in:
+One model owns the answers, over the primary engines **leptris** (XML),
+**yeptris** (YAML and JSON) and **teptris** (TOML), and the runtimes bring
+the same model to the languages programs live in:
 
-- **Ruby** — the `moxml` gem, built over magnus;
-- **Python** — the pyo3 runtime, in development;
+- **Ruby** — the `moxml` gem, with leptris as the primary adapter;
+- **Rust** — the `moxml` crate, the model and the document layer;
+- **Python** — the pyo3 runtime;
 - **TypeScript** — `moxml` over WebAssembly;
 - **C** — a C library over a stable ABI, on the roadmap.
 
@@ -39,7 +41,7 @@ families — drives every runtime row for row. Read the
 The new mark is four strokes, one **M**: each stroke is a format in its own
 colour — XML in magenta, JSON in violet, TOML in azure, YAML in cyan — and
 together they draw the letter of the name. The node where they meet is the
-engine. The [about page](/about) tells the full story.
+model. The [about page](/about) tells the full story.
 
 ## Start here
 

@@ -52,9 +52,10 @@ pip install moxml
 
 ## One model, every runtime
 
-These are bindings, not re-implementations: the same Rust model answers in
-Ruby, Python, TypeScript and Rust, and the shared conformance dataset pins
-the agreement row for row.
+These are bindings, not re-implementations: the same model answers in
+Ruby, Rust, Python and TypeScript, over the primary engines leptris (XML),
+yeptris (YAML and JSON) and teptris (TOML), and the shared conformance
+dataset pins the agreement row for row.
 
 - [Python guide](/docs/python)
 - [TypeScript guide](/docs/typescript)

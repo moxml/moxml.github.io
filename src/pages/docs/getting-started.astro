@@ -17,12 +17,23 @@ import { VERSIONS } from '~/data/site';
     <h2>Pick a runtime</h2>
     <table>
       <tr><th>runtime</th><th>package</th><th>install</th></tr>
-      <tr><td>Ruby (magnus)</td><td><code>moxml</code> v{VERSIONS.gem}</td><td><code>gem install moxml</code></td></tr>
+      <tr><td>Ruby (leptris primary)</td><td><code>moxml</code> v{VERSIONS.gem}</td><td><code>gem install moxml</code></td></tr>
       <tr><td>Rust</td><td><code>moxml</code> v{VERSIONS.rs}</td><td><code>cargo add moxml</code></td></tr>
       <tr><td>TypeScript (wasm)</td><td><code>moxml</code> v{VERSIONS.ts}</td><td><code>npm install moxml</code></td></tr>
       <tr><td>Python (pyo3)</td><td><code>moxml</code> v{VERSIONS.py}</td><td><code>pip install moxml</code></td></tr>
       <tr><td>C (C ABI)</td><td>roadmap</td><td><a href="/docs/c">guide</a></td></tr>
     </table>
+
+    <h2>The engines</h2>
+    <p>
+      moxml uses the <strong>leptris</strong> engine family as its primary
+      engines: <strong>leptris</strong> for XML (parsing, XPath 1.0, XSLT,
+      XQuery, canonicalization), <strong>yeptris</strong> for YAML and JSON,
+      and <strong>teptris</strong> for TOML. Each engine ships bindings for
+      Ruby, Rust, Python and TypeScript — native and WebAssembly.
+      <a href="/docs/architecture">Architecture</a> explains how the layers
+      fit together.
+    </p>
 
     <h2>Ruby</h2>
     <CodeBlock lang="ruby" title="first-parse.rb" code={`require "moxml"

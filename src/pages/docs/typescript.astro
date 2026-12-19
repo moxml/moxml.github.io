@@ -12,7 +12,7 @@ import { SITE, VERSIONS } from '~/data/site';
   <DocsShell
     crumb="TypeScript"
     title="TypeScript — moxml"
-    lede="The moxml model in TypeScript over the WebAssembly runtime. The same engine and the same committed answers, in browsers and Node."
+    lede="The moxml model in TypeScript over the WebAssembly runtime — leptris on the engine tier and the same committed answers, in browsers and Node."
   >
     <h2>Install</h2>
     <CodeBlock lang="bash" code={`npm install moxml`} />
@@ -35,9 +35,10 @@ console.log(doc.toXml());`} />
 
     <h2>The runtime</h2>
     <p>
-      The WebAssembly runtime is the same engine everywhere — no
-      browser-versus-Node divergence. TypeScript is a binding over the
-      engine, not a second implementation of the model.
+      The WebAssembly runtime is the same engine everywhere — leptris,
+      compiled to wasm32, for XML, with yeptris and teptris the same way for
+      YAML/JSON and TOML — no browser-versus-Node divergence. TypeScript is a
+      binding over the engine, not a second implementation of the model.
     </p>
 
     <h2>Release and source</h2>

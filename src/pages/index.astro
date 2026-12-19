@@ -88,7 +88,7 @@ const formats = [
     color: 'var(--color-periwinkle-deep)',
     href: '/docs/formats',
     name: 'TOML',
-    blurb: 'One TOML document model — tables, arrays, datetimes — carried by the same engine, never a second dialect.',
+    blurb: 'One TOML document model — tables, arrays, datetimes — carried by teptris and modelled the same way, never a second dialect.',
   },
   {
     tag: 'YAML',
@@ -100,9 +100,10 @@ const formats = [
 ];
 
 const runtimes = [
-  { name: 'Ruby', how: 'magnus', href: '/docs/ruby', note: 'the moxml gem' },
+  { name: 'Ruby', how: 'leptris', href: '/docs/ruby', note: 'the moxml gem' },
+  { name: 'Rust', how: 'crate', href: '/docs/rust', note: 'cargo add moxml' },
   { name: 'Python', how: 'pyo3', href: '/docs/python', note: 'pip install moxml' },
-  { name: 'TypeScript', how: 'WebAssembly', href: '/docs/typescript', note: 'moxml' },
+  { name: 'TypeScript', how: 'WebAssembly', href: '/docs/typescript', note: 'npm install moxml' },
   { name: 'C', how: 'C ABI', href: '/docs/c', note: 'on the roadmap' },
 ];
 ---
@@ -113,18 +114,20 @@ const runtimes = [
     <div class="hero-inner">
       <div class="hero-copy"> <span class="etym">XML · JSON · TOML · YAML</span>
         <h1 class="hero-title">
-          One engine.<br /><em>Every format.</em>
+          One model.<br /><em>Every format.</em>
         </h1>
         <p class="hero-lede"> <strong>moxml</strong> is the serializer engine for XML, JSON, TOML
-          and YAML — a single Rust core with runtimes for Ruby, Python,
-          TypeScript and C. One model, one committed answer per question,
-          whichever language asks it.
+          and YAML — one shared model over the primary engines
+          <strong>leptris</strong> (XML), <strong>yeptris</strong> (YAML and JSON)
+          and <strong>teptris</strong> (TOML), with runtimes for Ruby, Rust,
+          Python, TypeScript and C. One model, one committed answer per
+          question, whichever language asks it.
         </p>
         <div class="hero-actions"> <a class="btn solid" href="/docs/getting-started">Get started</a> <a class="btn" href="/docs">Read the docs</a>
         </div>
         <ul class="hero-points">
           <li><strong>Four formats, one model</strong> — XML, JSON, TOML and YAML share the same semantic contract.</li>
-          <li><strong>Four runtimes, one answer</strong> — Ruby (magnus), Python (pyo3), TypeScript (WebAssembly), and a C library.</li>
+          <li><strong>Five runtimes, one answer</strong> — Ruby, Rust, Python, TypeScript and a C library, on the primary engines leptris, yeptris and teptris.</li>
           <li><strong>Loud, never silent</strong> — where an engine cannot answer, it fails with a named error; nothing diverges quietly.</li>
         </ul>
       </div>
@@ -140,8 +143,8 @@ const runtimes = [
   <!-- ————— stats band ————— -->
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><span class="n" data-count="4">0</span><span class="l">serialization formats in one engine</span></div>
-      <div class="stat"><span class="n" data-count="4">0</span><span class="l">runtimes — Ruby · Python · TypeScript · C</span></div>
+      <div class="stat"><span class="n" data-count="4">0</span><span class="l">serialization formats in one model</span></div>
+      <div class="stat"><span class="n" data-count="5">0</span><span class="l">runtimes — Ruby · Rust · Python · TypeScript · C</span></div>
       <div class="stat"><span class="n" data-count="177">0</span><span class="l">conformance cases in the shared suite</span></div>
       <div class="stat"><span class="n" data-raw="one">one</span><span class="l">committed answer per semantic question</span></div>
     </div>
@@ -154,7 +157,7 @@ const runtimes = [
         <div class="orbit">
           <Logo variant="full" size={320} class="medallion" alt="the moxml mark — four strokes, one M" />
         </div>
-        <p class="medallion-caption">XML · JSON · TOML · YAML — one letter, one engine</p>
+        <p class="medallion-caption">XML · JSON · TOML · YAML — one letter, one model</p>
       </div>
       <div class="motif-text">
         <p class="sec-label reveal" data-num="01">The mark</p>
@@ -162,11 +165,11 @@ const runtimes = [
         <p class="reveal" data-d="1">
           Each stroke of the mark is a serialization format in its own
           permanent colour: <strong>XML</strong>, <strong>JSON</strong>, <strong>TOML</strong> and <strong>YAML</strong>. Together they draw
-          a single <strong>M</strong> — the name, and the engine that carries
-          all four formats through one model.
+          a single <strong>M</strong> — the name, and the model that the
+          engines carry all four formats through.
         </p>
         <p class="reveal" data-d="2">
-          Where the strokes meet sits the engine: a node that every format
+          Where the strokes meet sits the model: a node that every format
           passes through, answering each question the same way every time. <strong>Which runtime is running is a deployment decision, never an
           API decision.</strong>
         </p>
@@ -200,9 +203,10 @@ const runtimes = [
         <div class="feat feat-bound sage reveal" data-d="1"> <span class="big">4<small> formats</small></span>
           <h3>XML · JSON · TOML · YAML</h3>
           <p>
-            Four serialization formats over the same engine and the same
-            answer discipline. One Rust core carries the document model, and
-            new syntaxes join the model — never a second dialect.
+            Four serialization formats over the same model and the same
+            answer discipline — <strong>leptris</strong> carries XML,
+            <strong>yeptris</strong> carries YAML and JSON, <strong>teptris</strong>
+            carries TOML. A new syntax joins the model — never a second dialect.
           </p>
         </div>
         <div class="feat feat-conform reveal"> <span class="big">177<small> pinned cases</small></span>
@@ -214,12 +218,12 @@ const runtimes = [
             drives every runtime row for row.
           </p>
         </div>
-        <div class="feat feat-compact periwinkle reveal" data-d="1"> <span class="big">4<small> runtimes</small></span>
+        <div class="feat feat-compact periwinkle reveal" data-d="1"> <span class="big">5<small> runtimes</small></span>
           <h3>Runtimes that feel native</h3>
           <p>
-            Ruby through <strong>magnus</strong>, Python through <strong>pyo3</strong>, TypeScript through <strong>WebAssembly</strong>,
-            and a <strong>C library</strong> over one ABI. Same engine, same
-            semantics, every language.
+            Ruby (leptris primary), Rust (the moxml crate), Python (<strong>pyo3</strong>),
+            TypeScript (<strong>WebAssembly</strong>), and a <strong>C library</strong> over one
+            ABI — the same engines, the same model, the same semantics in every language.
           </p>
         </div>
         <div class="feat feat-sax sage reveal" data-d="2"> <span class="big">loud<small> not silent</small></span>
@@ -235,16 +239,16 @@ const runtimes = [
           <p>
             Parse, query, serialize, canonicalize, validate. The surface is
             narrow enough to learn in an afternoon; the model underneath
-            answers every edge case the same way in Ruby, Python, TypeScript
-            or C.
+            answers every edge case the same way in Ruby, Rust, Python,
+            TypeScript or C.
           </p>
         </div>
         <div class="feat feat-cli reveal" data-d="2">
           <h3>Made to be embedded</h3>
           <p>
-            No global state, no hidden configuration. The engine is the
-            library; the runtimes are bindings; the model lives in one place
-            and is tested as one contract.
+            No global state, no hidden configuration. The engines are the
+            libraries; the runtimes are bindings; the model lives in one
+            place and is tested as one contract.
           </p>
         </div>
       </div>
@@ -278,10 +282,11 @@ const runtimes = [
       <p class="sec-label reveal" data-num="04">The runtimes</p>
       <h2 class="sec-title reveal">Write it once. <em>Run it anywhere.</em></h2>
       <p class="sec-lede reveal" data-d="1">
-        The engine is Rust; the runtimes bring the same model to the languages
-        your programs already live in.
+        The engines are leptris (XML), yeptris (YAML and JSON) and teptris
+        (TOML); the runtimes bring the same model to the languages your
+        programs already live in.
       </p>
-      <div class="card-grid card-grid-4">
+      <div class="card-grid">
         {runtimes.map((r) => (
           <a class="card reveal" href={r.href}>
             <span class="card-tag">{r.how}</span>
@@ -363,10 +368,10 @@ print(doc.to_xml())
   <!-- ————— CTA ————— -->
   <section class="cta">
     <div class="cta-inner">
-      <h2 class="reveal">One engine.<br /><em>Every format.</em></h2>
+      <h2 class="reveal">One model.<br /><em>Every format.</em></h2>
       <p class="reveal" data-d="1">
-        XML, JSON, TOML and YAML — one Rust core, one committed answer,
-        every runtime.
+        XML, JSON, TOML and YAML — leptris, yeptris and teptris under one
+        model, one committed answer, every runtime.
       </p>
       <div class="reveal" data-d="2"> <code class="quick">gem install moxml · cargo add moxml · npm install moxml · pip install moxml</code>
       </div>

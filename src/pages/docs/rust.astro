@@ -7,12 +7,12 @@ import { SITE, VERSIONS } from '~/data/site';
 
 <BaseLayout
   title="Rust — moxml docs"
-  description="The moxml Rust crate: the XML processing model in Rust — document parse/build/serialize, inclusive C14N and the canonical digest, and the harmonization faces every runtime binds."
+  description="The moxml Rust crate: the XML processing model in Rust — document parse/build/serialize, inclusive C14N and the canonical digest, and the harmonization faces every runtime binds over the leptris, yeptris and teptris engines."
 >
   <DocsShell
     crumb="Rust"
     title="Rust — the moxml crate"
-    lede="The Rust crate is the home of the model: the document layer, inclusive C14N and canonical digest, and the harmonization faces every runtime binds."
+    lede="The Rust crate is the home of the model: the document layer, inclusive C14N and canonical digest, and the harmonization faces every runtime binds over the leptris, yeptris and teptris engines."
   >
     <h2>Install</h2>
     <CodeBlock lang="bash" code={`cargo add moxml`} />
@@ -73,7 +73,8 @@ println!("{}", doc.to_xml()?);`} />
         <code>element_rows</code>, <code>canonicalize</code>,
         <code>canonical_digest</code>), the <code>NodeId</code> handle layer,
         <code>QName</code>, <code>ElementSpec</code> and the
-        <code>Engine</code> seam.</li>
+        <code>Engine</code> seam the engine bindings implement (leptris for
+        XML; yeptris for YAML and JSON; teptris for TOML).</li>
       <li><code>c14n</code> — inclusive Canonical XML 1.0/1.1 and the
         lowercase SHA-256 canonical digest.</li>
       <li><code>lexical</code> — the XSD built-in lexical table

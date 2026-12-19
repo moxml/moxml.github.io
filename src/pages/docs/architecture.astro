@@ -5,27 +5,39 @@ import DocsShell from '~/components/DocsShell.astro';
 
 <BaseLayout
   title="Architecture — moxml docs"
-  description="The moxml architecture: one Rust engine, one shared processing model, and runtime bindings for Ruby (magnus), Python (pyo3), TypeScript (WebAssembly) and C."
+  description="The moxml architecture: the leptris (XML), yeptris (YAML and JSON) and teptris (TOML) engines, one shared processing model, and runtimes for Ruby, Rust, Python, TypeScript and C."
 >
   <DocsShell
     crumb="Architecture"
-    title="One engine, one model, every runtime"
-    lede="moxml separates what parses and evaluates from what owns the answer. The engine is Rust; the model is the contract; the runtimes are bindings of the same two."
+    title="Three engines, one model, every runtime"
+    lede="moxml separates what parses and evaluates from what owns the answer. The engines are leptris, yeptris and teptris; the model is the contract; the runtimes are bindings of the same two."
   >
     <h2>The layers</h2>
     <table>
       <tr><th>layer</th><th>owns</th><th>face</th></tr>
-      <tr><td><strong>Engine</strong></td><td>Parse, evaluate, serialize — the work over the input.</td><td>Rust engine, one per format</td></tr>
+      <tr><td><strong>Engines</strong></td><td>Parse, evaluate, serialize — the work over the input.</td><td>leptris (XML) · yeptris (YAML, JSON) · teptris (TOML)</td></tr>
       <tr><td><strong>Model + harmonization</strong></td><td>One committed answer to every semantic question: identity, order, namespaces, result semantics, serialization shapes, validation, errors.</td><td>moxml processing model</td></tr>
-      <tr><td><strong>Runtime binding</strong></td><td>The same model in the language your program lives in.</td><td>Ruby · Python · TypeScript · C</td></tr>
+      <tr><td><strong>Runtime binding</strong></td><td>The same model in the language your program lives in.</td><td>Ruby · Rust · Python · TypeScript · C</td></tr>
     </table>
 
-    <h2>The engine</h2>
+    <h2>The engines</h2>
     <p>
-      The engine is a <strong>Rust</strong> core. It does the work — parsing,
-      querying, serialization, canonicalization, validation — and the model
-      decides what every observable result means. Which engine runs is a
-      deployment decision, never an API decision.
+      moxml uses the <strong>leptris</strong> engine family as its primary
+      engines, one per format:
+    </p>
+    <ul>
+      <li><strong>leptris</strong> — XML: parsing, XPath 1.0, XSLT, XQuery,
+        canonicalization.</li>
+      <li><strong>yeptris</strong> — YAML 1.2 and JSON.</li>
+      <li><strong>teptris</strong> — TOML.</li>
+    </ul>
+    <p>
+      Each is a pure C engine with zero required runtime dependencies and
+      bindings for Ruby, Rust, Python and TypeScript — native and
+      WebAssembly — so the same engine runs everywhere. The engine does the
+      work — parsing, querying, serialization, canonicalization, validation —
+      and the model decides what every observable result means. Which engine
+      runs is a deployment decision, never an API decision.
     </p>
 
     <h2>The model is the contract</h2>
@@ -49,16 +61,19 @@ import DocsShell from '~/components/DocsShell.astro';
 
     <h2>The runtimes</h2>
     <ul>
-      <li><strong>Ruby</strong> — the <code>moxml</code> gem, built over <strong>magnus</strong>.</li>
+      <li><strong>Ruby</strong> — the <code>moxml</code> gem, with leptris as the primary adapter.</li>
+      <li><strong>Rust</strong> — the <code>moxml</code> crate: the model and the document layer.</li>
       <li><strong>Python</strong> — <code>moxml</code>, built over <strong>pyo3</strong>.</li>
       <li><strong>TypeScript</strong> — <code>moxml</code>, compiled to <strong>WebAssembly</strong>.</li>
-      <li><strong>C</strong> — the C library, a stable C ABI over the engine.</li>
+      <li><strong>C</strong> — the C library, a stable C ABI.</li>
     </ul>
 
     <h2>The formats</h2>
     <p>
-      XML, JSON, TOML and YAML all land on the same engine and the same
-      model. A format is a syntax — never a second dialect. Read <a href="/docs/formats">the formats guide</a> for the four.
+      XML, JSON, TOML and YAML land on the same model over their primary
+      engines — XML on leptris, YAML and JSON on yeptris, TOML on teptris. A
+      format is a syntax — never a second dialect. Read
+      <a href="/docs/formats">the formats guide</a> for the four.
     </p>
 
     <h2>Conformance is the guarantee</h2>

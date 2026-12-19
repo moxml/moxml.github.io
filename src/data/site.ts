@@ -2,7 +2,7 @@ export const SITE = {
   name: 'moxml',
   title: 'moxml — the serializer engine for XML, JSON, TOML and YAML',
   description:
-    'moxml is the serializer engine for XML, JSON, TOML and YAML: one Rust engine with runtimes for Ruby, Python, TypeScript and C.',
+    'moxml is the serializer engine for XML, JSON, TOML and YAML: one processing model over the leptris, yeptris and teptris engines, with runtimes for Ruby, Rust, Python, TypeScript and C.',
   url: 'https://www.moxml.org',
   githubOrg: 'https://github.com/moxml',
   githubRuby: 'https://github.com/moxml/moxml-ruby',
@@ -56,12 +56,12 @@ export const DOCS_NAV: DocsEntry[] = [
   {
     href: '/docs/formats',
     label: 'Formats',
-    blurb: 'XML, JSON, TOML and YAML — one engine, one model, four syntaxes.',
+    blurb: 'XML, JSON, TOML and YAML — one model, four syntaxes, three engines.',
   },
   {
     href: '/docs/architecture',
     label: 'Architecture',
-    blurb: 'The Rust engine, the shared model, and the runtimes that bind them.',
+    blurb: 'The leptris/yeptris/teptris engines, the shared model, and the runtimes that bind them.',
   },
   {
     href: '/docs/ruby',

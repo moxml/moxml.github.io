@@ -5,26 +5,27 @@ import DocsShell from '~/components/DocsShell.astro';
 
 <BaseLayout
   title="Formats — moxml docs"
-  description="XML, JSON, TOML and YAML over the moxml serializer engine: one document model and one committed answer per semantic question."
+  description="XML, JSON, TOML and YAML over the moxml serializer engine: one document model, the leptris, yeptris and teptris engines, and one committed answer per semantic question."
 >
   <DocsShell
     crumb="Formats"
     title="Four formats, one model"
-    lede="XML, JSON, TOML and YAML are four syntaxes over the same engine and the same answer discipline. A format never gets its own dialect."
+    lede="XML, JSON, TOML and YAML are four syntaxes over the same model and the same answer discipline — XML on leptris, YAML and JSON on yeptris, TOML on teptris. A format never gets its own dialect."
   >
     <h2>The four formats</h2>
     <p>
       moxml is a serializer engine: a document goes in as one of the four
-      formats, is represented in the engine's model, and is serialized back
-      out with a committed, deterministic shape. The semantics are the
-      model's — not the parser's and not the language's.
+      formats, is carried by its primary engine, is represented in the
+      model, and is serialized back out with a committed, deterministic
+      shape. The semantics are the model's — not the parser's and not the
+      language's.
     </p>
     <table>
-      <tr><th>format</th><th>colour</th><th>focus</th></tr>
-      <tr><td><strong>XML</strong></td><td>magenta</td><td>Object model, document order, namespaces, XPath 1.0, canonicalization, schema semantics.</td></tr>
-      <tr><td><strong>JSON</strong></td><td>violet</td><td>The JSON syntax over the same committed answers for parse and serialize.</td></tr>
-      <tr><td><strong>TOML</strong></td><td>azure</td><td>Tables, arrays and datetimes carried by the same engine; one TOML document model.</td></tr>
-      <tr><td><strong>YAML</strong></td><td>cyan</td><td>YAML anchors, tags and streams — one answer for every runtime.</td></tr>
+      <tr><th>format</th><th>primary engine</th><th>colour</th><th>focus</th></tr>
+      <tr><td><strong>XML</strong></td><td><strong>leptris</strong></td><td>magenta</td><td>Object model, document order, namespaces, XPath 1.0, canonicalization, schema semantics.</td></tr>
+      <tr><td><strong>JSON</strong></td><td><strong>yeptris</strong></td><td>violet</td><td>The JSON syntax over the same committed answers for parse and serialize.</td></tr>
+      <tr><td><strong>TOML</strong></td><td><strong>teptris</strong></td><td>azure</td><td>Tables, arrays and datetimes carried by the same model; one TOML document model.</td></tr>
+      <tr><td><strong>YAML</strong></td><td><strong>yeptris</strong></td><td>cyan</td><td>YAML anchors, tags and streams — one answer for every runtime.</td></tr>
     </table>
 
     <h2>Why a shared model matters</h2>
@@ -40,15 +41,16 @@ import DocsShell from '~/components/DocsShell.astro';
     <h2>Formats are syntax; the model is the contract</h2>
     <p>
       Adding a format does not add a second set of semantics. It adds a
-      syntax that the engine can read and write over the model every runtime
-      already implements. Where a format cannot express something the model
-      requires, the engine degrades <strong>loudly</strong> — a named error,
-      never a silently different answer.
+      syntax that its engine — leptris, yeptris or teptris — can read and
+      write over the model every runtime already implements. Where a format
+      cannot express something the model requires, the engine degrades
+      <strong>loudly</strong> — a named error, never a silently different
+      answer.
     </p>
 
     <h2>Read on</h2>
     <ul>
-      <li><a href="/docs/architecture">Architecture</a> — the layers, the engine, and the runtimes.</li>
+      <li><a href="/docs/architecture">Architecture</a> — the engines, the model, and the runtimes.</li>
       <li><a href="/docs/conformance">Conformance</a> — how the answers are pinned across languages.</li>
     </ul>
   </DocsShell>
