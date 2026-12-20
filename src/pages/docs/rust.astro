@@ -43,6 +43,21 @@ fn main() -> Result<(), moxml::document::Error> {
       nesting cap; external entities, external subsets and parameter entities
       are always rejected.</p>
 
+    <h2>The leptris engine backend</h2>
+    <p>The <code>leptris-engine</code> feature adds
+      <code>moxml::document::LeptrisEngine</code>, an <code>Engine</code>
+      implementation over libleptris through the <code>leptris</code>
+      1.11.0 crate: parse (parse options, node kinds, namespaces, attribute
+      snapshot, mixed children, document-level prolog/epilog nodes) and
+      serialize (builds a libleptris document from the arena). It requires
+      libleptris at link time (<code>LEPTRIS_LIB_PATH</code> or a system
+      install).</p>
+    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = { version = "0.1.11", features = ["leptris-engine"] }`} />
+    <p>The feature is additive: <code>ReferenceEngine</code> stays the
+      default <code>Document::parse</code> engine, and
+      <code>LeptrisEngine</code> is exercised against it by the parity
+      suite in <code>tests/leptris_engine.rs</code>.</p>
+
     <h2>Canonical XML and the digest</h2>
     <CodeBlock lang="rust" title="rust-c14n.rs" code={`use moxml::c14n::{canonical_digest_xml, canonicalize_xml, CanonicalizeOptions};
 
@@ -74,7 +89,9 @@ println!("{}", doc.to_xml()?);`} />
         <code>canonical_digest</code>), the <code>NodeId</code> handle layer,
         <code>QName</code>, <code>ElementSpec</code> and the
         <code>Engine</code> seam the engine bindings implement (leptris for
-        XML; yeptris for YAML and JSON; teptris for TOML).</li>
+        XML; yeptris for YAML and JSON; teptris for TOML), with
+        <code>LeptrisEngine</code> the libleptris backend behind the
+        <code>leptris-engine</code> feature.</li>
       <li><code>c14n</code> — inclusive Canonical XML 1.0/1.1 and the
         lowercase SHA-256 canonical digest.</li>
       <li><code>lexical</code> — the XSD built-in lexical table

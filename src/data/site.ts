@@ -20,12 +20,12 @@ export const SITE = {
 export const VERSIONS = {
   gem: '0.6.57',
   gemDate: '2026-12-18',
-  rs: '0.1.10',
-  rsDate: '2026-12-19',
-  ts: '0.1.9',
-  tsDate: '2026-12-19',
-  py: '0.1.0',
-  pyDate: '2026-12-19',
+  rs: '0.1.11',
+  rsDate: '2026-12-20',
+  ts: '0.1.10',
+  tsDate: '2026-12-20',
+  py: '0.1.1',
+  pyDate: '2026-12-20',
 } as const;
 
 export interface NavEntry {

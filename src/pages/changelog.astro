@@ -31,15 +31,16 @@ import { SITE, VERSIONS } from '~/data/site';
       <h2>moxml Rust crate <span class="pill">v{VERSIONS.rs}</span></h2>
       <p> <span class="pill sage">{VERSIONS.rsDate}</span> — the Rust runtime:
         the document API, the harmonization faces and the conformance rows
-        mirrored from the model. This release adds the XML C14N and
-        canonical digest faces (<code>canonicalize</code>,
-        <code>canonical_digest</code>, the one-crossing helpers) and pins
-        the c14n conformance family. Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
+        mirrored from the model. This release adds the leptris engine
+        backend — <code>LeptrisEngine</code> (parse and build/serialize
+        over libleptris through the <code>leptris</code> 1.11.0 crate)
+        behind the <code>leptris-engine</code> feature, with a parity
+        suite against the reference engine. Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
       </p>
 
       <h2>moxml <span class="pill">v{VERSIONS.ts}</span></h2>
       <p> <span class="pill sage">{VERSIONS.tsDate}</span> — the TypeScript
-        runtime over WebAssembly. Rides the moxml-rs v0.1.10 pin and
+        runtime over WebAssembly. Rides the moxml-rs v0.1.11 pin and
         exposes the model C14N and canonical digest faces
         (<code>canonicalizeXml</code>, <code>canonicalDigestXml</code>);
         a failed <code>initEngine</code>/<code>initModel</code> is no
@@ -49,7 +50,7 @@ import { SITE, VERSIONS } from '~/data/site';
 
       <h2>moxml Python package <span class="pill">v{VERSIONS.py}</span></h2>
       <p> <span class="pill sage">{VERSIONS.pyDate}</span> — the Python
-        runtime: PyO3 bindings over moxml-rs — <code>parse</code>,
+        runtime: PyO3 bindings over moxml-rs 0.1.11 — <code>parse</code>,
         <code>Document</code> (<code>to_xml</code>,
         <code>element_rows</code>, <code>canonicalize</code>,
         <code>canonical_digest</code>, node handles), the model faces and
