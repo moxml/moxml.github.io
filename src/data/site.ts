@@ -13,18 +13,18 @@ export const SITE = {
   githubC: 'https://github.com/moxml/moxml-c',
   rubygems: 'https://rubygems.org/gems/moxml',
   crates: 'https://crates.io/crates/moxml',
-  npm: 'https://www.npmjs.com/package/moxml',
+  npm: 'https://www.npmjs.com/package/@moxml/moxml',
   pypi: 'https://pypi.org/project/moxml/',
 } as const;
 
 export const VERSIONS = {
   gem: '0.6.58',
   gemDate: '2026-12-20',
-  rs: '0.1.11',
+  rs: '0.1.12',
   rsDate: '2026-12-20',
-  ts: '0.1.10',
+  ts: '0.1.11',
   tsDate: '2026-12-20',
-  py: '0.1.1',
+  py: '0.1.2',
   pyDate: '2026-12-20',
 } as const;
 

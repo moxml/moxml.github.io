@@ -47,16 +47,33 @@ fn main() -> Result<(), moxml::document::Error> {
     <p>The <code>leptris-engine</code> feature adds
       <code>moxml::document::LeptrisEngine</code>, an <code>Engine</code>
       implementation over libleptris through the <code>leptris</code>
-      1.11.0 crate: parse (parse options, node kinds, namespaces, attribute
+      1.10.2 crate: parse (parse options, node kinds, namespaces, attribute
       snapshot, mixed children, document-level prolog/epilog nodes) and
       serialize (builds a libleptris document from the arena). It requires
       libleptris at link time (<code>LEPTRIS_LIB_PATH</code> or a system
       install).</p>
-    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = { version = "0.1.11", features = ["leptris-engine"] }`} />
+    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = { version = "0.1.12", default-features = false, features = ["leptris-engine"] }`} />
     <p>The feature is additive: <code>ReferenceEngine</code> stays the
       default <code>Document::parse</code> engine, and
       <code>LeptrisEngine</code> is exercised against it by the parity
-      suite in <code>tests/leptris_engine.rs</code>.</p>
+      suite in <code>tests/leptris_engine.rs</code>. The
+      <code>strict-admission</code> face (which owns the quick-xml
+      dependency) is gated separately: a <code>leptris-engine</code>-only
+      build carries no quick-xml.</p>
+
+    <h2>HTML processing-model face</h2>
+    <p>With <code>leptris-engine</code>, <code>Document::parse_html</code>
+      (WHATWG lane), <code>Document::parse_html4</code> (libxml2/Nokogiri
+      lane) and <code>Document::parse_html_with</code> parse HTML into the
+      same arena as XML, and <code>Document::to_html</code> /
+      <code>to_html_with</code> serialize with the HTML method: void
+      elements unclosed, raw <code>script</code>/<code>style</code> text,
+      no XML declaration. <code>element_rows</code>, node handles and
+      canonicalization work unchanged.</p>
+    <CodeBlock lang="rust" title="rust-html.rs" code={`use moxml::document::Document;
+
+let doc = Document::parse_html(b"<ul><li>one<li>two</ul>")?;
+println!("{}", doc.to_html()?);`} />
 
     <h2>Canonical XML and the digest</h2>
     <CodeBlock lang="rust" title="rust-c14n.rs" code={`use moxml::c14n::{canonical_digest_xml, canonicalize_xml, CanonicalizeOptions};
@@ -85,6 +102,7 @@ println!("{}", doc.to_xml()?);`} />
     <ul>
       <li><code>document</code> — <code>Document</code> (<code>parse</code>,
         <code>parse_with</code>, <code>build</code>, <code>to_xml</code>,
+        <code>parse_html</code>, <code>parse_html4</code>, <code>to_html</code>,
         <code>element_rows</code>, <code>canonicalize</code>,
         <code>canonical_digest</code>), the <code>NodeId</code> handle layer,
         <code>QName</code>, <code>ElementSpec</code> and the

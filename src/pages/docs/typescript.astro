@@ -15,10 +15,10 @@ import { SITE, VERSIONS } from '~/data/site';
     lede="The moxml model in TypeScript over the WebAssembly runtime — leptris on the engine tier and the same committed answers, in browsers and Node."
   >
     <h2>Install</h2>
-    <CodeBlock lang="bash" code={`npm install moxml`} />
+    <CodeBlock lang="bash" code={`npm install @moxml/moxml`} />
 
     <h2>Parse and serialize</h2>
-    <CodeBlock lang="typescript" title="ts-parse.ts" code={`import { parse } from "moxml";
+    <CodeBlock lang="typescript" title="ts-parse.ts" code={`import { parse } from "@moxml/moxml";
 
 const doc = await parse('<record id="1042"><name>Ada</name></record>');
 console.log(doc.rootName());          // "record"

@@ -19,7 +19,7 @@ import { VERSIONS } from '~/data/site';
       <tr><th>runtime</th><th>package</th><th>install</th></tr>
       <tr><td>Ruby (leptris primary)</td><td><code>moxml</code> v{VERSIONS.gem}</td><td><code>gem install moxml</code></td></tr>
       <tr><td>Rust</td><td><code>moxml</code> v{VERSIONS.rs}</td><td><code>cargo add moxml</code></td></tr>
-      <tr><td>TypeScript (wasm)</td><td><code>moxml</code> v{VERSIONS.ts}</td><td><code>npm install moxml</code></td></tr>
+      <tr><td>TypeScript (wasm)</td><td><code>@moxml/moxml</code> v{VERSIONS.ts}</td><td><code>npm install @moxml/moxml</code></td></tr>
       <tr><td>Python (pyo3)</td><td><code>moxml</code> v{VERSIONS.py}</td><td><code>pip install moxml</code></td></tr>
       <tr><td>C (C ABI)</td><td>roadmap</td><td><a href="/docs/c">guide</a></td></tr>
     </table>
@@ -54,7 +54,7 @@ fn main() -> Result<(), moxml::document::Error> {
 }`} />
 
     <h2>TypeScript</h2>
-    <CodeBlock lang="typescript" title="first-parse.ts" code={`import { parse } from "moxml";
+    <CodeBlock lang="typescript" title="first-parse.ts" code={`import { parse } from "@moxml/moxml";
 
 const doc = await parse('<record id="1042">Ada</record>');
 console.log(doc.xpathCount("//record")); // 1
