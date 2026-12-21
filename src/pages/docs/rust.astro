@@ -52,7 +52,7 @@ fn main() -> Result<(), moxml::document::Error> {
       serialize (builds a libleptris document from the arena). It requires
       libleptris at link time (<code>LEPTRIS_LIB_PATH</code> or a system
       install).</p>
-    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = { version = "0.1.13", default-features = false, features = ["leptris-engine"] }`} />
+    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = { version = "0.1.14", default-features = false, features = ["leptris-engine"] }`} />
     <p>The feature is additive: <code>ReferenceEngine</code> stays the
       default <code>Document::parse</code> engine, and
       <code>LeptrisEngine</code> is exercised against it by the parity
@@ -74,6 +74,20 @@ fn main() -> Result<(), moxml::document::Error> {
 
 let doc = Document::parse_html(b"<ul><li>one<li>two</ul>")?;
 println!("{}", doc.to_html()?);`} />
+
+    <h2>XSD structural validation</h2>
+    <p><code>moxml::xsd</code> compiles a schema source and validates parsed
+      documents against it (<code>Schema::compile</code> /
+      <code>compile_xsd</code>, <code>validate</code>,
+      <code>is_valid</code>) — tier-1 element/complex-type content models,
+      attributes, wildcards, substitution groups, <code>xsi:nil</code> and
+      the builtin lexical table.</p>
+    <CodeBlock lang="rust" title="rust-xsd.rs" code={`use moxml::document::Document;
+use moxml::xsd::Schema;
+
+let schema = Schema::compile(xsd_source)?;
+let doc = Document::parse(b"<note><to>You</to></note>")?;
+assert!(schema.is_valid(&doc));`} />
 
     <h2>Canonical XML and the digest</h2>
     <CodeBlock lang="rust" title="rust-c14n.rs" code={`use moxml::c14n::{canonical_digest_xml, canonicalize_xml, CanonicalizeOptions};
