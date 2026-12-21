@@ -52,7 +52,7 @@ fn main() -> Result<(), moxml::document::Error> {
       serialize (builds a libleptris document from the arena). It requires
       libleptris at link time (<code>LEPTRIS_LIB_PATH</code> or a system
       install).</p>
-    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = { version = "0.1.14", default-features = false, features = ["leptris-engine"] }`} />
+    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = { version = "0.1.15", default-features = false, features = ["leptris-engine"] }`} />
     <p>The feature is additive: <code>ReferenceEngine</code> stays the
       default <code>Document::parse</code> engine, and
       <code>LeptrisEngine</code> is exercised against it by the parity
