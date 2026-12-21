@@ -30,22 +30,21 @@ import { SITE, VERSIONS } from '~/data/site';
 
       <h2>moxml Rust crate <span class="pill">v{VERSIONS.rs}</span></h2>
       <p> <span class="pill sage">{VERSIONS.rsDate}</span> — the Rust runtime:
-        the document API, the harmonization faces and the conformance rows
-        mirrored from the model. This release adds the leptris engine
-        backend — <code>LeptrisEngine</code> (parse and build/serialize
-        over libleptris through the <code>leptris</code> 1.11.0 crate)
-        behind the <code>leptris-engine</code> feature, with a parity
-        suite against the reference engine. Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
+        source byte spans on parsed nodes (<code>node_span</code>,
+        <code>attribute_spans</code>, <code>ElementRow::span</code>) and an
+        iterative unbounded <code>Document::build</code> with O(1)
+        <code>append_element</code>. The full engine-family interface
+        (leptris-rs, yeptris-rs, teptris-rs) ships in the same native build.
+        Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
       </p>
 
       <h2>moxml <span class="pill">v{VERSIONS.ts}</span></h2>
       <p> <span class="pill sage">{VERSIONS.tsDate}</span> — the TypeScript
-        runtime over WebAssembly. Rides the moxml-rs v0.1.11 pin and
-        exposes the model C14N and canonical digest faces
-        (<code>canonicalizeXml</code>, <code>canonicalDigestXml</code>);
-        a failed <code>initEngine</code>/<code>initModel</code> is no
-        longer memoized, so a retry with a module can bind after a failed
-        auto-init. Published on <a href={SITE.npm}>npm</a>; canonical source at <a href={SITE.githubTs}>moxml-ts</a>.
+        runtime over WebAssembly. Rides moxml-rs v0.1.17 and leptris-ts
+        1.10.7, exposes the full engine-family interface
+        (leptris-ts, yeptris-ts, teptris-ts) plus <code>parseHtml</code>, and
+        refuses entity-expansion bombs through the engine's default budget.
+        Published on <a href={SITE.npm}>npm</a>; canonical source at <a href={SITE.githubTs}>moxml-ts</a>.
       </p>
 
       <h2>moxml Python package <span class="pill">v{VERSIONS.py}</span></h2>
