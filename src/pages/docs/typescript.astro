@@ -30,6 +30,8 @@ console.log(doc.toXml());`} />
       <li><code>parse(xml)</code> — returns a <code>Document</code> over the model.</li>
       <li><code>Document</code> — <code>root()</code>, <code>rootName()</code>, <code>xpath()</code>, <code>xpathCount()</code>, <code>elementRows()</code>, <code>toXml()</code>.</li>
       <li><code>canonicalizeXml(xml)</code> / <code>canonicalDigestXml(xml)</code> — inclusive C14N and the lowercase SHA-256 canonical digest (the moxml-rs model faces).</li>
+      <li>An engine-family interface: <code>leptris</code>, <code>yeptris</code> and <code>teptris</code> bindings are re-exported, with <code>parseJson</code>/<code>serializeJson</code>, <code>parseYaml</code>/<code>parseYamlAll</code>/<code>serializeYaml</code> and <code>parseToml</code>/<code>serializeToml</code> helpers.</li>
+      <li><code>parseHtml(html)</code> — WHATWG HTML parsing through the engine tier; <code>compileXsd(schema)</code> + <code>Schema.validate(doc)</code> — XSD validation.</li>
       <li>The harmonization faces mirrored from the Rust implementation.</li>
     </ul>
 
