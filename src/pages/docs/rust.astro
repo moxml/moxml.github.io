@@ -52,7 +52,7 @@ fn main() -> Result<(), moxml::document::Error> {
       <code>LeptrisEngine</code> is the libleptris backend and the HTML/XHTML
       faces ride leptris-rs. The legacy <code>leptris-engine</code> feature
       name remains accepted.</p>
-    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = "0.1.17"`} />
+    <CodeBlock lang="toml" title="Cargo.toml" code={`moxml = "${VERSIONS.rs}"`} />
     <p><code>ReferenceEngine</code> stays the default <code>Document::parse</code>
       engine; <code>LeptrisEngine</code> is exercised against it by the parity
       suite in <code>tests/leptris_engine.rs</code>. The

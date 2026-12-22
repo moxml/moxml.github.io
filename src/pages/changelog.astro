@@ -25,17 +25,22 @@ import { SITE, VERSIONS } from '~/data/site';
       <p> <span class="pill periwinkle">{VERSIONS.gemDate}</span> — the Ruby
         runtime of the moxml model. The <code>moxml</code> gem exposes the
         processing model through a unified API over multiple XML engines; <code>leptris</code> is the primary adapter and carries a version
-        floor that the adapter enforces at load time. Full release notes: <a href={`${SITE.githubRuby}/releases`}>GitHub releases</a>.
+        floor that the adapter enforces at load time. This patch line extends
+        Nokogiri parity across the builder DSL, node insertion and attribute
+        helpers, encoding-aware serialization, namespace clearing, and adds
+        Ractor-safe worker operation across C14n, XML Signature and the core
+        document model. Full release notes: <a href={`${SITE.githubRuby}/releases`}>GitHub releases</a>.
       </p>
 
       <h2>moxml Rust crate <span class="pill">v{VERSIONS.rs}</span></h2>
       <p> <span class="pill sage">{VERSIONS.rsDate}</span> — the Rust runtime:
-        source byte spans on parsed nodes (<code>node_span</code>,
-        <code>attribute_spans</code>, <code>ElementRow::span</code>) and an
-        iterative unbounded <code>Document::build</code> with O(1)
-        <code>append_element</code>. The full engine-family interface
-        (leptris-rs, yeptris-rs, teptris-rs) ships in the same native build.
-        Published on <a href={SITE.crates}>crates.io</a>; canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
+        full moxml-ruby facade parity — document metadata, DOM mutation and
+        fragments, builder, C14n algorithms and subsets, XPath/CSS,
+        SAX/Reader/Materializer/Plan, RELAX NG, XSLT, XSD validation, HTML
+        fragments, XMLDSig sign/verify, and reference serialization. The full
+        engine-family interface (leptris-rs, yeptris-rs, teptris-rs) ships in
+        the same native build. Published on <a href={SITE.crates}>crates.io</a>;
+        canonical source at <a href={SITE.githubRs}>moxml/moxml-rs</a>.
       </p>
 
       <h2>moxml <span class="pill">v{VERSIONS.ts}</span></h2>
@@ -49,11 +54,14 @@ import { SITE, VERSIONS } from '~/data/site';
 
       <h2>moxml Python package <span class="pill">v{VERSIONS.py}</span></h2>
       <p> <span class="pill sage">{VERSIONS.pyDate}</span> — the Python
-        runtime: PyO3 bindings over moxml-rs 0.1.11 — <code>parse</code>,
+        runtime: PyO3 bindings over moxml-rs 0.1.14 — <code>parse</code>,
         <code>Document</code> (<code>to_xml</code>,
         <code>element_rows</code>, <code>canonicalize</code>,
         <code>canonical_digest</code>, node handles), the model faces and
-        the four conformance families the tier serves. Published on
+        the four conformance families the tier serves. Ships an abi3-py310
+        wheel matrix for macOS universal2, manylinux2014 (x86_64, aarch64,
+        armv7l, i686, ppc64le, s390x), musllinux_1_2 (x86_64, aarch64,
+        armv7l, i686), and Windows (win32, win_amd64, win_arm64). Published on
         <a href={SITE.pypi}>PyPI</a>; canonical source at <a href={SITE.githubPy}>moxml-py</a>.
       </p>
 

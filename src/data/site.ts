@@ -18,14 +18,14 @@ export const SITE = {
 } as const;
 
 export const VERSIONS = {
-  gem: '0.6.59',
-  gemDate: '2026-12-21',
-  rs: '0.1.17',
-  rsDate: '2026-12-21',
+  gem: '0.6.62',
+  gemDate: '2026-12-22',
+  rs: '0.1.18',
+  rsDate: '2026-12-22',
   ts: '0.1.14',
   tsDate: '2026-12-21',
-  py: '0.1.3',
-  pyDate: '2026-12-21',
+  py: '0.1.4',
+  pyDate: '2026-12-22',
 } as const;
 
 export interface NavEntry {
