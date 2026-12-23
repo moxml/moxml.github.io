@@ -18,8 +18,8 @@ export const SITE = {
 } as const;
 
 export const VERSIONS = {
-  gem: '0.6.64',
-  gemDate: '2026-12-22',
+  gem: '0.6.65',
+  gemDate: '2026-12-23',
   rs: '0.1.18',
   rsDate: '2026-12-22',
   ts: '0.1.14',
