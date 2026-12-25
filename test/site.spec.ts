@@ -11,10 +11,11 @@ describe('site data', () => {
     expect(VERSIONS.gem).toMatch(/^\d+(\.\d+){2,3}$/);
     expect(VERSIONS.rs).toMatch(/^\d+(\.\d+){2,3}$/);
     expect(VERSIONS.ts).toMatch(/^\d+(\.\d+){2,3}$/);
+    expect(VERSIONS.canon).toMatch(/^\d+(\.\d+){2,3}$/);
   });
 
   it('github links point at the moxml org', () => {
-    for (const url of [SITE.githubRuby, SITE.githubRs]) {
+    for (const url of [SITE.githubRuby, SITE.githubRs, SITE.githubTs, SITE.githubPy, SITE.githubCanon]) {
       expect(url).toMatch(/^https:\/\/github\.com\/moxml\//);
     }
   });
