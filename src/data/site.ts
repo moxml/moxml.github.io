@@ -11,7 +11,9 @@ export const SITE = {
   githubTestsuite: 'https://github.com/moxml/moxml-testsuite',
   githubPy: 'https://github.com/moxml/moxml-py',
   githubC: 'https://github.com/moxml/moxml-c',
+  githubCanon: 'https://github.com/moxml/canon',
   rubygems: 'https://rubygems.org/gems/moxml',
+  rubygemsCanon: 'https://rubygems.org/gems/canon',
   crates: 'https://crates.io/crates/moxml',
   npm: 'https://www.npmjs.com/package/@moxml/moxml',
   pypi: 'https://pypi.org/project/moxml/',
@@ -26,6 +28,8 @@ export const VERSIONS = {
   tsDate: '2026-12-21',
   py: '0.1.4',
   pyDate: '2026-12-22',
+  canon: '0.3.140',
+  canonDate: '2026-12-25',
 } as const;
 
 export interface NavEntry {
@@ -92,6 +96,11 @@ export const DOCS_NAV: DocsEntry[] = [
     href: '/docs/c',
     label: 'C',
     blurb: 'The C library — one ABI over the engine.',
+  },
+  {
+    href: '/docs/canon',
+    label: 'canon',
+    blurb: 'Canonicalization, pretty-printing and semantic comparison on the model — with RSpec matchers.',
   },
   {
     href: '/docs/conformance',

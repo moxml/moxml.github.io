@@ -1,47 +1,77 @@
 ---
-title: "The leptris engine backend lands in moxml-rs"
-description: "moxml-rs 0.1.11 adds LeptrisEngine (the libleptris backend behind the leptris-engine feature), moxml-py 0.1.1 and moxml-ts 0.1.10 ride the same model release."
+title: "The engine family lands in moxml-rs, moxml-ts and Python"
+description: "moxml-rs 0.1.11 adds the libleptris engine backend behind LeptrisEngine; moxml-rs 0.1.16 makes the engine family native and unconditional, and moxml-ts 0.1.13 exposes leptris, yeptris and teptris."
 pubDate: 2026-12-20
 author: the moxml team
 tags:
   - release
+  - engines
   - leptris
   - rust
-  - python
   - typescript
 ---
 
-The engine family gets its first native Rust binding in moxml-rs.
+The models and the engines are no longer separate stories: each runtime now
+carries the same engine family — **leptris** for XML, **yeptris** for YAML
+and JSON, **teptris** for TOML — over the same harmonized model.
 
 ## moxml-rs 0.1.11 — the leptris engine backend
 
-The `leptris-engine` cargo feature adds `moxml::document::LeptrisEngine`, an
-`Engine` implementation over libleptris through the `leptris` 1.11.0 crate.
-It parses through libleptris's DOM — parse options, node kinds, namespaces,
-attribute snapshot, mixed children, document-level prolog/epilog nodes, the
-DOCTYPE and depth policies — and serializes by building a libleptris
-document from the arena with the namespace declarations and options the
-reference writer emits.
+`moxml::document::LeptrisEngine` implements the `Engine` trait over
+libleptris through the `leptris` crate. It parses through libleptris's DOM —
+parse options, node kinds, namespaces, attribute snapshot, mixed children,
+document-level prolog/epilog nodes, the DOCTYPE and depth policies — and
+serializes by building a libleptris document from the arena.
 
-The backend is additive: `ReferenceEngine` remains the default until the
-remaining parity items land, and `LeptrisEngine` is pinned against it by
-`tests/leptris_engine.rs` (element rows over the vendored data-plane dataset,
-namespace/CDATA/comment/PI samples, DOCTYPE and depth policies, serialize
-options and built-document serialization). The feature links libleptris at
-build time (`LEPTRIS_LIB_PATH` or a system install).
+```rust
+use moxml::document::{Engine, LeptrisEngine, ParserPolicy};
 
-Upstream, the native safe faces shipped in leptris-rs 1.11.0, and the
-engine's reject-DOCTYPE flag, configurable entity-expansion cap, prolog
-comment writer and document children chain are fixed in libleptris 1.10.5
-(leptris/leptris#2386, #2387, #2388); the >255-attribute wrap is
-leptris/leptris#2394.
+let doc = LeptrisEngine.parse(b"<r><a>1</a></r>", &ParserPolicy::default())?;
+println!("{}", doc.to_xml()?);
+```
 
-## moxml-py 0.1.1 and moxml-ts 0.1.10
+The backend is pinned against the reference engine by its parity suite
+(element rows over the vendored data-plane dataset, namespace / CDATA /
+comment / PI samples, DOCTYPE and depth policies, serialize options).
 
-The Python wheels (abi3, cp310+) rebuild against moxml-rs 0.1.11, and the
-TypeScript package pins the matching moxml-wasm bundle
-(`moxml-wasm-0.1.11.tgz`). Both keep their existing surfaces.
+## moxml-rs 0.1.16 — the engine family, native and unconditional
 
-- `cargo add moxml --features leptris-engine` · crates.io 0.1.11
-- `pip install moxml==0.1.1` · PyPI
-- moxml-ts 0.1.10 rides the v0.1.11 wasm pin
+Native builds now depend on **leptris-rs**, **yeptris-rs** and **teptris-rs**
+directly:
+
+- `moxml::leptris`, `moxml::yeptris`, `moxml::teptris` re-export the three
+  engine crates intact.
+- `moxml::json` / `moxml::yaml` delegate to yeptris-rs, `moxml::toml` to
+  teptris-rs.
+- `LeptrisEngine` and the HTML/XHTML faces are available on native targets
+  without a feature gate (the legacy `leptris-engine` feature name remains
+  accepted).
+
+```rust
+let json = moxml::json::parse(r#"{"a": 1}"#)?;
+let yaml = moxml::yaml::parse("a: 1\n")?;
+```
+
+## moxml-ts 0.1.13 — the engine family in TypeScript
+
+The TypeScript package depends on and exposes `leptris-ts` (npm `leptris`),
+`yeptris-ts` (npm `yeptris`) and `teptris-ts` (npm `teptris`), with format
+helpers over the delegates:
+
+```ts
+import {
+  parseJson, serializeJson,
+  parseYaml, parseYamlAll, serializeYaml,
+  parseToml, serializeToml,
+} from "@moxml/moxml";
+```
+
+The Python runtime rides the same model releases: moxml 0.1.1 and 0.1.2
+build against moxml-rs 0.1.11 and 0.1.12 (keeping the pure-Rust reference
+engine so the wheels need no libleptris).
+
+## Where to go next
+
+- [The engines guide](/docs/engines) · [Architecture](/docs/architecture)
+- `cargo add moxml` — crates.io · `npm install @moxml/moxml` · `pip install moxml`
+- Source: [moxml-rs](https://github.com/moxml/moxml-rs), [moxml-ts](https://github.com/moxml/moxml-ts), [moxml-py](https://github.com/moxml/moxml-py)

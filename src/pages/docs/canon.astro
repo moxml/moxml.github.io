@@ -1,0 +1,139 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="canon — moxml docs"
+  description="canon: canonicalization, pretty-printing and semantic comparison for XML, HTML, JSON and YAML — a Ruby gem and RSpec matchers built on the moxml model."
+>
+  <DocsShell
+    crumb="canon"
+    title="canon — canonical forms and semantic comparison"
+    lede="canon turns moxml documents into canonical forms, digests and readable diffs. Compare meaning, not formatting — attributes by expanded name, prefixes never matter — from Ruby, the CLI, or RSpec."
+  >
+    <h2>Install</h2>
+    <CodeBlock lang="bash" code={`gem install canon`} />
+    <p>Current release: <strong>v{VERSIONS.canon}</strong> on
+      <a href={SITE.rubygemsCanon}>RubyGems</a> ·
+      <span class="pill periwinkle">{VERSIONS.canonDate}</span>. Ruby 2.7+.
+      Canonicalization, comparison and matchers are one gem:
+      <a href={SITE.githubCanon}>moxml/canon</a>.
+    </p>
+
+    <h2>Canonicalize and digest</h2>
+    <CodeBlock lang="ruby" title="canon-c14n.rb" code={`require "canon"
+require "canon/xml/c14n"
+
+# W3C Canonical XML 1.1 (comments dropped unless asked)
+Canon::Xml::C14n.canonicalize('<r b="2" a="1"/>')
+# => "<r a=\\"1\\" b=\\"2\\"></r>"
+
+# Canonical digest: lowercase SHA-256 of the canonical form
+Canon.digest_xml('<r b="2" a="1"/>')
+# => "c26e858d13007de4510422bd23a80bd7fd6bababd661a242586896ab2fae7023"
+
+# Pretty-print, and sorted-key JSON/YAML
+Canon.format('<root><b>2</b><a>1</a></root>', :xml)
+Canon.format('{"b":2,"a":1}', :json)
+Canon.format("b: 2\\na: 1\\n", :yaml)`} />
+    <p>
+      XML canonicalization covers canonical and exclusive C14N 1.1 with the
+      W3C namespace and attribute ordering, utf-8 normalization and
+      xml:base/xml:lang/xml:space/xml:id handling. JSON and YAML canonical
+      forms sort keys at every level.
+    </p>
+
+    <h2>Compare semantically</h2>
+    <CodeBlock lang="ruby" title="canon-compare.rb" code={`require "canon/comparison"
+
+# Equivalent despite formatting differences — attributes by expanded
+# name (namespace URI + local name); prefixes never affect the result
+Canon::Comparison.equivalent?(
+  '<root><a>1</a></root>',
+  "<root>\\n  <a>1</a>\\n</root>",
+)
+# => true
+
+# verbose: a ComparisonResult with differences and display strings
+result = Canon::Comparison.equivalent?(
+  '<root><a>1</a></root>', '<root><a>2</a></root>', verbose: true
+)
+result.equivalent?   # => false
+result.differences   # => [DiffNode, ...]`} />
+    <p>
+      Two comparison algorithms are provided, and they answer different
+      questions. <strong>DOM comparison</strong> (the default) is a positional
+      tree walk with fine-grained match options — whitespace, comments,
+      attribute order, text content — grouped into the
+      <code>:strict</code>, <code>:spec_friendly</code>, <code>:rendered</code>
+      and <code>:content_only</code> profiles. <strong>Semantic tree diff</strong>
+      (<code>diff_algorithm: :semantic</code>) matches nodes by signature and
+      reports INSERT, DELETE, UPDATE and MOVE operations, so nodes that moved
+      are found rather than flagged.
+    </p>
+    <CodeBlock lang="ruby" code={`result = Canon::Comparison.equivalent?(
+  xml1, xml2, verbose: true, diff_algorithm: :semantic
+)
+result.operations  # => [INSERT, DELETE, UPDATE, MOVE, ...]`} />
+
+    <h2>RSpec matchers</h2>
+    <CodeBlock lang="ruby" title="canon_spec.rb" code={`expect(actual).to be_xml_equivalent_to(expected)
+expect(actual).to be_json_equivalent_to(expected)
+expect(actual).to be_yaml_equivalent_to(expected)
+expect(actual).to be_html_equivalent_to(expected)
+
+# match profiles and dimensions
+expect(actual).to be_xml_equivalent_to(expected, match_profile: :spec_friendly)
+
+# regenerate the expected heredoc in place from the prettyprinted value
+# CANON_REGENERATE_EXPECTED=true bundle exec rspec`} />
+
+    <h2>Command line</h2>
+    <CodeBlock lang="bash" code={`# Format a document
+canon format input.xml --mode pretty
+
+# Compare two files — semantic diff, verbose report
+canon diff file1.xml file2.xml --verbose
+
+# Show only the differences that affect equivalence
+canon diff file1.xml file2.xml --show-diffs normative`} />
+
+    <h2>On the moxml model</h2>
+    <p>
+      canon runs on the moxml processing model: XML on the leptris engine via
+      moxml (Nokogiri is loaded only for HTML support and the raw
+      <code>CANON_XML_BACKEND=nokogiri</code> engine), JSON and YAML on
+      yeptris. The diff report says which — DOM and semantic differences,
+      normative versus informative versus formatting-only — in a readable
+      tree or line view.
+    </p>
+    <p>
+      Both the comparison API and the diff formatters run inside worker
+      Ractors: each Ractor owns its Context, and the shared tables are
+      published read-only. Colour output (<code>use_color: true</code>) is the
+      one branch that stays on the main Ractor (the paint gem's palette cache
+      is a module ivar).
+    </p>
+
+    <h2>canon-rs</h2>
+    <p>
+      The repository also carries <a href={`${SITE.githubCanon}/tree/main/canon-rs`}>canon-rs</a>,
+      the Rust port of the canon contract: canonical forms, canonical SHA-256
+      digests and canonical-equivalence comparison with structured
+      differences for XML, JSON and YAML — JSON canonicalization is RFC 8785
+      JCS.
+    </p>
+
+    <h2>Release and source</h2>
+    <ul>
+      <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a>.</li>
+      <li>Source, issues and the full documentation source: <a href={SITE.githubCanon}>moxml/canon</a> · <a href={`${SITE.githubCanon}/tree/main/docs`}>docs/</a>.</li>
+      <li><a href="/docs/ruby">Ruby runtime</a> — the moxml gem canon runs on.</li>
+      <li><a href="/docs/formats">Formats</a> — the four syntaxes canon compares.</li>
+      <li><a href="/changelog">Changelog</a> — releases as they ship.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>
