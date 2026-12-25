@@ -118,14 +118,45 @@ canon diff file1.xml file2.xml --show-diffs normative`} />
       is a module ivar).
     </p>
 
-    <h2>canon-rs</h2>
+    <h2>One contract, four runtimes</h2>
     <p>
-      The repository also carries <a href={`${SITE.githubCanon}/tree/main/canon-rs`}>canon-rs</a>,
-      the Rust port of the canon contract: canonical forms, canonical SHA-256
-      digests and canonical-equivalence comparison with structured
-      differences for XML, JSON and YAML — JSON canonicalization is RFC 8785
-      JCS.
+      The Ruby gem is the contract. The same canonical bytes, digests and
+      equivalence answers ship from one Rust implementation and are bound
+      per language — one repository per runtime, each pinned to the
+      corpus the gem re-derives on every run:
     </p>
+    <ul>
+      <li>
+        <strong>canon</strong> (Ruby) — <a href={SITE.rubygemsCanon}>gem</a> ·
+        <a href={SITE.githubCanon}>source</a>. <code>gem install canon</code>.
+      </li>
+      <li>
+        <strong>canon-rs</strong> (Rust) — <a href={SITE.cratesCanon}>crate</a> ·
+        <a href={SITE.githubCanonRs}>source</a>. The Rust implementation:
+        XML on C14N 1.1, JSON on RFC 8785 JCS, YAML on Psych-byte forms,
+        HTML on the WHATWG engine parse; equivalence and structured
+        differences under the gem's profiles. A <code>vendored</code>
+        feature compiles both engines from their bundled sources, and a
+        <code>wasm</code> feature exposes the contract as a WebAssembly
+        module.
+      </li>
+      <li>
+        <strong>canon-py</strong> (Python) — <a href={SITE.githubCanonPy}>source</a>.
+        PyO3 bindings over canon-rs with the engines compiled into the
+        wheels: <code>canonical_form</code>, <code>canonical_digest</code>,
+        <code>equivalent</code>, <code>diff</code> returning
+        <code>ComparisonResult</code> objects, across the 14-platform
+        wheel matrix.
+      </li>
+      <li>
+        <strong>canon-ts</strong> (TypeScript) — <a href={SITE.githubCanonTs}>source</a>.
+        A typed binding over the canon-rs WebAssembly bundle, shipped in
+        the npm tarball: the same async API for Node and the browser
+        (<code>canonicalForm</code>, <code>canonicalDigest</code>,
+        <code>equivalent</code>, <code>diff</code>). The bundle carries no
+        YAML engine yet, so YAML refuses explicitly there.
+      </li>
+    </ul>
 
     <h2>Release and source</h2>
     <ul>
