@@ -15,7 +15,7 @@ describe('site data', () => {
   });
 
   it('github links point at the moxml org', () => {
-    for (const url of [SITE.githubRuby, SITE.githubRs, SITE.githubTs, SITE.githubPy, SITE.githubCanon]) {
+    for (const url of [SITE.githubRuby, SITE.githubRs, SITE.githubTs, SITE.githubPy, SITE.githubCanon, SITE.githubCanonRs, SITE.githubCanonPy, SITE.githubCanonTs]) {
       expect(url).toMatch(/^https:\/\/github\.com\/moxml\//);
     }
   });

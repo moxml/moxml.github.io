@@ -80,6 +80,17 @@ import { SITE, VERSIONS } from '~/data/site';
         Published on <a href={SITE.rubygemsCanon}>RubyGems</a>; canonical
         source at <a href={SITE.githubCanon}>moxml/canon</a>.
       </p>
+      <p>
+        One contract, four runtimes — one repository each:
+        <a href={SITE.githubCanonRs}>canon-rs</a> (Rust, on
+        <a href={SITE.cratesCanon}>crates.io</a>; the Rust implementation and
+        the WebAssembly bundle), <a href={SITE.githubCanonPy}>canon-py</a>
+        (Python wheels over canon-rs) and
+        <a href={SITE.githubCanonTs}>canon-ts</a> (TypeScript over the
+        bundle). The gem, the crate and the corpus are pinned to each other:
+        the released gem re-derives the corpus on every canon-rs CI run, and
+        canon-rs main reproduces it from this repository's main.
+      </p>
 
       <p style="margin-top:2.4rem"> <a href="/docs/conformance">The conformance model&nbsp;→</a> · <a href="/blog">From the blog&nbsp;→</a>
       </p>

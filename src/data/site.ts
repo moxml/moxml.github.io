@@ -12,8 +12,12 @@ export const SITE = {
   githubPy: 'https://github.com/moxml/moxml-py',
   githubC: 'https://github.com/moxml/moxml-c',
   githubCanon: 'https://github.com/moxml/canon',
+  githubCanonRs: 'https://github.com/moxml/canon-rs',
+  githubCanonPy: 'https://github.com/moxml/canon-py',
+  githubCanonTs: 'https://github.com/moxml/canon-ts',
   rubygems: 'https://rubygems.org/gems/moxml',
   rubygemsCanon: 'https://rubygems.org/gems/canon',
+  cratesCanon: 'https://crates.io/crates/canon-rs',
   crates: 'https://crates.io/crates/moxml',
   npm: 'https://www.npmjs.com/package/@moxml/moxml',
   pypi: 'https://pypi.org/project/moxml/',
@@ -100,7 +104,7 @@ export const DOCS_NAV: DocsEntry[] = [
   {
     href: '/docs/canon',
     label: 'canon',
-    blurb: 'Canonicalization, pretty-printing and semantic comparison on the model — with RSpec matchers.',
+    blurb: 'Canonical forms, canonical digests and semantic comparison — one contract, runtimes for Ruby, Rust, Python and TypeScript.',
   },
   {
     href: '/docs/conformance',
