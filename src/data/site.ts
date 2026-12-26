@@ -24,16 +24,16 @@ export const SITE = {
 } as const;
 
 export const VERSIONS = {
-  gem: '0.6.72',
-  gemDate: '2026-12-25',
+  gem: '0.6.75',
+  gemDate: '2026-12-26',
   rs: '0.1.18',
   rsDate: '2026-12-22',
   ts: '0.1.14',
   tsDate: '2026-12-21',
   py: '0.1.4',
   pyDate: '2026-12-22',
-  canon: '0.3.142',
-  canonDate: '2026-12-25',
+  canon: '0.3.143',
+  canonDate: '2026-12-26',
 } as const;
 
 export interface NavEntry {
