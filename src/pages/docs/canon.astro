@@ -79,6 +79,38 @@ result.differences   # => [DiffNode, ...]`} />
 )
 result.operations  # => [INSERT, DELETE, UPDATE, MOVE, ...]`} />
 
+    <h2>Patch formats</h2>
+    <p>
+      A comparison answers <em>what differs</em>; the patch layer answers
+      <em>how do I turn one document into the other</em> — in the standard
+      IETF and W3C patch formats, with <code>apply</code> and a round-trip
+      guarantee: <code>apply(a, generate(a, b))</code> is canon-equivalent
+      to <code>b</code>, and <code>generate(a, a)</code> is an empty patch.
+    </p>
+    <CodeBlock lang="ruby" title="canon-patch.rb" code={`# JSON and YAML — RFC 6902 JSON Patch over RFC 6901 JSON Pointers
+ops = Canon.patch('{"a":1,"b":2}', '{"a":3}', format: :json)
+# => [{"op"=>"replace", "path"=>"/a", "value"=>3}, {"op"=>"remove", "path"=>"/b"}]
+Canon.apply_patch('{"a":1,"b":2}', ops)
+# => "{\n  \\"a\\": 3\n}"
+
+# RFC 7396 JSON Merge Patch (null deletes, objects merge recursively)
+Canon.merge_patch('{"a":1,"b":2}', '{"b":null}')
+
+# XML — RFC 5261 XML Patch: a <diff> of add / replace / remove with
+# XPath selectors (positions, @attr, text()[n], comment(), PI)
+diff = Canon.patch('<doc><a>1</a></doc>', '<doc><a>2</a></doc>', format: :xml)
+# => "<diff>\n  <replace sel=\\"doc/a/text()[1]\\">2</replace>\n</diff>"
+Canon.apply_patch('<doc><a>1</a></doc>', diff, format: :xml)`} />
+    <p>
+      Array alignment is simulated against RFC 6902's sequential apply, so a
+      re-ordered element is one <code>move</code> and every index is valid
+      when its operation runs; values are carried as data, so the YAML lane
+      never round-trips through JSON. XML selectors use the target's
+      namespace URIs (prefixes declared on the <code>&lt;diff&gt;</code>),
+      and added content is copied self-contained with its inherited
+      namespace declarations.
+    </p>
+
     <h2>RSpec matchers</h2>
     <CodeBlock lang="ruby" title="canon_spec.rb" code={`expect(actual).to be_xml_equivalent_to(expected)
 expect(actual).to be_json_equivalent_to(expected)
@@ -99,7 +131,16 @@ canon format input.xml --mode pretty
 canon diff file1.xml file2.xml --verbose
 
 # Show only the differences that affect equivalence
-canon diff file1.xml file2.xml --show-diffs normative`} />
+canon diff file1.xml file2.xml --show-diffs normative
+
+# Emit a standard patch between two files (JSON, YAML or XML)
+canon patch a.json b.json            # RFC 6902 JSON Patch
+canon patch a.json b.json --merge    # RFC 7396 merge patch
+canon patch a.xml b.xml              # RFC 5261 XML diff document
+
+# Apply a patch and print the canonical result
+canon apply a.json patch.json
+canon apply a.xml patch.xml`} />
 
     <h2>On the moxml model</h2>
     <p>
