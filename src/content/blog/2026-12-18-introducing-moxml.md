@@ -282,6 +282,23 @@ validation, HTML on the model) and the remaining runtimes. The work of
 settling a semantic question does not go away because a feature is missing —
 the model makes it visible instead.
 
+The fifth runtime is the one that multiplies the other four. The C library
+will bind the engines through a stable C ABI, so C programs get the same
+serializer engine and the same committed answers as the language runtimes; no
+header or package is published yet. A C ABI is the widest interoperation
+boundary there is — every language that speaks C can bind it, and systems code
+can embed it without a runtime — which is what makes it the natural substrate
+for runtimes that do not exist yet.
+
+Two documents are worth reading next to this post, because they are how the
+model is held rather than described. The normative contract is the
+[processing model](https://github.com/moxml/moxml-ruby/blob/main/docs/_references/processing-model.adoc)
+in the moxml repository, pinned as executable expectations in the consistency
+suite — what is fixed about it is its authority, not its contents. And the
+[divergence register](https://github.com/moxml/moxml-ruby/blob/main/docs/_pages/divergences.adoc)
+is where known engine differences are written down, so a difference met in
+production is a documented finding rather than a surprise.
+
 ## Start here
 
 - [Getting started](/docs/getting-started) — install a runtime and parse
