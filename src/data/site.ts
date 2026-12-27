@@ -32,8 +32,8 @@ export const VERSIONS = {
   tsDate: '2026-12-21',
   py: '0.1.4',
   pyDate: '2026-12-22',
-  canon: '0.3.143',
-  canonDate: '2026-12-26',
+  canon: '0.3.144',
+  canonDate: '2026-12-27',
 } as const;
 
 export interface NavEntry {
