@@ -81,7 +81,10 @@ import { SITE, VERSIONS } from '~/data/site';
         trip) and canonical digests, DOM and semantic comparison
         algorithms, worker-Ractor-safe comparison and diff formatting, and
         the standard patch formats — RFC 6902 JSON Patch and RFC 7396 merge
-        patch for JSON and YAML, RFC 5261 XML Patch for XML.
+        patch for JSON and YAML, RFC 5261 XML Patch for XML — and streaming
+        canonical digests (<code>Canon::Digest.digest_io</code>: a SAX-fed
+        C14N writer and container-at-a-time JSON/YAML, a gigabytes-sized
+        document hashed in constant memory).
         Published on <a href={SITE.rubygemsCanon}>RubyGems</a>; canonical
         source at <a href={SITE.githubCanon}>moxml/canon</a>.
       </p>
@@ -93,8 +96,10 @@ import { SITE, VERSIONS } from '~/data/site';
         (Python wheels over canon-rs) and
         <a href={SITE.githubCanonTs}>canon-ts</a> (TypeScript over the
         bundle). The gem, the crate and the corpus are pinned to each other:
-        the released gem re-derives the corpus on every canon-rs CI run, and
-        canon-rs main reproduces it from this repository's main.
+        the released gem re-derives the corpus on every canon-rs CI run,
+        canon-rs main reproduces it from this repository's main, and a
+        reusable identity workflow drives every runtime against the shared
+        corpus's canonical digests.
       </p>
 
       <p style="margin-top:2.4rem"> <a href="/docs/conformance">The conformance model&nbsp;→</a> · <a href="/blog">From the blog&nbsp;→</a>
