@@ -31,6 +31,9 @@ require "canon/xml/c14n"
 Canon::Xml::C14n.canonicalize('<r b="2" a="1"/>')
 # => "<r a=\\"1\\" b=\\"2\\"></r>"
 
+# W3C Exclusive C14N (xml-exc-c14n) — the XMLDSig form
+Canon::Xml::ExclusiveC14n.canonicalize(xml, inclusive_ns_prefixes: ["#default"])
+
 # Canonical digest: lowercase SHA-256 of the canonical form
 Canon.digest_xml('<r b="2" a="1"/>')
 # => "c26e858d13007de4510422bd23a80bd7fd6bababd661a242586896ab2fae7023"
@@ -40,10 +43,13 @@ Canon.format('<root><b>2</b><a>1</a></root>', :xml)
 Canon.format('{"b":2,"a":1}', :json)
 Canon.format("b: 2\\na: 1\\n", :yaml)`} />
     <p>
-      XML canonicalization covers canonical and exclusive C14N 1.1 with the
+      XML canonicalization covers C14N 1.1 and Exclusive C14N with the
       W3C namespace and attribute ordering, utf-8 normalization and
-      xml:base/xml:lang/xml:space/xml:id handling. JSON and YAML canonical
-      forms sort keys at every level.
+      xml:base/xml:lang/xml:space/xml:id handling: the exclusive reference
+      processor passes the W3C Exc-C14N suite byte-identically (subset
+      selection via the C14N selection idiom, the InclusiveNamespaces
+      PrefixList and the XMLDSig <code>ds:SignedInfo</code> form). JSON and
+      YAML canonical forms sort keys at every level.
     </p>
 
     <h2>Compare semantically</h2>
