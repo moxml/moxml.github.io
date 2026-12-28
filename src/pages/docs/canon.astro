@@ -38,6 +38,10 @@ Canon::Xml::ExclusiveC14n.canonicalize(xml, inclusive_ns_prefixes: ["#default"])
 Canon.digest_xml('<r b="2" a="1"/>')
 # => "c26e858d13007de4510422bd23a80bd7fd6bababd661a242586896ab2fae7023"
 
+# Streaming digest: hash the canonical form while reading, never holding
+# the document (SAX-fed C14N; JSON/YAML container-at-a-time)
+File.open("big.xml") { |io| Canon::Digest.digest_io(io, :xml) }
+
 # Pretty-print, and sorted-key JSON/YAML
 Canon.format('<root><b>2</b><a>1</a></root>', :xml)
 Canon.format('{"b":2,"a":1}', :json)
@@ -49,7 +53,11 @@ Canon.format("b: 2\\na: 1\\n", :yaml)`} />
       processor passes the W3C Exc-C14N suite byte-identically (subset
       selection via the C14N selection idiom, the InclusiveNamespaces
       PrefixList and the XMLDSig <code>ds:SignedInfo</code> form). JSON and
-      YAML canonical forms sort keys at every level.
+      YAML canonical forms sort keys at every level. The same canonical
+      forms stream: <code>Canon::Digest.digest_io</code> and
+      <code>digest_file</code> hash them while reading — a SAX-fed C14N
+      writer for XML, one container at a time for JSON and YAML — so a
+      gigabytes-sized document digests in constant memory.
     </p>
 
     <h2>Compare semantically</h2>
