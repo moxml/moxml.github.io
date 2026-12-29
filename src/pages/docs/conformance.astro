@@ -46,6 +46,19 @@ import { SITE } from '~/data/site';
       Equivalence is to the model, not merely engine to engine.
     </p>
 
+    <h2>External implementation reports</h2>
+    <p>
+      Conformance is proved internally by this dataset; external conformance is
+      measured against the official suites and published in the
+      <a href="/reports">implementation reports</a> — per runtime and per
+      release, against pinned copies of the W3C XML Conformance Test Suite,
+      the html5lib tree-construction tests and the W3C XML Schema Test Suite
+      (XSD 1.0). Known gaps are bucketed, unsupported cases are listed, and a
+      regression baseline fails CI when a previously passing case regresses.
+      The methodology, scoring rules and current known gaps are documented in
+      <a href={`${SITE.githubTestsuite}/blob/main/docs/reports.md`}>docs/reports.md</a>.
+    </p>
+
     <h2>Runners</h2>
     <ul>
       <li>The Ruby runner: <a href={SITE.githubTestsuite}>moxml-testsuite</a>.</li>
