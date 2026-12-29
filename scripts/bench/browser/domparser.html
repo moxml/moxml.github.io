@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>moxml benchmark — browser DOMParser harness</title>
+    <style>
+      body { font-family: system-ui, sans-serif; margin: 2rem; max-width: 60rem; }
+      pre { background: #f4f0e7; padding: 1rem; overflow: auto; }
+      button { font: inherit; padding: 0.4rem 0.9rem; }
+    </style>
+  </head>
+  <body>
+    <h1>Browser DOMParser benchmark harness</h1>
+    <p>
+      Standalone counterpart to <code>scripts/bench/browser_domparser.py</code>.
+      Click to run the protocol in this browser; <code>scripts/bench/run.mjs</code>
+      drives the same <code>window.moxmlBench.run()</code> entry point through
+      Playwright headless Chromium.
+    </p>
+    <button id="run">Run benchmark</button>
+    <pre id="out">not run</pre>
+    <script>
+      (() => {
+        const ENGINE = 'browser-domparser';
+        const EXPR = '//field[@unit="u2"]';
+        const FIELDS_PER_RECORD = 4;
+        const WORKLOADS = { small: 250, large: 12000 };
+
+        function generateCatalog(records) {
+          const parts = ['<?xml version="1.0" encoding="UTF-8"?><catalog version="1">'];
+          for (let i = 0; i < records; i++) {
+            parts.push(`<record id="r${i}" kind="k${i % 3}">`);
+            for (let j = 0; j < FIELDS_PER_RECORD; j++) {
+              parts.push(`<field name="f${j}" unit="u${j}">value ${i}.${j}</field>`);
+            }
+            parts.push('</record>');
+          }
+          parts.push('</catalog>');
+          return parts.join('');
+        }
+
+        function nowUs() {
+          return performance.now() * 1000;
+        }
+
+        function measure(reps, warmup, fn) {
+          let last;
+          for (let i = 0; i < warmup; i++) last = fn();
+          const samples = [];
+          for (let i = 0; i < reps; i++) {
+            const t0 = nowUs();
+            last = fn();
+            samples.push(nowUs() - t0);
+          }
+          return [samples, last];
+        }
+
+        function walkNode(node, acc) {
+          if (node.nodeType === 1) {
+            acc.elements += 1;
+            acc.name_chars += node.nodeName.length;
+          } else if (node.nodeType === 3) {
+            acc.text_chars += node.data.length;
+            return;
+          }
+          for (const child of node.childNodes) walkNode(child, acc);
+        }
+
+        function walkTree(node) {
+          const acc = { elements: 0, name_chars: 0, text_chars: 0 };
+          if (node.nodeType === 1) {
+            acc.elements += 1;
+            acc.name_chars += node.nodeName.length;
+          }
+          for (const child of node.childNodes) walkNode(child, acc);
+          return acc;
+        }
+
+        function buildDoc(records) {
+          const doc = document.implementation.createDocument(null, 'catalog', null);
+          const root = doc.documentElement;
+          root.setAttribute('version', '1');
+          for (let i = 0; i < records; i++) {
+            const record = doc.createElement('record');
+            record.setAttribute('id', `r${i}`);
+            record.setAttribute('kind', `k${i % 3}`);
+            for (let j = 0; j < FIELDS_PER_RECORD; j++) {
+              const field = doc.createElement('field');
+              field.setAttribute('name', `f${j}`);
+              field.setAttribute('unit', `u${j}`);
+              field.appendChild(doc.createTextNode(`value ${i}.${j}`));
+              record.appendChild(field);
+            }
+            root.appendChild(record);
+          }
+          return doc;
+        }
+
+        function metadata() {
+          return {
+            schema: 'moxml-bench/1',
+            engine: ENGINE,
+            language: 'JavaScript (Chromium)',
+            runtime_version: navigator.userAgent,
+            library: {
+              name: 'DOMParser',
+              version: 'built-in',
+              detail: 'DOMParser / XMLSerializer / XPathEvaluator (Chromium built-ins)',
+              source: 'browser built-ins',
+            },
+            clock: 'wall',
+          };
+        }
+
+        function runBench(opts) {
+          const reps = opts.reps ?? 9;
+          const warmup = opts.warmup ?? 2;
+          const parser = new DOMParser();
+          const serializer = new XMLSerializer();
+          const result = metadata();
+          result.mode = 'bench';
+          result.workloads = {};
+          result.samples = {};
+          result.checks = {};
+          result.unsupported = { memory: 'peak RSS is not measured in a browser' };
+          result.notes = [
+            'Timing uses performance.now() wall clock; browsers expose no process CPU-time clock.',
+            'walk recurses through childNodes; element nodeName lengths and direct text data lengths are read.',
+            `xpath evaluates ${EXPR} with XPathResult.ORDERED_NODE_SNAPSHOT_TYPE and reads snapshotLength.`,
+          ];
+
+          for (const [name, records] of Object.entries(WORKLOADS)) {
+            const xml = generateCatalog(records);
+            result.workloads[name] = {
+              records,
+              fields_per_record: FIELDS_PER_RECORD,
+              bytes: new TextEncoder().encode(xml).length,
+            };
+            const samples = {};
+            const checks = {};
+
+            let doc;
+            [samples.parse, doc] = measure(reps, warmup, () => parser.parseFromString(xml, 'application/xml'));
+            if (doc.getElementsByTagName('parsererror').length > 0) throw new Error('parsererror');
+            checks.parse_root = doc.documentElement.nodeName;
+
+            let serialized;
+            [samples.serialize, serialized] = measure(reps, warmup, () => serializer.serializeToString(doc));
+            checks.serialize_bytes = new TextEncoder().encode(serialized).length;
+
+            [samples.xpath, checks.xpath_count] = measure(reps, warmup, () => {
+              const r = doc.evaluate(EXPR, doc, null, XPathResult.ORDERED_NODE_SNAPSHOT_TYPE, null);
+              return r.snapshotLength;
+            });
+
+            let built;
+            [samples.build, built] = measure(reps, warmup, () => buildDoc(records));
+            checks.build_walk = walkTree(built.documentElement);
+
+            [samples.walk, checks.walk] = measure(reps, warmup, () => walkTree(doc.documentElement));
+
+            result.samples[name] = samples;
+            result.checks[name] = checks;
+          }
+          return result;
+        }
+
+        function runMemory() {
+          const result = metadata();
+          result.mode = 'memory';
+          result.memory = null;
+          result.unsupported = { memory: 'peak RSS is not measured in a browser' };
+          return result;
+        }
+
+        window.moxmlBench = { run: (opts) => (opts?.mode === 'memory' ? runMemory() : runBench(opts ?? {})) };
+
+        document.getElementById('run').addEventListener('click', () => {
+          const out = document.getElementById('out');
+          out.textContent = 'running…';
+          setTimeout(() => {
+            const started = Date.now();
+            const result = window.moxmlBench.run({ reps: 5, warmup: 2 });
+            result.elapsed_ms = Date.now() - started;
+            out.textContent = JSON.stringify(result, null, 2);
+          }, 10);
+        });
+      })();
+    </script>
+  </body>
+</html>
