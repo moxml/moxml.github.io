@@ -1,0 +1,569 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { REPORTS } from '~/data/reports';
+import { SITE } from '~/data/site';
+
+interface CategoryCounts {
+  total: number;
+  accepted?: number;
+  rejected?: number;
+  missing?: number;
+}
+
+interface KindCounts {
+  total?: number;
+  scored: number;
+  passed: number;
+  failed: number;
+  unsupported?: number;
+  not_scored?: number;
+  not_applicable?: number;
+  missing?: number;
+  pass_rate: number;
+}
+
+interface Metrics {
+  total: number;
+  scored: number;
+  passed: number;
+  failed: number;
+  not_scored?: number;
+  unsupported?: number;
+  not_applicable?: number;
+  missing?: number;
+  pass_rate: number;
+  categories?: Record<string, CategoryCounts>;
+  by_kind?: Record<string, KindCounts>;
+  breakdown?: Record<string, KindCounts>;
+  failure_buckets?: Record<string, number>;
+  unsupported_buckets?: Record<string, number>;
+}
+
+interface SuiteInfo {
+  title: string;
+  version: string;
+  source_url: string;
+  sha256: string;
+  status: string;
+  total: number;
+  categories?: Record<string, number>;
+  missing?: number;
+  files?: number;
+  fragment?: number;
+  script_on?: number;
+  script_off?: number;
+  groups?: number;
+  schema_tests?: number;
+  instance_tests?: number;
+  skipped_groups?: number;
+}
+
+interface ImplementationInfo {
+  version: string;
+  pin: string;
+  pin_match: boolean;
+  language?: string;
+  suites: Record<string, { metrics: Metrics; known_failure_count: number }>;
+}
+
+interface ReportsData {
+  generated_at: string;
+  commit: string;
+  environment: Record<string, string>;
+  suites: Record<string, SuiteInfo>;
+  implementations: Record<string, ImplementationInfo>;
+  not_wired: { id: string; title: string; status: string; reason: string }[];
+}
+
+const data = REPORTS as unknown as ReportsData;
+const suiteEntries = Object.entries(data.suites);
+const implementations = Object.entries(data.implementations);
+const resultCount = implementations.reduce(
+  (count, [, impl]) => count + Object.keys(impl.suites).length,
+  0,
+);
+const generatedDate = data.generated_at.slice(0, 10);
+
+const SUITE_NOTES: Record<string, string> = {
+  xmlts:
+    'Well-formedness agreement: valid/error tests must be accepted, not-wf must be rejected. invalid tests are well-formed but DTD-invalid — DTD validity is not evaluated and they are not scored.',
+  'html5lib-tree-construction':
+    'Exact tree match against the html5lib tree-dump in each .dat file; parser errors are not compared. #script-on tests and fragment contexts not exposed by the fragment API are reported as unsupported, not scored.',
+  xsd:
+    'A schemaTest passes when compilation accepts a valid schema or rejects an invalid one; an instanceTest passes when validation matches the catalog verdict. XSD 1.0 contributor sets; XSD 1.1-only groups are skipped.',
+};
+
+function fmtRate(rate: number): string {
+  return `${(rate * 100).toFixed(2)}%`;
+}
+
+function fmtCount(value: number): string {
+  return value.toLocaleString('en-US');
+}
+
+function rowsForSuite(suiteId: string) {
+  return implementations
+    .filter(([, impl]) => suiteId in impl.suites)
+    .map(([implId, impl]) => ({
+      implId,
+      version: impl.version,
+      pinMatch: impl.pin_match,
+      ...impl.suites[suiteId],
+    }));
+}
+
+const labels: Record<string, string> = {
+  schema: 'schema tests',
+  instance: 'instance tests',
+  document: 'document tests',
+  fragment: 'fragment tests',
+  valid: 'valid (must be accepted)',
+  'not-wf': 'not-wf (must be rejected)',
+  error: 'error (must be accepted)',
+  invalid: 'invalid (WF only; DTD validity N/A)',
+};
+---
+
+<BaseLayout
+  title="Implementation reports — moxml"
+  description="moxml runtimes measured against the official external conformance suites: W3C XML Conformance Test Suite, html5lib tree-construction tests and W3C XML Schema Test Suite (XSD 1.0)."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Implementation reports</p>
+      <h1 class="sec-title">Measured against the <em>official suites</em></h1>
+      <p class="sec-lede">
+        Every moxml runtime is run against pinned copies of official external
+        conformance suites — the W3C XML Conformance Test Suite, the html5lib
+        tree-construction tests and the W3C XML Schema Test Suite — and scored
+        case by case. Pass rates below are honest: known gaps are bucketed and
+        linked, unsupported cases are reported as unsupported, and suites that
+        are not wired are listed rather than estimated.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec report-section">
+    <div class="wrap">
+      <div class="report-meta">
+        <span class="pill">generated {generatedDate}</span>
+        <span class="pill periwinkle">testsuite commit {data.commit}</span>
+        <span class="pill periwinkle">{resultCount} suite/runtime results</span>
+        <span class="pill periwinkle">{suiteEntries.length} external suites</span>
+        {data.not_wired.length > 0 && (
+          <span class="pill">{data.not_wired.length} not yet wired</span>
+        )}
+      </div>
+
+      <div class="report-scroll">
+        <table class="report-table report-summary">
+          <thead>
+            <tr>
+              <th scope="col">Suite</th>
+              <th scope="col">Runtime</th>
+              <th scope="col">Version</th>
+              <th scope="col" class="num">Passed</th>
+              <th scope="col" class="num">Scored</th>
+              <th scope="col" class="num">Failed</th>
+              <th scope="col" class="num">Not scored</th>
+              <th scope="col" class="num">Pass rate</th>
+            </tr>
+          </thead>
+          <tbody>
+            {suiteEntries.map(([suiteId, suite]) =>
+              rowsForSuite(suiteId).map((row) => {
+                const m = row.metrics;
+                return (
+                  <tr>
+                    <td>{suite.title}</td>
+                    <td><code>{row.implId}</code></td>
+                    <td><code>{row.version}</code></td>
+                    <td class="num">{fmtCount(m.passed)}</td>
+                    <td class="num">{fmtCount(m.scored)}</td>
+                    <td class="num">{fmtCount(m.failed)}</td>
+                    <td class="num">{fmtCount(m.total - m.scored)}</td>
+                    <td class="num">
+                      <span class="report-rate">{fmtRate(m.pass_rate)}</span>
+                      <span class="report-bar" aria-hidden="true">
+                        <span
+                          class="report-bar-fill"
+                          style={`width: ${(m.pass_rate * 100).toFixed(1)}%`}
+                        ></span>
+                      </span>
+                    </td>
+                  </tr>
+                );
+              }),
+            )}
+          </tbody>
+        </table>
+      </div>
+      <p class="report-note">
+        Pass rate = passed / scored. Not scored covers tests excluded from the
+        pass rate (DTD-validity N/A, unsupported cases, not-applicable or
+        missing entries — see each suite's notes).
+      </p>
+
+      {suiteEntries.map(([suiteId, suite]) => (
+        <section class="report-suite">
+          <h2>{suite.title}</h2>
+          <p class="report-suite-source">
+            <a href={suite.source_url}>pinned source</a> · <code>{suite.version}</code> ·
+            sha256 <code>{suite.sha256.slice(0, 12)}…</code> · {fmtCount(suite.total)} cases
+            {suite.missing ? ` · ${suite.missing} catalog entries with missing files` : ''}
+            {suite.groups
+              ? ` · ${fmtCount(suite.groups)} groups (${fmtCount(suite.schema_tests ?? 0)} schema, ${fmtCount(suite.instance_tests ?? 0)} instance)`
+              : ''}
+          </p>
+          <p class="report-note">{SUITE_NOTES[suiteId]}</p>
+
+          {rowsForSuite(suiteId).map((row) => {
+            const m = row.metrics;
+            const notScored = m.total - m.scored;
+            return (
+              <div class="report-impl">
+                <h3>
+                  <code>{row.implId}</code> <span class="report-ver">{row.version}</span>
+                  <span class="report-impl-rate">
+                    {fmtCount(m.passed)} / {fmtCount(m.scored)} · {fmtRate(m.pass_rate)}
+                  </span>
+                </h3>
+
+                {m.categories && (
+                  <div class="report-scroll">
+                    <table class="report-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">xmlts category</th>
+                          <th scope="col" class="num">Total</th>
+                          <th scope="col" class="num">Accepted</th>
+                          <th scope="col" class="num">Rejected</th>
+                          <th scope="col" class="num">Missing</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {Object.entries(m.categories).map(([type, cat]) => (
+                          <tr>
+                            <td>{labels[type] ?? type}</td>
+                            <td class="num">{fmtCount(cat.total)}</td>
+                            <td class="num">{fmtCount(cat.accepted ?? 0)}</td>
+                            <td class="num">{fmtCount(cat.rejected ?? 0)}</td>
+                            <td class="num">{fmtCount(cat.missing ?? 0)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {(m.by_kind || m.breakdown) && (
+                  <div class="report-scroll">
+                    <table class="report-table">
+                      <thead>
+                        <tr>
+                          <th scope="col">Kind</th>
+                          <th scope="col" class="num">Scored</th>
+                          <th scope="col" class="num">Passed</th>
+                          <th scope="col" class="num">Failed</th>
+                          <th scope="col" class="num">Not scored</th>
+                          <th scope="col" class="num">Pass rate</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {Object.entries(m.by_kind ?? m.breakdown ?? {}).map(([kind, counts]) => (
+                          <tr>
+                            <td>{labels[kind] ?? kind}</td>
+                            <td class="num">{fmtCount(counts.scored)}</td>
+                            <td class="num">{fmtCount(counts.passed)}</td>
+                            <td class="num">{fmtCount(counts.failed)}</td>
+                            <td class="num">
+                              {fmtCount(
+                                (counts.unsupported ?? 0) +
+                                  (counts.not_scored ?? 0) +
+                                  (counts.not_applicable ?? 0) +
+                                  (counts.missing ?? 0),
+                              )}
+                            </td>
+                            <td class="num">{fmtRate(counts.pass_rate)}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                )}
+
+                {m.failure_buckets && Object.keys(m.failure_buckets).length > 0 && (
+                  <div class="report-buckets">
+                    <h4>Known failure gaps</h4>
+                    <ul>
+                      {Object.entries(m.failure_buckets).map(([bucket, count]) => (
+                        <li>
+                          <span>{bucket}</span>
+                          <strong>{fmtCount(count)}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                {m.unsupported_buckets && Object.keys(m.unsupported_buckets).length > 0 && (
+                  <div class="report-buckets">
+                    <h4>Unsupported (not scored)</h4>
+                    <ul>
+                      {Object.entries(m.unsupported_buckets).map(([bucket, count]) => (
+                        <li>
+                          <span>{bucket}</span>
+                          <strong>{fmtCount(count)}</strong>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
+                <p class="report-counts">
+                  failed {fmtCount(m.failed)} · not scored {fmtCount(notScored)}
+                  {row.known_failure_count > 0
+                    ? ` · ${fmtCount(row.known_failure_count)} known failing cases allowlisted in the baseline`
+                    : ''}
+                </p>
+              </div>
+            );
+          })}
+        </section>
+      ))}
+
+      <section class="report-suite">
+        <h2>Not yet wired</h2>
+        <p class="report-note">
+          No results are fabricated for suites that are not wired. Each is listed
+          explicitly with its status and reason:
+        </p>
+        <ul class="report-wired">
+          {data.not_wired.map((entry) => (
+            <li>
+              <strong>{entry.title}</strong> — <code>{entry.status}</code>. {entry.reason}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="report-suite">
+        <h2>Source artifacts</h2>
+        <p class="report-note">
+          These numbers are a committed snapshot generated from the testsuite
+          report by <code>reports/export_site.rb</code>. The machine-readable
+          report, the full failing-case baseline and the CI runs live in the
+          testsuite repository.
+        </p>
+        <ul class="report-links">
+          <li>
+            <a href={`${SITE.githubTestsuite}/blob/main/reports/README.md`}>Generated report summary</a>
+          </li>
+          <li>
+            <a href={`${SITE.githubTestsuite}/blob/main/reports/latest.json`}>Machine-readable latest.json</a>
+          </li>
+          <li>
+            <a href={`${SITE.githubTestsuite}/blob/main/reports/baseline.json`}>Regression baseline (failing-case allowlist)</a>
+          </li>
+          <li>
+            <a href={`${SITE.githubTestsuite}/blob/main/docs/reports.md`}>Methodology, scoring rules and known gaps</a>
+          </li>
+          <li>
+            <a href={`${SITE.githubTestsuite}/actions/workflows/reports.yml`}>CI workflow run history</a>
+          </li>
+          <li>
+            <a href="/docs/conformance">Internal conformance dataset</a>
+          </li>
+        </ul>
+      </section>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .report-section {
+    padding: 2.5rem 0 4rem;
+  }
+  .report-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.3rem;
+  }
+  .report-note {
+    margin: 0.7rem 0 0;
+    font-size: 0.84rem;
+    color: var(--color-ink-muted);
+  }
+  .report-scroll {
+    overflow-x: auto;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+  }
+  .report-summary {
+    margin-top: 0.2rem;
+  }
+  .report-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.86rem;
+  }
+  .report-table th {
+    text-align: left;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    background: var(--color-paper-soft);
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--color-line);
+    white-space: nowrap;
+  }
+  .report-table td {
+    padding: 0.65rem 0.9rem;
+    border-bottom: 1px solid var(--color-line-soft);
+    vertical-align: top;
+  }
+  .report-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+  .report-table .num {
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .report-rate {
+    display: inline-block;
+    min-width: 4.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-ink);
+  }
+  .report-bar {
+    display: inline-block;
+    width: 4.5rem;
+    height: 6px;
+    border-radius: 999px;
+    background: var(--color-paper-mute);
+    overflow: hidden;
+    vertical-align: middle;
+  }
+  .report-bar-fill {
+    display: block;
+    height: 100%;
+    background: var(--color-sage);
+    border-radius: 999px;
+  }
+  .report-suite {
+    margin-top: 2.6rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .report-suite h2 {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    margin: 0 0 0.5rem;
+  }
+  .report-suite-source {
+    margin: 0 0 0.4rem;
+    font-size: 0.8rem;
+    color: var(--color-ink-muted);
+    overflow-wrap: anywhere;
+  }
+  .report-impl {
+    margin-top: 1.2rem;
+    padding: 1rem 1.1rem 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper);
+  }
+  .report-impl h3 {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 0.55rem;
+    margin: 0 0 0.7rem;
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+  }
+  .report-ver {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-ink-muted);
+  }
+  .report-impl-rate {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--color-periwinkle-deep);
+    white-space: nowrap;
+  }
+  .report-impl .report-scroll + .report-scroll {
+    margin-top: 0.6rem;
+  }
+  .report-buckets {
+    margin-top: 0.8rem;
+  }
+  .report-buckets h4 {
+    margin: 0 0 0.4rem;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    font-weight: 500;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  .report-buckets ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.3rem;
+  }
+  .report-buckets li {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+    padding: 0.32rem 0.55rem;
+    background: var(--color-paper-soft);
+    border-radius: 6px;
+  }
+  .report-buckets strong {
+    color: var(--color-ink);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    white-space: nowrap;
+  }
+  .report-counts {
+    margin: 0.75rem 0 0;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-ink-faint);
+  }
+  .report-wired,
+  .report-links {
+    margin: 0.9rem 0 0 1.2rem;
+    padding: 0;
+    display: grid;
+    gap: 0.45rem;
+    font-size: 0.88rem;
+    color: var(--color-ink-muted);
+  }
+  @media (max-width: 720px) {
+    .report-impl-rate {
+      margin-left: 0;
+      width: 100%;
+    }
+    .report-bar {
+      display: none;
+    }
+  }
+</style>
