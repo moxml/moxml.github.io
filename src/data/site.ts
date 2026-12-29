@@ -44,6 +44,7 @@ export interface NavEntry {
 export const NAV: NavEntry[] = [
   { href: '/', label: 'Home' },
   { href: '/docs', label: 'Docs' },
+  { href: '/playground', label: 'Playground' },
   { href: '/blog', label: 'Blog' },
   { href: '/changelog', label: 'Changelog' },
   { href: '/about', label: 'About' },
