@@ -1,0 +1,33 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import Playground from '~/components/Playground.vue';
+import { VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Playground — moxml"
+  description="Try the moxml XML model in your browser: parse XML, evaluate XPath 1.0, produce inclusive C14N with its SHA-256 digest, and validate against an XSD — all client-side."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Playground</p>
+      <h1 class="sec-title">Try moxml in your <em>browser</em></h1>
+      <p class="sec-lede">
+        A live run of the <code>@moxml/moxml</code> v{VERSIONS.ts} WebAssembly package: parsing,
+        XPath 1.0, inclusive canonical XML with its SHA-256 digest, and XSD validation. Everything
+        runs locally on this page — no upload and no server.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" style="padding:2.5rem 0 4rem">
+    <div class="wrap">
+      <noscript>
+        <div class="callout warn">
+          <p>The playground runs in your browser with WebAssembly and needs JavaScript enabled.</p>
+        </div>
+      </noscript>
+      <Playground client:only="vue" version={VERSIONS.ts} />
+    </div>
+  </section>
+</BaseLayout>
