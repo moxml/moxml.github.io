@@ -8,17 +8,27 @@ interface Props {
   title?: string;
   description?: string;
   ogImage?: string;
+  /** Error pages carry no canonical and stay out of the index. */
+  noindex?: boolean;
 }
 
 const {
   title = SITE.title,
   description = SITE.description,
   ogImage = '/logo-moxml_icon-light.png',
+  noindex = false,
 } = Astro.props;
 
 const canonicalPath = Astro.url.pathname.replace(/^\/404\/?$/, '/');
 const canonical = new URL(canonicalPath, SITE.url);
 const ogImageURL = new URL(ogImage, SITE.url);
+const structuredData = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  url: SITE.url,
+  description: SITE.description,
+});
 ---
 
 <!doctype html>
@@ -28,7 +38,9 @@ const ogImageURL = new URL(ogImage, SITE.url);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonical} />}
+    <link rel="alternate" type="application/rss+xml" title="moxml" href={new URL('rss.xml', SITE.url)} />
+    <script type="application/ld+json" set:html={structuredData} />
 
     <link rel="icon" type="image/svg+xml" href="/favicon-light.svg?v=20261218a" data-favicon="svg" />
     <link rel="icon" type="image/png" sizes="96x96" href="/favicon-light-96x96.png?v=20261218a" data-favicon="png" />
