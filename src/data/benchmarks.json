@@ -1,0 +1,933 @@
+{
+  "schema": "moxml-bench/1",
+  "generated_at": "2026-12-29T17:16:42.534Z",
+  "protocol": {
+    "rounds": 11,
+    "warmup_per_round": 1,
+    "load_gate_forced": true,
+    "samples_per_engine": 11,
+    "interleaving": "engines run round-robin; each round invokes every engine once (--reps 1 --warmup 1) so all engines are sampled in the same thermal window",
+    "aggregation": "p50 is the median; p99 is nearest-rank (with 11 samples p99 is the maximum)",
+    "clock": "process CPU time (Ruby CLOCK_PROCESS_CPUTIME_ID, Python time.process_time, Node process.cpuUsage, Rust CLOCK_PROCESS_CPUTIME_ID); browser DOMParser uses performance.now wall time",
+    "load_gate": "the runner refuses to measure when the 1-minute load average exceeds half the CPU count (BENCH_FORCE=1 overrides for smoke runs)",
+    "memory": "peak RSS (ru_maxrss / Node maxRSS) of a separate process that parses the large workload once; includes runtime and engine shared-library footprint; browser not measured",
+    "reproducibility": "node scripts/bench/run.mjs; per-runtime commands and prerequisites are in scripts/bench/README.md",
+    "verification": "every engine reports workload byte length and a structural checksum (elements, name chars, direct text chars) for walk and build; the runner rejects any mismatch"
+  },
+  "environment": {
+    "os": "macOS 14.1.1",
+    "kernel": "Darwin 23.1.0",
+    "arch": "arm64",
+    "cpu": "Apple M1 Max",
+    "cpus": 10,
+    "memory_gb": 64,
+    "toolchains": {
+      "node": "v24.24.0",
+      "ruby": "4.0.7 (2026-09-15 revision 229531a6cf) +PRISM [arm64-darwin23]",
+      "python": "3.10.5",
+      "rustc": "1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+      "cargo": "1.98.0 (797e8a9bc 2026-08-05) (Homebrew)"
+    },
+    "site_commit": "df75559",
+    "load_average_1m_start": 81.1,
+    "load_average_1m_max": 107.01
+  },
+  "workloads": {
+    "small": {
+      "records": 250,
+      "fields_per_record": 4,
+      "bytes": 54769,
+      "sha256": "1fc5ceb4ff21b35caed55259260b39c8cddf892c8ed815eb2cb184bd20e1f2c4"
+    },
+    "large": {
+      "records": 12000,
+      "fields_per_record": 4,
+      "bytes": 2716519,
+      "sha256": "e91b33738cd9ee9cffd7cf8c514e4820b303636ff3204f92763c4f2e58fa8379"
+    }
+  },
+  "operations": {
+    "parse": {
+      "label": "Parse",
+      "description": "Parse the workload XML into the engine document model (quick-xml: full streaming event pass, no tree)."
+    },
+    "serialize": {
+      "label": "Serialize",
+      "description": "Serialize the parsed document back to XML (quick-xml: streaming Reader to Writer round-trip)."
+    },
+    "xpath": {
+      "label": "XPath",
+      "description": "Count nodes matching //field[@unit=\"u2\"]."
+    },
+    "build": {
+      "label": "Build",
+      "description": "Construct the same document programmatically through the engine builder API (quick-xml: streaming Writer events)."
+    },
+    "walk": {
+      "label": "Walk",
+      "description": "Document-order traversal reading every element name and direct text node, accumulating a checksum."
+    }
+  },
+  "engines": [
+    {
+      "id": "moxml-ruby",
+      "family": "moxml",
+      "language": "Ruby",
+      "runtime": "4.0.7",
+      "library": {
+        "name": "moxml",
+        "version": "0.6.88",
+        "detail": "adapter Leptris; leptris 1.10.22.0",
+        "source": "rubygems"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 230,
+            "p99_us": 523,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 260,
+            "p99_us": 518,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 84,
+            "p99_us": 108,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 2771,
+            "p99_us": 5373,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 766,
+            "p99_us": 809,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 5708,
+            "p99_us": 9678,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 7730,
+            "p99_us": 9544,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 1909,
+            "p99_us": 4389,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 178661,
+            "p99_us": 229005,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 36423,
+            "p99_us": 46186,
+            "n": 11
+          }
+        }
+      },
+      "memory": {
+        "workload": "large",
+        "kind": "ru_maxrss",
+        "peak_rss_bytes": 75956224
+      },
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 54771,
+          "xpath_count": 250,
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 2716521,
+          "xpath_count": 12000,
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {},
+      "notes": [
+        "walk recurses through Moxml::Node#children; names and direct text nodes are read.",
+        "xpath evaluates //field[@unit=\"u2\"] and reads the node-set size."
+      ]
+    },
+    {
+      "id": "nokogiri",
+      "family": "baseline",
+      "language": "Ruby",
+      "runtime": "4.0.7",
+      "library": {
+        "name": "nokogiri",
+        "version": "1.20.0",
+        "detail": "libxml2 2.13.9",
+        "source": "rubygems"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 528,
+            "p99_us": 706,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 380,
+            "p99_us": 813,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 470,
+            "p99_us": 1487,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 2954,
+            "p99_us": 3693,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 962,
+            "p99_us": 2805,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 24435,
+            "p99_us": 27534,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 17695,
+            "p99_us": 23713,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 25388,
+            "p99_us": 30186,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 271195,
+            "p99_us": 300295,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 83027,
+            "p99_us": 90935,
+            "n": 11
+          }
+        }
+      },
+      "memory": {
+        "workload": "large",
+        "kind": "ru_maxrss",
+        "peak_rss_bytes": 78954496
+      },
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 61272,
+          "xpath_count": 250,
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 3028522,
+          "xpath_count": 12000,
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {},
+      "notes": [
+        "walk recurses through Node#children (element? / text?); names and direct text nodes are read.",
+        "xpath evaluates //field[@unit=\"u2\"] and reads the node-set size."
+      ]
+    },
+    {
+      "id": "moxml-py",
+      "family": "moxml",
+      "language": "Python",
+      "runtime": "3.10.5",
+      "library": {
+        "name": "moxml",
+        "version": "0.1.4",
+        "detail": "PyO3 bindings over moxml-rs",
+        "source": "wheel (built from moxml-py checkout)"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 1169,
+            "p99_us": 1592,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 185,
+            "p99_us": 207,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 1030,
+            "p99_us": 1087,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 767,
+            "p99_us": 785,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 61513,
+            "p99_us": 69614,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 10185,
+            "p99_us": 12820,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 56654,
+            "p99_us": 63488,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 39089,
+            "p99_us": 47670,
+            "n": 11
+          }
+        }
+      },
+      "memory": {
+        "workload": "large",
+        "kind": "ru_maxrss",
+        "peak_rss_bytes": 76316672
+      },
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 54731,
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 2716481,
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {
+        "xpath": "moxml-py 0.1.4 exposes no XPath entry point"
+      },
+      "notes": [
+        "walk recurses through Document#children; names and direct text children are read.",
+        "xpath is unsupported: moxml-py 0.1.4 exposes parse, to_xml, node handles, builder and element_rows only."
+      ]
+    },
+    {
+      "id": "lxml",
+      "family": "baseline",
+      "language": "Python",
+      "runtime": "3.10.5",
+      "library": {
+        "name": "lxml",
+        "version": "6.0.2",
+        "detail": "libxml2 2.14.6; libxslt 1.1.43",
+        "source": "pypi"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 608,
+            "p99_us": 960,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 239,
+            "p99_us": 668,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 317,
+            "p99_us": 344,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 1772,
+            "p99_us": 1840,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 690,
+            "p99_us": 737,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 29813,
+            "p99_us": 32986,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 11869,
+            "p99_us": 12878,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 18177,
+            "p99_us": 22651,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 91186,
+            "p99_us": 98507,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 37300,
+            "p99_us": 48612,
+            "n": 11
+          }
+        }
+      },
+      "memory": {
+        "workload": "large",
+        "kind": "ru_maxrss",
+        "peak_rss_bytes": 80855040
+      },
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 54731,
+          "xpath_count": 250,
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 2716481,
+          "xpath_count": 12000,
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {},
+      "notes": [
+        "XML input is encoded to UTF-8 bytes before parsing (lxml rejects str with an encoding declaration).",
+        "walk iterates root.iter() in document order and reads tag names and direct text (text + child tails).",
+        "xpath evaluates //field[@unit=\"u2\"] and measures the returned list length."
+      ]
+    },
+    {
+      "id": "moxml-ts",
+      "family": "moxml",
+      "language": "JavaScript (Node.js)",
+      "runtime": "v24.24.0",
+      "library": {
+        "name": "@moxml/moxml",
+        "version": "0.1.14",
+        "detail": "WebAssembly (moxml-wasm + leptris-wasm)",
+        "source": "npm"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 6521,
+            "p99_us": 10131,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 834,
+            "p99_us": 1830,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 277,
+            "p99_us": 1435,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 15792,
+            "p99_us": 27939,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 5163,
+            "p99_us": 6383,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 46660,
+            "p99_us": 56514,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 6647,
+            "p99_us": 12538,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 4814,
+            "p99_us": 13784,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 1427554,
+            "p99_us": 1714531,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 758442,
+            "p99_us": 888886,
+            "n": 11
+          }
+        }
+      },
+      "memory": {
+        "workload": "large",
+        "kind": "maxRSS",
+        "peak_rss_bytes": 145309696
+      },
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 54769,
+          "xpath_count": 250,
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 2716519,
+          "xpath_count": 12000,
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {},
+      "notes": [
+        "walk recurses through Node#children (the DOM-style traversal measured for the other engines; names and direct text children are read) rather than the batched elementRows face.",
+        "xpath evaluates //field[@unit=\"u2\"] through Document#xpathCount."
+      ]
+    },
+    {
+      "id": "browser-domparser",
+      "family": "baseline",
+      "language": "JavaScript (Chromium)",
+      "runtime": "Chromium 148.0.7778.96",
+      "library": {
+        "name": "DOMParser",
+        "version": "148.0.7778.96",
+        "detail": "DOMParser / XMLSerializer / XPathEvaluator (Chromium built-ins)",
+        "source": "browser built-ins"
+      },
+      "clock": "wall",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 900,
+            "p99_us": 2100,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 300,
+            "p99_us": 400,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 200,
+            "p99_us": 200,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 900,
+            "p99_us": 1700,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 900,
+            "p99_us": 3000,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 43300,
+            "p99_us": 44100,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 17700,
+            "p99_us": 18000,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 11900,
+            "p99_us": 12800,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 31800,
+            "p99_us": 32900,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 26000,
+            "p99_us": 27300,
+            "n": 11
+          }
+        }
+      },
+      "memory": null,
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 54769,
+          "xpath_count": 250,
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 2716519,
+          "xpath_count": 12000,
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {
+        "memory": "peak RSS is not measured in a browser"
+      },
+      "notes": [
+        "Timing uses performance.now() wall clock; browsers expose no process CPU-time clock.",
+        "walk recurses through childNodes; element nodeName lengths and direct text data lengths are read.",
+        "xpath evaluates //field[@unit=\"u2\"] with XPathResult.ORDERED_NODE_SNAPSHOT_TYPE and reads snapshotLength."
+      ]
+    },
+    {
+      "id": "moxml-rs",
+      "family": "moxml",
+      "language": "Rust",
+      "runtime": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+      "library": {
+        "name": "moxml",
+        "version": "0.1.19",
+        "detail": "reference parser/serializer; leptris XPath engine",
+        "source": "crates.io"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 1119,
+            "p99_us": 3161,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 181,
+            "p99_us": 546,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 584,
+            "p99_us": 645,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 443,
+            "p99_us": 468,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 74,
+            "p99_us": 75,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 61196,
+            "p99_us": 66775,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 9275,
+            "p99_us": 11919,
+            "n": 11
+          },
+          "xpath": {
+            "p50_us": 33908,
+            "p99_us": 41656,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 23639,
+            "p99_us": 25673,
+            "n": 11
+          },
+          "walk": {
+            "p50_us": 3775,
+            "p99_us": 6532,
+            "n": 11
+          }
+        }
+      },
+      "memory": {
+        "workload": "large",
+        "kind": "ru_maxrss",
+        "peak_rss_bytes": 83918848
+      },
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 54770,
+          "xpath_count": 250,
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 2716520,
+          "xpath_count": 12000,
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {},
+      "notes": [
+        "walk recurses through Document#child_ids; element qualified-name lengths and direct text lengths are read.",
+        "xpath evaluates //field[@unit=\"u2\"] through Document#xpath_elements (leptris XPath)."
+      ]
+    },
+    {
+      "id": "quick-xml",
+      "family": "baseline",
+      "language": "Rust",
+      "runtime": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+      "library": {
+        "name": "quick-xml",
+        "version": "0.36.2",
+        "detail": "streaming pull parser/writer (no DOM, no XPath)",
+        "source": "crates.io"
+      },
+      "clock": "cpu",
+      "results": {
+        "small": {
+          "parse": {
+            "p50_us": 87,
+            "p99_us": 186,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 181,
+            "p99_us": 459,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 304,
+            "p99_us": 904,
+            "n": 11
+          }
+        },
+        "large": {
+          "parse": {
+            "p50_us": 4074,
+            "p99_us": 4618,
+            "n": 11
+          },
+          "serialize": {
+            "p50_us": 8271,
+            "p99_us": 8575,
+            "n": 11
+          },
+          "build": {
+            "p50_us": 15239,
+            "p99_us": 17683,
+            "n": 11
+          }
+        }
+      },
+      "memory": {
+        "workload": "large",
+        "kind": "ru_maxrss",
+        "peak_rss_bytes": 4636672
+      },
+      "checks": {
+        "small": {
+          "parse_root": "catalog",
+          "serialize_bytes": 54769,
+          "parse_counts": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          },
+          "build_walk": {
+            "elements": 1251,
+            "name_chars": 6507,
+            "text_chars": 10560
+          }
+        },
+        "large": {
+          "parse_root": "catalog",
+          "serialize_bytes": 2716519,
+          "parse_counts": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          },
+          "build_walk": {
+            "elements": 60001,
+            "name_chars": 312007,
+            "text_chars": 579560
+          }
+        }
+      },
+      "unsupported": {
+        "xpath": "quick-xml is a streaming pull parser with no XPath engine",
+        "walk": "quick-xml has no DOM; traversal is the streaming event pass measured under parse"
+      },
+      "notes": [
+        "quick-xml builds no tree: parse measures a full event-stream pass, serialize measures a Reader->Writer streaming round-trip, and build measures Writer event emission (the streaming counterpart of DOM construction).",
+        "xpath and walk are unsupported: quick-xml exposes no DOM and no XPath."
+      ]
+    }
+  ],
+  "not_measured": []
+}

@@ -1,0 +1,634 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import benchmarks from '~/data/benchmarks.json';
+import { SITE } from '~/data/site';
+
+interface OpResult {
+  p50_us: number;
+  p99_us: number;
+  n: number;
+}
+interface EngineResult {
+  id: string;
+  family: string;
+  language: string;
+  runtime: string;
+  library: { name: string; version: string; detail: string; source: string };
+  clock: string;
+  results: Record<string, Record<string, OpResult>>;
+  memory: { workload: string; kind: string; peak_rss_bytes: number } | null;
+  unsupported: Record<string, string>;
+  notes: string[];
+  checks: unknown;
+}
+interface Workload {
+  records: number;
+  fields_per_record: number;
+  bytes: number;
+  sha256: string;
+}
+interface BenchData {
+  schema: string;
+  generated_at: string;
+  protocol: Record<string, string | number | boolean>;
+  environment: {
+    os: string;
+    kernel: string;
+    arch: string;
+    cpu: string;
+    cpus: number;
+    memory_gb: number;
+    toolchains: Record<string, string>;
+    site_commit: string | null;
+    load_average_1m_start?: number;
+    load_average_1m_max?: number;
+  };
+  workloads: Record<string, Workload>;
+  operations: Record<string, { label: string; description: string }>;
+  engines: EngineResult[];
+  not_measured: { id: string; reason: string }[];
+}
+
+const data = benchmarks as unknown as BenchData;
+const operations = Object.entries(data.operations);
+const workloadNames = ['small', 'large'].filter((name) => name in data.workloads);
+const measured = data.engines;
+const generatedDate = data.generated_at.slice(0, 10);
+const rounds = Number(data.protocol.rounds);
+
+function fmtUs(us: number): string {
+  if (us < 1000) return us < 100 ? `${us.toFixed(1)} µs` : `${Math.round(us)} µs`;
+  if (us < 1_000_000) return `${(us / 1000).toFixed(us < 10_000 ? 2 : 1)} ms`;
+  return `${(us / 1_000_000).toFixed(2)} s`;
+}
+
+function fmtBytes(bytes: number): string {
+  if (bytes >= 1_000_000) return `${(bytes / 1_000_000).toFixed(2)} MB`;
+  if (bytes >= 1000) return `${(bytes / 1000).toFixed(1)} KB`;
+  return `${bytes} B`;
+}
+
+function fmtMiB(bytes: number): string {
+  return `${(bytes / 1048576).toFixed(1)} MiB`;
+}
+
+function fastestFor(workload: string, op: string): number | null {
+  const values = measured
+    .map((engine) => engine.results[workload]?.[op]?.p50_us)
+    .filter((value): value is number => typeof value === 'number' && value > 0);
+  return values.length ? Math.min(...values) : null;
+}
+
+function clockLabel(engine: EngineResult): string {
+  return engine.clock === 'wall' ? 'wall clock' : 'process CPU time';
+}
+---
+
+<BaseLayout
+  title="Benchmarks — moxml"
+  description="Cross-language benchmark board: moxml runtimes against Nokogiri, lxml, quick-xml and the browser DOMParser on one deterministic XML workload. Median of interleaved, load-guarded rounds."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Benchmarks</p>
+      <h1 class="sec-title">The engine, <em>measured</em></h1>
+      <p class="sec-lede">
+        moxml against Nokogiri, lxml, quick-xml and the browser DOMParser on the
+        same deterministic XML workload. Every number below is the median of
+        {rounds} interleaved rounds, produced by the harness in
+        <code>scripts/bench/</code> — one command per runtime, one runner for the
+        whole board.
+      </p>
+    </div>
+  </section>
+
+  <section class="bench-section">
+    <div class="wrap">
+      <div class="bench-meta">
+        <span class="pill">measured {generatedDate}</span>
+        <span class="pill periwinkle">{data.environment.os} · {data.environment.arch} · {data.environment.cpus} CPUs</span>
+        <span class="pill periwinkle">{measured.length} engines measured</span>
+        {data.not_measured.length > 0 && (
+          <span class="pill">{data.not_measured.length} not measured</span>
+        )}
+      </div>
+
+      <div class="bench-workloads">
+        {workloadNames.map((name) => {
+          const w = data.workloads[name];
+          return (
+            <div class="bench-workload">
+              <span class="bench-workload-name">{name}</span>
+              <span class="bench-workload-facts">
+                {w.records.toLocaleString('en-US')} records · {w.fields_per_record} fields each · {fmtBytes(w.bytes)}
+              </span>
+            </div>
+          );
+        })}
+      </div>
+
+      {data.protocol.load_gate_forced === true && (
+        <p class="bench-warning">
+          <strong>Measurement condition.</strong> This run was invoked with
+          <code>BENCH_FORCE=1</code>: the host's 1-minute load average was
+          {data.environment.load_average_1m_start?.toFixed(1)}–{data.environment.load_average_1m_max?.toFixed(1)}
+          on {data.environment.cpus} CPUs, above the half-CPU load-gate budget.
+          Timings are process CPU-time medians (browser: wall clock), which
+          exclude time spent waiting for the scheduler, though memory and cache
+          contention can still affect them. Re-run
+          <code>node scripts/bench/run.mjs</code> on an idle host for a
+          load-guarded measurement.
+        </p>
+      )}
+
+      <p class="bench-protocol-note">
+        <strong>Lower is better.</strong> Each cell shows the median (p50) of
+        {rounds} interleaved rounds, with p99 and the slowdown factor relative to
+        the fastest engine in that row. The runner refuses to measure when the
+        1-minute load average exceeds half the CPU count. Every engine reports a
+        structural checksum for <code>walk</code> and <code>build</code>; the
+        runner rejects the run if any engine's checksum differs.
+      </p>
+
+      {workloadNames.map((name) => {
+        const w = data.workloads[name];
+        return (
+          <div class="bench-block">
+            <h2>
+              {name === 'small' ? 'Small' : 'Large'} workload
+              <span class="bench-h2-sub">
+                {w.records.toLocaleString('en-US')} records · {fmtBytes(w.bytes)}
+              </span>
+            </h2>
+            <div class="bench-scroll">
+              <table class="bench-table">
+                <thead>
+                  <tr>
+                    <th scope="col" class="bench-op-head">operation</th>
+                    {measured.map((engine) => (
+                      <th
+                        scope="col"
+                        class:list={['bench-engine-head', engine.family === 'moxml' && 'is-moxml']}
+                      >
+                        <span class="eng-id">{engine.id}</span>
+                        <span class="eng-ver">{engine.library.version}</span>
+                      </th>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {operations.map(([op, meta]) => {
+                    const fastest = fastestFor(name, op);
+                    return (
+                      <tr>
+                        <th scope="row" class="bench-op" title={meta.description}>
+                          {meta.label}
+                        </th>
+                        {measured.map((engine) => {
+                          const result = engine.results[name]?.[op];
+                          if (!result) {
+                            const reason =
+                              engine.unsupported[op] ?? `${engine.id} did not measure ${op}`;
+                            return (
+                              <td class="bench-na" title={reason}>
+                                —<span class="sr-only">{reason}</span>
+                              </td>
+                            );
+                          }
+                          const ratio = fastest ? result.p50_us / fastest : null;
+                          const isFastest = ratio !== null && !(ratio > 1.005);
+                          return (
+                            <td
+                              class:list={[
+                                'bench-cell',
+                                engine.family === 'moxml' && 'is-moxml',
+                                isFastest && 'is-fastest',
+                              ]}
+                              title={`${engine.id} · ${name}/${op} · p50 ${fmtUs(result.p50_us)} · p99 ${fmtUs(result.p99_us)} · n=${result.n}`}
+                            >
+                              <span class="bench-p50">{fmtUs(result.p50_us)}</span>
+                              <span class="bench-sub">
+                                p99 {fmtUs(result.p99_us)}
+                                {isFastest ? ' · fastest' : ratio !== null ? ` · ${ratio.toFixed(1)}×` : ''}
+                              </span>
+                            </td>
+                          );
+                        })}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        );
+      })}
+
+      <div class="bench-block">
+        <h2>
+          Memory
+          <span class="bench-h2-sub">peak RSS, large workload parse</span>
+        </h2>
+        <div class="bench-scroll">
+          <table class="bench-table bench-memory-table">
+            <thead>
+              <tr>
+                <th scope="col">engine</th>
+                <th scope="col">implementation</th>
+                <th scope="col">clock</th>
+                <th scope="col">peak RSS</th>
+                <th scope="col">gaps</th>
+              </tr>
+            </thead>
+            <tbody>
+              {measured.map((engine) => (
+                <tr>
+                  <th scope="row" class:list={['bench-op', engine.family === 'moxml' && 'is-moxml']}>
+                    {engine.id}
+                  </th>
+                  <td>
+                    <span class="bench-lib">{engine.language} · {engine.runtime}</span>
+                    <span class="bench-sub">{engine.library.name} {engine.library.version} — {engine.library.detail}</span>
+                  </td>
+                  <td class="bench-clock">{clockLabel(engine)}</td>
+                  <td class="bench-mem">
+                    {engine.memory ? (
+                      <span class="bench-mem-cell">
+                        <span class="bench-p50">{fmtMiB(engine.memory.peak_rss_bytes)}</span>
+                        <span class="bench-sub">{engine.memory.kind} · {engine.memory.workload} parse</span>
+                      </span>
+                    ) : (
+                      <span class="bench-na-text" title={engine.unsupported.memory ?? 'not measured'}>
+                        not measured
+                      </span>
+                    )}
+                  </td>
+                  <td class="bench-gaps">
+                    {Object.keys(engine.unsupported).filter((op) => op !== 'memory').length === 0 ? (
+                      <span class="bench-sub">none</span>
+                    ) : (
+                      <span class="bench-sub">
+                        {Object.entries(engine.unsupported)
+                          .filter(([op]) => op !== 'memory')
+                          .map(([op, reason]) => `${op}: ${reason}`)
+                          .join(' · ')}
+                      </span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p class="bench-footnote">
+          Peak RSS is the process peak (<code>ru_maxrss</code> / Node
+          <code>maxRSS</code>) of a separate process that parses the large
+          workload once; it includes the runtime and engine shared-library
+          footprint. The browser row has no memory measurement.
+        </p>
+      </div>
+
+      <div class="bench-block">
+        <h2>Protocol</h2>
+        <dl class="bench-protocol">
+          <dt>Interleaving</dt>
+          <dd>{data.protocol.interleaving}</dd>
+          <dt>Clock</dt>
+          <dd>{data.protocol.clock}</dd>
+          <dt>Aggregation</dt>
+          <dd>{data.protocol.aggregation}</dd>
+          <dt>Load gate</dt>
+          <dd>{data.protocol.load_gate}</dd>
+          <dt>Memory</dt>
+          <dd>{data.protocol.memory}</dd>
+          <dt>Verification</dt>
+          <dd>{data.protocol.verification}</dd>
+        </dl>
+        <p class="bench-footnote">
+          Operations per workload: {operations.map(([, meta]) => meta.label).join(', ')}.
+          XPath counts nodes matching <code>//field[@unit="u2"]</code>. Build
+          constructs the same document programmatically. Walk traverses the tree
+          in document order reading every element name and direct text.
+          quick-xml is a streaming pull parser with no DOM or XPath: its parse is
+          a full event pass (no tree built), its serialize is a streaming
+          round-trip, and its xpath and walk are unsupported. moxml-py 0.1.4
+          exposes no XPath entry point. Browser DOMParser numbers are Chromium
+          wall-clock measurements.
+        </p>
+      </div>
+
+      {data.not_measured.length > 0 && (
+        <div class="bench-block">
+          <h2>Not measured</h2>
+          <ul class="bench-not-measured">
+            {data.not_measured.map((item) => (
+              <li>
+                <strong>{item.id}</strong> — {item.reason}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class="bench-block">
+        <h2>Environment</h2>
+        <dl class="bench-protocol">
+          <dt>Generated</dt>
+          <dd>{data.generated_at}</dd>
+          <dt>Machine</dt>
+          <dd>{data.environment.cpu} · {data.environment.cpus} CPUs · {data.environment.memory_gb} GiB</dd>
+          <dt>OS</dt>
+          <dd>{data.environment.os} ({data.environment.kernel}, {data.environment.arch})</dd>
+          <dt>Toolchains</dt>
+          <dd>
+            {Object.entries(data.environment.toolchains).map(([name, version], index) => (
+              <span>{index > 0 ? ' · ' : ''}<code>{name}</code> {version}</span>
+            ))}
+          </dd>
+          {data.environment.site_commit && <dt>Site commit</dt>}
+          {data.environment.site_commit && (
+            <dd><code>{data.environment.site_commit}</code></dd>
+          )}
+        </dl>
+      </div>
+
+      <div class="bench-block">
+        <h2>Reproduce</h2>
+        <p>
+          The harness lives in the site repository:
+          <a href={`${SITE.githubSite}/tree/main/scripts/bench`}>scripts/bench</a>.
+          Protocol notes and per-runtime prerequisites are in
+          <a href={`${SITE.githubSite}/blob/main/scripts/bench/README.md`}>scripts/bench/README.md</a>.
+          The committed results are <code>src/data/benchmarks.json</code>.
+        </p>
+        <pre class="bench-code"><code>{`# Install the pinned Node dependency used by the moxml-ts row
+npm --prefix scripts/bench/node_deps ci
+
+# Run every available engine, interleaved, and write src/data/benchmarks.json
+node scripts/bench/run.mjs
+
+# One command per runtime (standalone; same JSON schema)
+ruby scripts/bench/moxml_ruby.rb
+ruby scripts/bench/nokogiri.rb
+python3 scripts/bench/moxml_py.py
+python3 scripts/bench/lxml_bench.py
+node --expose-gc scripts/bench/moxml_ts.mjs
+python3 scripts/bench/browser_domparser.py
+cargo build --release --manifest-path scripts/bench/rust/Cargo.toml
+scripts/bench/rust/target/release/bench --engine moxml
+scripts/bench/rust/target/release/bench --engine quick-xml`}</code></pre>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .bench-section {
+    padding: 2.6rem 0 4.5rem;
+  }
+  .bench-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.4rem;
+  }
+  .bench-workloads {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 1.6rem;
+  }
+  .bench-workload {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    border: 1px solid var(--color-line);
+    background: var(--color-paper-soft);
+    border-radius: var(--radius);
+    padding: 0.7rem 0.95rem;
+  }
+  .bench-workload-name {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-rose-deep);
+  }
+  .bench-workload-facts {
+    font-size: 0.85rem;
+    color: var(--color-ink-muted);
+  }
+  .bench-warning {
+    border: 1px solid color-mix(in srgb, var(--color-amber) 55%, transparent);
+    background: color-mix(in srgb, var(--color-amber) 12%, transparent);
+    border-radius: var(--radius);
+    padding: 0.75rem 0.95rem;
+    font-size: 0.86rem;
+    color: var(--color-ink-muted);
+    max-width: 52rem;
+    margin-bottom: 1.2rem;
+  }
+  .bench-protocol-note {
+    color: var(--color-ink-muted);
+    font-size: 0.92rem;
+    max-width: 52rem;
+    margin-bottom: 2.2rem;
+  }
+  .bench-block {
+    margin-top: 2.6rem;
+  }
+  .bench-block h2 {
+    font-family: var(--font-display);
+    font-weight: 640;
+    font-size: 1.45rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    padding-top: 1.3rem;
+    border-top: 1px solid var(--color-line);
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+  .bench-h2-sub {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+  }
+  .bench-scroll {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .bench-table {
+    width: 100%;
+    min-width: 62rem;
+    border-collapse: collapse;
+    font-size: 0.84rem;
+  }
+  .bench-memory-table {
+    min-width: 54rem;
+  }
+  .bench-table th,
+  .bench-table td {
+    text-align: left;
+    padding: 0.6rem 0.85rem 0.6rem 0;
+    border-bottom: 1px solid var(--color-line-soft);
+    vertical-align: top;
+  }
+  .bench-table thead th {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    border-bottom: 2px solid var(--color-line);
+    vertical-align: bottom;
+  }
+  .bench-engine-head {
+    display: table-cell;
+  }
+  .bench-engine-head.is-moxml,
+  .bench-table th.is-moxml {
+    color: var(--color-rose-deep);
+  }
+  .eng-id {
+    display: block;
+    font-size: 0.72rem;
+  }
+  .eng-ver {
+    display: block;
+    font-size: 0.64rem;
+    letter-spacing: 0.04em;
+    color: var(--color-ink-faint);
+    margin-top: 0.15rem;
+  }
+  .bench-op {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-ink-muted);
+  }
+  th.bench-op {
+    border-bottom: 1px solid var(--color-line-soft);
+  }
+  .bench-cell {
+    font-family: var(--font-mono);
+  }
+  .bench-cell.is-moxml {
+    background: color-mix(in srgb, var(--color-rose) 5%, transparent);
+  }
+  .bench-cell.is-fastest .bench-p50 {
+    color: var(--color-periwinkle-deep);
+    font-weight: 600;
+  }
+  .bench-p50 {
+    display: block;
+    font-family: var(--font-mono);
+    font-weight: 500;
+    color: var(--color-ink);
+    white-space: nowrap;
+  }
+  .bench-sub {
+    display: block;
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--color-ink-faint);
+    margin-top: 0.12rem;
+    line-height: 1.35;
+  }
+  .bench-na {
+    font-family: var(--font-mono);
+    color: var(--color-ink-faint);
+    text-align: center;
+  }
+  .bench-na-text {
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    color: var(--color-ink-faint);
+  }
+  .bench-lib {
+    display: block;
+    font-size: 0.82rem;
+    color: var(--color-ink);
+  }
+  .bench-clock {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--color-ink-muted);
+    white-space: nowrap;
+  }
+  .bench-gaps {
+    max-width: 20rem;
+  }
+  .bench-footnote {
+    margin-top: 0.9rem;
+    font-size: 0.82rem;
+    color: var(--color-ink-faint);
+    max-width: 56rem;
+  }
+  .bench-protocol {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) 1fr;
+    gap: 0.55rem 1.2rem;
+    margin: 0;
+    font-size: 0.88rem;
+  }
+  .bench-protocol dt {
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-ink-faint);
+    padding-top: 0.15rem;
+  }
+  .bench-protocol dd {
+    margin: 0;
+    color: var(--color-ink-muted);
+  }
+  .bench-not-measured {
+    margin: 0;
+    padding-left: 1.2rem;
+    color: var(--color-ink-muted);
+    font-size: 0.9rem;
+  }
+  .bench-code {
+    margin-top: 0.9rem;
+    padding: 1rem 1.1rem;
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius);
+    background: var(--color-paper-soft);
+    overflow-x: auto;
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.6;
+    color: var(--color-ink);
+  }
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (max-width: 720px) {
+    .bench-protocol {
+      grid-template-columns: 1fr;
+      gap: 0.2rem;
+    }
+    .bench-protocol dd {
+      margin-bottom: 0.7rem;
+    }
+  }
+</style>

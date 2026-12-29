@@ -1,0 +1,8 @@
+{
+  "name": "moxml-bench-node-deps",
+  "private": true,
+  "description": "Pinned Node dependency for scripts/bench/moxml_ts.mjs",
+  "dependencies": {
+    "@moxml/moxml": "0.1.14"
+  }
+}
