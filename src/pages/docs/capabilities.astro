@@ -1,0 +1,173 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import { SITE } from '~/data/site';
+---
+
+<BaseLayout
+  title="Capabilities — moxml docs"
+  description="The cross-runtime capability matrix: which faces moxml-rs, moxml-py, moxml-ruby and moxml-ts implement, the API each exposes, and the identity-corpus verdicts."
+>
+  <DocsShell
+    crumb="Capabilities"
+    title="One model, four runtimes"
+    lede="The capability matrix: the face each runtime exposes, the API that answers it, and the identity-corpus verdict the shared gate certifies."
+  >
+    <h2>The cross-runtime matrix</h2>
+    <p>
+      Each runtime answers its installed faces through a capability report
+      (<code>Moxml::Adapter::Leptris.capabilities</code>,
+      <code>moxml::capabilities()</code>,
+      <code>moxml.capabilities()</code>,
+      <code>capabilities()</code>), and the identity gate&#8217;s
+      certification matrix is the per-family CI verdict for the same surface.
+      A <code>gap</code> is a face the runtime does not yet expose.
+    </p>
+    <table>
+      <tr><th>face</th><th>moxml-rs</th><th>moxml-py</th><th>moxml-ruby</th><th>moxml-ts</th></tr>
+      <tr>
+        <td>XPath 1.0 evaluation</td>
+        <td><code>Document::xpath</code> / <code>XPathEvaluator</code></td>
+        <td><code>Document.xpath</code> / <code>xpath()</code></td>
+        <td><code>Document#xpath</code></td>
+        <td><code>Document.xpath</code> / <code>xpathTyped</code></td>
+      </tr>
+      <tr>
+        <td>XPath 2.0 / 3.1 lane</td>
+        <td>gap</td>
+        <td>gap</td>
+        <td><code>Moxml::XPath2</code></td>
+        <td>gap</td>
+      </tr>
+      <tr>
+        <td>CSS selectors</td>
+        <td><code>at_css</code> / <code>css</code></td>
+        <td><code>Document.css</code> / <code>css_to_xpath</code></td>
+        <td><code>Moxml::Css</code> / <code>#at_css</code></td>
+        <td><code>cssToXPath</code> / <code>querySelector</code></td>
+      </tr>
+      <tr>
+        <td>XSD validation</td>
+        <td><code>xsd::Schema</code></td>
+        <td><code>XsdSchema</code> / <code>xsd_validate</code></td>
+        <td><code>Context#xsd</code> / <code>Moxml::XSD</code></td>
+        <td><code>compileXsd</code> / <code>Schema</code></td>
+      </tr>
+      <tr>
+        <td>XSD schema sets</td>
+        <td><code>Schema::compile_set</code></td>
+        <td><code>XsdSchema.from_set</code> / <code>from_file</code></td>
+        <td><code>Context#xsd_set</code> / <code>xsd_file</code></td>
+        <td><code>compileXsdSet</code></td>
+      </tr>
+      <tr>
+        <td>RELAX NG</td>
+        <td><code>relaxng::Schema</code></td>
+        <td><code>RelaxNgSchema</code> / <code>relaxng_validate</code> / <code>from_file</code></td>
+        <td><code>Context#relaxng</code></td>
+        <td>gap (wasm export)</td>
+      </tr>
+      <tr>
+        <td>ISO Schematron</td>
+        <td><code>schematron::SchematronSchema</code></td>
+        <td><code>SchematronSchema</code> / <code>schematron_validate</code></td>
+        <td>gap</td>
+        <td>gap</td>
+      </tr>
+      <tr>
+        <td>Streaming C14N + digest</td>
+        <td><code>pipeline::Pipeline</code></td>
+        <td><code>Streaming.canonicalize</code> / <code>Streaming.digest</code></td>
+        <td><code>Moxml::Streaming</code></td>
+        <td>gap</td>
+      </tr>
+      <tr>
+        <td>HTML5 parse</td>
+        <td><code>Document::parse_html</code></td>
+        <td><code>parse_html</code></td>
+        <td><code>Context#parse_html</code></td>
+        <td><code>parseHtml</code> (engine tier)</td>
+      </tr>
+      <tr>
+        <td>Source spans</td>
+        <td><code>Document::node_span</code> etc.</td>
+        <td><code>Document.node_span</code> etc.</td>
+        <td>gap (<code>source_spans: false</code>)</td>
+        <td>gap</td>
+      </tr>
+      <tr>
+        <td>Parse error positions</td>
+        <td><code>Error::line_column</code></td>
+        <td><code>MoxmlError.line</code> / <code>.column</code> / <code>.offset</code></td>
+        <td><code>ParseError#line</code> etc.</td>
+        <td><code>ParseError.line</code> / <code>.column</code> / <code>.offset</code></td>
+      </tr>
+      <tr>
+        <td>Recover diagnostics</td>
+        <td><code>ParseDiagnostic</code></td>
+        <td>gap</td>
+        <td><code>parse_diagnostics</code></td>
+        <td>gap</td>
+      </tr>
+      <tr>
+        <td>Untrusted-document profile</td>
+        <td><code>ParserPolicy</code></td>
+        <td><code>parse(..., allow_doctype, max_entity_expansion, max_depth)</code></td>
+        <td><code>ParsePolicy</code></td>
+        <td><code>parse(xml, options)</code></td>
+      </tr>
+      <tr>
+        <td>XML Signature</td>
+        <td><code>signature::*</code></td>
+        <td><code>sign_xml</code> / <code>verify_signature</code> / <code>Key</code></td>
+        <td><code>Moxml::Signature</code></td>
+        <td>gap</td>
+      </tr>
+      <tr>
+        <td>XSLT</td>
+        <td><code>xslt::Stylesheet</code></td>
+        <td><code>Stylesheet</code> / <code>xslt_transform</code></td>
+        <td><code>Context#xslt</code></td>
+        <td>gap</td>
+      </tr>
+      <tr>
+        <td>Runtime capability report</td>
+        <td><code>moxml::capabilities()</code></td>
+        <td><code>moxml.capabilities()</code></td>
+        <td><code>Adapter.capabilities</code></td>
+        <td><code>capabilities()</code></td>
+      </tr>
+      <tr>
+        <td>Data plane rows</td>
+        <td><code>Document::element_rows</code></td>
+        <td><code>Document.element_rows()</code></td>
+        <td>row contract / <code>lazy_bulk_rows</code></td>
+        <td><code>Document.elementRows()</code></td>
+      </tr>
+    </table>
+
+    <h2>The identity corpus</h2>
+    <p>
+      The shared identity corpus drives every runtime row for row. The
+      certification gate reports a verdict per family; <code>unsupported</code>
+      is recorded as a capability gap, not a failure.
+    </p>
+    <table>
+      <tr><th>family</th><th>rs</th><th>py</th><th>ruby</th><th>ts</th></tr>
+      <tr><td><code>roundtrip</code>, <code>xpath</code>, <code>c14n</code>, <code>error_taxonomy</code>, <code>entity_namespace</code></td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+      <tr><td><code>html5</code></td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+      <tr><td><code>xsd</code></td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+      <tr><td><code>relaxng</code></td><td>pass</td><td>pass</td><td>pass</td><td>unsupported</td></tr>
+      <tr><td><code>xslt</code></td><td>pass</td><td>pass</td><td>pass</td><td>unsupported</td></tr>
+      <tr><td><code>streaming_c14n</code></td><td>pass</td><td>pass</td><td>pass</td><td>unsupported</td></tr>
+    </table>
+
+    <h2>Where the matrix lives</h2>
+    <ul>
+      <li>The canonical matrix and its notes: <a href={`${SITE.githubTestsuite}/blob/main/README.md`}>moxml-testsuite README</a>.</li>
+      <li>The identity corpus and certifier: <a href={`${SITE.githubTestsuite}/tree/main/tests`}>moxml-testsuite tests</a> and <code>tools/certify.rb</code>.</li>
+      <li>External suite results by runtime and release: <a href="/reports">implementation reports</a>.</li>
+      <li>The processing model and shared dataset: <a href="/docs/conformance">Conformance</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

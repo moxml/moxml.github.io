@@ -114,4 +114,9 @@ export const DOCS_NAV: DocsEntry[] = [
     label: 'Conformance',
     blurb: 'The moxml processing model and the shared conformance suite.',
   },
+  {
+    href: '/docs/capabilities',
+    label: 'Capabilities',
+    blurb: 'The cross-runtime capability matrix and the identity-corpus verdicts.',
+  },
 ];
