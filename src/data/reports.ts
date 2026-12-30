@@ -5,12 +5,12 @@
 // Source: https://github.com/moxml/moxml-testsuite/tree/main/reports
 
 export const REPORTS = {
-  "generated_at": "2026-12-29T19:49:22Z",
-  "commit": "d3dd22b",
+  "generated_at": "2026-12-30T01:23:20Z",
+  "commit": "113fa6e",
   "environment": {
-    "ruby": "4.0.7",
-    "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05) (Homebrew)",
-    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+    "ruby": "4.1.0",
+    "cargo": "cargo 1.94.0 (85eff7c80 2026-01-15)",
+    "rustc": "rustc 1.94.0 (4a4ef493e 2026-03-02)",
     "platform": "darwin23"
   },
   "suites": {
