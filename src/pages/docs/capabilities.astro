@@ -131,6 +131,27 @@ import { SITE } from '~/data/site';
         <td>gap</td>
       </tr>
       <tr>
+        <td>YAML 1.2</td>
+        <td><code>yaml::parse</code> / <code>parse_stream</code> / <code>serialize</code></td>
+        <td><code>parse_yaml</code> / <code>parse_yaml_all</code> / <code>serialize_yaml</code></td>
+        <td><code>Moxml::YAML</code> / <code>Moxml.parse_yaml</code></td>
+        <td><code>parseYaml</code> / <code>parseYamlAll</code> / <code>serializeYaml</code></td>
+      </tr>
+      <tr>
+        <td>JSON</td>
+        <td><code>json::parse</code> / <code>serialize</code> / <code>serialize_with</code></td>
+        <td><code>parse_json</code> / <code>serialize_json</code></td>
+        <td><code>Moxml::JSON</code> / <code>Moxml.parse_json</code></td>
+        <td><code>parseJson</code> / <code>serializeJson</code></td>
+      </tr>
+      <tr>
+        <td>TOML 1.1</td>
+        <td><code>toml::parse</code> / <code>serialize</code> / <code>serialize_json</code> / <code>document</code></td>
+        <td><code>parse_toml</code> / <code>serialize_toml</code></td>
+        <td><code>Moxml::TOML</code> / <code>Moxml.parse_toml</code></td>
+        <td><code>parseToml</code> / <code>serializeToml</code></td>
+      </tr>
+      <tr>
         <td>Runtime capability report</td>
         <td><code>moxml::capabilities()</code></td>
         <td><code>moxml.capabilities()</code></td>
@@ -148,9 +169,10 @@ import { SITE } from '~/data/site';
 
     <h2>The identity corpus</h2>
     <p>
-      The shared identity corpus drives every runtime row for row. The
-      certification gate reports a verdict per family; <code>unsupported</code>
-      is recorded as a capability gap, not a failure.
+      The shared identity corpus (215 rows, thirteen families) drives every
+      runtime row for row. The certification gate reports a verdict per
+      family; <code>unsupported</code> is recorded as a capability gap, not a
+      failure.
     </p>
     <table>
       <tr><th>family</th><th>rs</th><th>py</th><th>ruby</th><th>ts</th></tr>
@@ -160,6 +182,9 @@ import { SITE } from '~/data/site';
       <tr><td><code>relaxng</code></td><td>pass</td><td>pass</td><td>pass</td><td>unsupported</td></tr>
       <tr><td><code>xslt</code></td><td>pass</td><td>pass</td><td>pass</td><td>unsupported</td></tr>
       <tr><td><code>streaming_c14n</code></td><td>pass</td><td>pass</td><td>pass</td><td>unsupported</td></tr>
+      <tr><td><code>yaml</code></td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+      <tr><td><code>json</code></td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
+      <tr><td><code>toml</code></td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
     </table>
 
     <h2>Where the matrix lives</h2>
