@@ -918,6 +918,30 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     issue: { repo: 'moxml-ruby', number: 963, href: `${SITE.githubRuby}/issues/963` },
   },
   {
+    id: 'xml-security-conformance',
+    priority: 'P1',
+    eyebrow: 'XML security · moxml-ruby',
+    title: 'XML security conformance and interop',
+    status: 'Planned',
+    summary:
+      'Establish the classical XMLDSig/XAdES baseline conformance and interop suite, test signature-wrapping mitigations, and define the upgrade seam to post-quantum algorithms.',
+    baseline:
+      'Classical XMLDSig 1.1, XML Encryption 1.1 and XAdES baseline profiles ship on Ruby, Rust and Python; the interop/wrapping suite and PQ upgrade seam are tracked in #969.',
+    issue: { repo: 'moxml-ruby', number: 969, href: `${SITE.githubRuby}/issues/969` },
+  },
+  {
+    id: 'performance-memory',
+    priority: 'P1',
+    eyebrow: 'Performance · moxml-ruby',
+    title: 'Cross-runtime performance and memory budgets',
+    status: 'In progress',
+    summary:
+      'Define reproducible latency, peak-RSS, allocation, startup and WASM-size budgets across Ruby, Rust, Python and TypeScript; benchmark against external parsers and enforce CI regression gates.',
+    baseline:
+      'Benchmark scoreboards publish today, and lazy autoload plus StrictWF fast paths reduced startup and allocations; explicit cross-runtime budgets and external baselines are tracked in #970.',
+    issue: { repo: 'moxml-ruby', number: 970, href: `${SITE.githubRuby}/issues/970` },
+  },
+  {
     id: 'rust-assurance',
     priority: 'P1',
     eyebrow: 'Assurance & benchmarks · moxml-rs',
@@ -976,6 +1000,18 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     baseline:
       'Schema-aware LSP, formatter, CLI and deterministic validation ship today; the MCP server and schema oracle are not shipped yet.',
     issue: { repo: 'moxml-rs', number: 88, href: `${SITE.githubRs}/issues/88` },
+  },
+  {
+    id: 'c-abi',
+    priority: 'P1',
+    eyebrow: 'C ABI · moxml-c',
+    title: 'Stable C ABI and libxml2-compatible migration layer',
+    status: 'Planned',
+    summary:
+      'Publish a stable C ABI over the Rust engine, then evaluate and ship a libxml2-compatible migration shim with a compatibility matrix and migration guide for libxml2/libxslt users.',
+    baseline:
+      'moxml-c is currently a roadmap repository; the Rust core, FFI surfaces, LSP and formatter exist, while the public C ABI and libxml2 compatibility subset are tracked in moxml-c#1.',
+    issue: { repo: 'moxml-c', number: 1, href: `${SITE.githubC}/issues/1` },
   },
   {
     id: 'adoption',
