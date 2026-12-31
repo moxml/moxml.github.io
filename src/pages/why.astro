@@ -1,0 +1,150 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { COMPARISONS } from '~/data/ia';
+import { SITE } from '~/data/site';
+---
+
+<BaseLayout
+  title="Why moxml — one XML/HTML processing model for four runtimes"
+  description="moxml is the conformance-first XML and HTML processing model for Ruby, Rust, Python and TypeScript — same answers across every runtime, published conformance reports, security by default and libxml2-class performance."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Why moxml</p>
+      <h1 class="sec-title">One XML/HTML model.<br /><em>Four runtimes. Same answers.</em></h1>
+      <p class="sec-lede">
+        Most XML stacks are a different parser per language. moxml writes the processing
+        model down once — then implements it across Ruby, Rust, Python and TypeScript and
+        publishes the evidence that they agree.
+      </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/getting-started">Get started</a>
+        <a class="btn" href="/runtimes">Choose a runtime</a>
+        <a class="btn" href="/reports">Read conformance reports</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="01">The problem</p>
+      <h2 class="sec-title">XML gets <em>hard</em> when every language guesses differently</h2>
+      <p class="sec-lede">
+        Ruby’s Nokogiri, Python’s lxml, JavaScript’s xmldom and Rust’s quick-xml each make
+        their own choices about namespaces, entities, XPath edge cases, HTML5 tree
+        construction and serialization. When one document crosses your services, those
+        choices become production drift — and signature or digest failures.
+      </p>
+      <div class="proof-grid">
+        <div class="proof-card">
+          <span class="kpi">one<small> model</small></span>
+          <h3>Written down and shared</h3>
+          <p>The normative processing model is written once and bound by every runtime — not rediscovered per language.</p>
+        </div>
+        <div class="proof-card">
+          <span class="kpi">4<small> runtimes</small></span>
+          <h3>Ruby · Rust · Python · TypeScript</h3>
+          <p>Same semantics, same error taxonomy, same format faces — from a single engine family: leptris, yeptris and teptris.</p>
+        </div>
+        <div class="proof-card">
+          <span class="kpi">13<small> families</small></span>
+          <h3>Certified parity</h3>
+          <p>215 identity-corpus rows across thirteen families are certified row-for-row on all four runtimes.</p>
+        </div>
+        <div class="proof-card">
+          <span class="kpi">open<small> evidence</small></span>
+          <h3>Reports, not promises</h3>
+          <p>Pinned external suites, per-release pass rates, benchmark scoreboards and release SBOMs are published in the open.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="02">What you get</p>
+      <h2 class="sec-title">A complete <em>XML stack</em>, not one parser</h2>
+      <div class="feat-grid">
+        <div class="feat feat-speed">
+          <span class="big">conformance<small> first</small></span>
+          <h3>Published external conformance</h3>
+          <p>W3C XMLTS, html5lib tree construction, W3C XSD 1.0 (39,268 tests), DTD, RELAX NG, C14N and JSON/YAML/TOML/JCS — scored per release with honest failure buckets and thresholds in the repository.</p>
+        </div>
+        <div class="feat feat-bound sage">
+          <span class="big">standards<small> breadth</small></span>
+          <h3>Validation, query, transform, sign</h3>
+          <p>XSD 1.0/1.1, DTD, RELAX NG and Schematron; XPath 1.0 and the 2.0/3.1 lane; XSLT 2.0/3.0; C14N; XML Catalogs 1.1 and XInclude; XML Signature 1.1, XML Encryption 1.1 and XAdES.</p>
+        </div>
+        <div class="feat feat-conform periwinkle">
+          <span class="big">safe<small> defaults</small></span>
+          <h3>Untrusted-document profile</h3>
+          <p>DOCTYPE is rejected by default; entity-expansion and nesting-depth caps bound the explicit opt-in path; external entities are always rejected. Security is a documented posture, not a footnote.</p>
+        </div>
+        <div class="feat feat-compact">
+          <span class="big">2-5<small> ms require</small></span>
+          <h3>Speed and memory</h3>
+          <p>Published scoreboards put moxml at parity with raw Nokogiri on structural rows; lazy autoloads on Ruby 3.4+ load two files at require (~3-5 ms, ~0 MB RSS); deterministic allocation gates run in CI.</p>
+        </div>
+        <div class="feat feat-sax sage">
+          <span class="big">5<small> formats</small></span>
+          <h3>XML, HTML, YAML, JSON, TOML</h3>
+          <p>One model across XML/HTML documents and the YAML 1.2, JSON and TOML 1.1 format faces — with a shared error taxonomy and capability report on every runtime.</p>
+        </div>
+        <div class="feat feat-bindings periwinkle">
+          <h3>Four native-feeling runtimes</h3>
+          <p>Ruby gem (leptris primary adapter), Rust crate (the model home, plus LSP and formatter), Python abi3 wheels over PyO3, TypeScript over WebAssembly. One engine family behind all of them.</p>
+        </div>
+        <div class="feat feat-cli">
+          <h3>Migration shims included</h3>
+          <p>Opt-in compatibility facades for Nokogiri (Ruby), lxml.etree (Python) and @xmldom/xmldom (TypeScript) let existing code move one call site at a time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">Honest comparisons</p>
+      <h2 class="sec-title">Where moxml fits <em>next to</em> mature tools</h2>
+      <p class="sec-lede">
+        libxml2 and its bindings are battle-tested and we do not pretend otherwise. Here is
+        where moxml is stronger, and where the established tools may still be the right
+        choice for you.
+      </p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Tool</th><th>Best for</th><th>Choose moxml when</th><th>Details</th></tr></thead>
+          <tbody>
+            {COMPARISONS.map((comparison) => (
+              <tr>
+                <td><strong>{comparison.name}</strong></td>
+                <td>{comparison.otherWins[0]}</td>
+                <td>{comparison.moxmlWins[0]}</td>
+                <td><a href={`/compare/${comparison.slug}`}>Compare&nbsp;→</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-lede" style="margin-top:1.6rem">
+        Looking for the libxml2 comparison? It is included above; for the full breakdown see each comparison page.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-sage">
+    <div class="wrap">
+      <p class="sec-label" data-num="04">Start with evidence</p>
+      <h2 class="sec-title">Don’t take our word for it — <em>read the reports</em></h2>
+      <div class="card-grid">
+        <a class="card" href="/reports"><span class="card-tag">Reports</span><h3>Conformance reports <span class="arrow">→</span></h3><p>Every wired external suite, per runtime and release, with failure buckets and pinned source hashes.</p></a>
+        <a class="card" href="/benchmarks"><span class="card-tag">Performance</span><h3>Benchmarks <span class="arrow">→</span></h3><p>Interleaved cross-language board and parity scoreboard against Nokogiri, lxml, xmldom and quick-xml.</p></a>
+        <a class="card" href="/docs/capabilities"><span class="card-tag">Parity</span><h3>Capability matrix <span class="arrow">→</span></h3><p>Which face each runtime exposes and the identity-corpus verdict for every family.</p></a>
+        <a class="card" href="/trust"><span class="card-tag">Security</span><h3>Trust &amp; evidence <span class="arrow">→</span></h3><p>Versions, SBOMs, security posture, advisories and the methodology behind every claim.</p></a>
+      </div>
+      <p class="sec-lede" style="margin-top:1.8rem; margin-bottom:0">
+        Questions or a use case to discuss? <a href={`${SITE.githubOrg}`}>Browse the repositories on GitHub&nbsp;→</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>

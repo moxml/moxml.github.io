@@ -1,0 +1,42 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { RUNTIMES } from '~/data/ia';
+---
+
+<BaseLayout
+  title="Runtimes — moxml for Ruby, Rust, Python and TypeScript"
+  description="Pick your moxml runtime: the Ruby gem, the Rust crate, the Python package and the TypeScript package share one processing model, one engine family and the same answers."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Runtimes</p>
+      <h1 class="sec-title">Pick your <em>runtime</em></h1>
+      <p class="sec-lede">
+        Four bindings, one processing model and one engine family — leptris (XML/HTML),
+        yeptris (YAML/JSON) and teptris (TOML). Choose where your code runs; the answers stay the same.
+      </p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="card-grid card-grid-4">
+        {RUNTIMES.map((runtime) => (
+          <a class="card" href={`/runtimes/${runtime.slug}`}>
+            <span class="card-tag">{runtime.eyebrow}</span>
+            <h3>{runtime.name} <span class="arrow">→</span></h3>
+            <p>{runtime.lede}</p>
+            <p style="margin-top:0.7rem"><code>{runtime.install}</code></p>
+          </a>
+        ))}
+      </div>
+      <div class="hub-aside" style="margin-top:2rem">
+        <h3>Other interfaces</h3>
+        <p>
+          The <a href="/docs/c">C ABI library</a> wraps the engine family for native embeddings (documented as an
+          early interface), and <a href="/docs/canon">canon</a> ships canonicalization, digests and semantic
+          comparison in Ruby, Rust, Python and TypeScript. Deep runtime guides live in the <a href="/docs">docs</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

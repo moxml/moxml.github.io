@@ -1,0 +1,34 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { USE_CASES } from '~/data/ia';
+---
+
+<BaseLayout
+  title="Use cases — moxml in production"
+  description="How teams use moxml: standards publishing, polyglot parity, signed documents and security, and multi-format data pipelines."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Use cases</p>
+      <h1 class="sec-title">Start from <em>your workload</em></h1>
+      <p class="sec-lede">
+        moxml is one model, but the reason you reach for it depends on the job: validating
+        standards, keeping four languages in step, signing documents safely, or unifying
+        XML/HTML/YAML/JSON/TOML in one stack.
+      </p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="card-grid">
+        {USE_CASES.map((useCase) => (
+          <a class="card" href={`/use-cases/${useCase.slug}`}>
+            <span class="card-tag">{useCase.eyebrow}</span>
+            <h3>{useCase.title} <span class="arrow">→</span></h3>
+            <p>{useCase.lede}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

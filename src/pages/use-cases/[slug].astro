@@ -1,0 +1,83 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { USE_CASES } from '~/data/ia';
+
+export function getStaticPaths() {
+  return USE_CASES.map((useCase) => ({
+    params: { slug: useCase.slug },
+    props: { useCase },
+  }));
+}
+
+const { useCase } = Astro.props;
+const related = useCase.related
+  .map((slug) => USE_CASES.find((item) => item.slug === slug))
+  .filter((item): item is (typeof USE_CASES)[number] => Boolean(item));
+---
+
+<BaseLayout
+  title={`${useCase.eyebrow} — moxml use case`}
+  description={useCase.lede}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/use-cases">Use cases</a> <span>/</span> <span aria-current="page">{useCase.eyebrow}</span>
+      </nav>
+      <p class="sec-label">{useCase.eyebrow}</p>
+      <h1 class="sec-title">{useCase.title}</h1>
+      <p class="sec-lede">{useCase.lede}</p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/getting-started">Get started</a>
+        <a class="btn" href="/trust">Trust &amp; evidence</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="hub-grid">
+        <div>
+          <p class="sec-label" data-num="01">The problem</p>
+          <h2 class="sec-title">Why it is <em>hard</em></h2>
+          <p class="sec-lede" style="margin-bottom:0">{useCase.problem}</p>
+        </div>
+        <div>
+          <p class="sec-label" data-num="02">The approach</p>
+          <h2 class="sec-title">How moxml <em>solves it</em></h2>
+          <ul class="check-list" style="margin-top:0">
+            {useCase.approach.map((item) => (<li>{item}</li>))}
+          </ul>
+        </div>
+      </div>
+      <p class="sec-label" data-num="03" style="margin-top:1.6rem">Example</p>
+      <CodeBlock lang={useCase.example.lang} title={useCase.example.title} code={useCase.example.code} />
+      <p class="sec-label" data-num="04" style="margin-top:2rem">Evidence</p>
+      <div class="rel-list">
+        {useCase.proof.map((item) => (<a href={item.href}>{item.label} →</a>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="05">Related</p>
+      <h2 class="sec-title">Other use cases</h2>
+      <div class="card-grid">
+        {related.map((item) => (
+          <a class="card" href={`/use-cases/${item.slug}`}>
+            <span class="card-tag">{item.eyebrow}</span>
+            <h3>{item.title} <span class="arrow">→</span></h3>
+            <p>{item.lede}</p>
+          </a>
+        ))}
+        <a class="card" href="/use-cases">
+          <span class="card-tag">Overview</span>
+          <h3>All use cases <span class="arrow">→</span></h3>
+          <p>Browse every workload path into moxml.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

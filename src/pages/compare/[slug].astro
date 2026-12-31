@@ -1,0 +1,102 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { COMPARISONS } from '~/data/ia';
+
+export function getStaticPaths() {
+  return COMPARISONS.map((comparison) => ({
+    params: { slug: comparison.slug },
+    props: { comparison },
+  }));
+}
+
+const { comparison } = Astro.props;
+const others = COMPARISONS.filter((c) => c.slug !== comparison.slug);
+---
+
+<BaseLayout
+  title={`${comparison.title} — moxml`}
+  description={`${comparison.title}: ${comparison.summary}`}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/why">Why moxml</a> <span>/</span> <span aria-current="page">{comparison.name}</span>
+      </nav>
+      <p class="sec-label">{comparison.eyebrow}</p>
+      <h1 class="sec-title">{comparison.title}</h1>
+      <p class="sec-lede">{comparison.lede}</p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/getting-started">Get started</a>
+        <a class="btn" href="/runtimes">Runtime hubs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="01">Bottom line</p>
+      <h2 class="sec-title">The <em>short version</em></h2>
+      <div class="prose" style="margin:0; padding:0; max-width:46rem">
+        <p>{comparison.summary}</p>
+      </div>
+      <div class="compare-two">
+        <div class="compare-col">
+          <h3>Where moxml is stronger</h3>
+          <ul>
+            {comparison.moxmlWins.map((item) => (<li>{item}</li>))}
+          </ul>
+        </div>
+        <div class="compare-col">
+          <h3>Where {comparison.name} is stronger</h3>
+          <ul>
+            {comparison.otherWins.map((item) => (<li>{item}</li>))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="02">At a glance</p>
+      <h2 class="sec-title">Feature by feature</h2>
+      <table class="doc-table">
+        <thead><tr><th>Dimension</th><th>moxml</th><th>{comparison.name}</th></tr></thead>
+        <tbody>
+          {comparison.rows.map((row) => (
+            <tr><td><strong>{row.dimension}</strong></td><td>{row.moxml}</td><td>{row.other}</td></tr>
+          ))}
+        </tbody>
+      </table>
+      {comparison.migration && (
+        <div class="hub-aside" style="margin-top:2rem">
+          <h3>Migrating</h3>
+          <p>{comparison.migration}</p>
+        </div>
+      )}
+      <div class="rel-list">
+        {comparison.evidence.map((item) => (<a href={item.href}>{item.label} →</a>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">Other comparisons</p>
+      <div class="card-grid">
+        {others.map((other) => (
+          <a class="card" href={`/compare/${other.slug}`}>
+            <span class="card-tag">{other.eyebrow}</span>
+            <h3>{other.name} <span class="arrow">→</span></h3>
+            <p>{other.lede}</p>
+          </a>
+        ))}
+        <a class="card" href="/why">
+          <span class="card-tag">Positioning</span>
+          <h3>Why moxml <span class="arrow">→</span></h3>
+          <p>The full USP, proof pillars and honest trade-offs in one page.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -21,15 +21,21 @@ import { SITE, VERSIONS } from '~/data/site';
 
   <section class="sec" style="padding-top:3rem">
     <div class="wrap prose" style="max-width:60rem">
+      <p>
+        Looking for the latest release notes? Read the
+        <a href="/blog/2026-12-31-moxml-0-6-96/">0.6.96 release notes</a> or browse
+        <a href="/blog">all posts</a>. The curated guides live in
+        <a href="/docs">the docs</a>; every release is also on the runtime
+        repositories (links below).
+      </p>
       <h2>moxml gem <span class="pill">v{VERSIONS.gem}</span></h2>
       <p> <span class="pill periwinkle">{VERSIONS.gemDate}</span> — the Ruby
         runtime of the moxml model. The <code>moxml</code> gem exposes the
         processing model through a unified API over multiple XML engines; <code>leptris</code> is the primary adapter and carries a version
-        floor that the adapter enforces at load time. This patch line extends
-        Nokogiri parity across the builder DSL, node insertion and attribute
-        helpers, encoding-aware serialization, namespace clearing, and adds
-        Ractor-safe worker operation across C14n, XML Signature and the core
-        document model. Full release notes: <a href={`${SITE.githubRuby}/releases`}>GitHub releases</a>.
+        floor that the adapter enforces at load time. The current line adds lazy autoloads on Ruby 3.4+, strict parse fast
+        paths, the optional teptris engine for JRuby/mswin, the embedded
+        diagnostics profile and the NISO STS XSD fix, alongside Ractor-safe
+        workers, canonicalization and XML Signature. Full release notes: <a href={`${SITE.githubRuby}/releases`}>GitHub releases</a>.
       </p>
 
       <h2>moxml Rust crate <span class="pill">v{VERSIONS.rs}</span></h2>
@@ -46,8 +52,7 @@ import { SITE, VERSIONS } from '~/data/site';
 
       <h2>moxml <span class="pill">v{VERSIONS.ts}</span></h2>
       <p> <span class="pill sage">{VERSIONS.tsDate}</span> — the TypeScript
-        runtime over WebAssembly. Rides moxml-rs v0.1.17 and leptris-ts
-        1.10.7, exposes the full engine-family interface
+        runtime over WebAssembly. Rides moxml-rs v{VERSIONS.rs} and leptris-ts, exposes the full engine-family interface
         (leptris-ts, yeptris-ts, teptris-ts) plus <code>parseHtml</code>, and
         refuses entity-expansion bombs through the engine's default budget.
         Published on <a href={SITE.npm}>npm</a>; canonical source at <a href={SITE.githubTs}>moxml-ts</a>.
@@ -55,7 +60,7 @@ import { SITE, VERSIONS } from '~/data/site';
 
       <h2>moxml Python package <span class="pill">v{VERSIONS.py}</span></h2>
       <p> <span class="pill sage">{VERSIONS.pyDate}</span> — the Python
-        runtime: PyO3 bindings over moxml-rs 0.1.14 — <code>parse</code>,
+        runtime: PyO3 bindings over moxml-rs (current pin v{VERSIONS.rs}) — <code>parse</code>,
         <code>Document</code> (<code>to_xml</code>,
         <code>element_rows</code>, <code>canonicalize</code>,
         <code>canonical_digest</code>, node handles), the model faces and
@@ -68,8 +73,10 @@ import { SITE, VERSIONS } from '~/data/site';
 
       <h2>Conformance suite <span class="pill">schema 5</span></h2>
       <p>
-        The shared dataset — 177 cases across seven families — drives every
-        runtime row for row. Provenance and runner: <a href={SITE.githubTestsuite}>moxml-testsuite</a>.
+        The shared identity corpus — 215 rows across thirteen families — and the
+        external conformance suites drive every runtime row for row; see
+        <a href="/reports">conformance reports</a> and
+        <a href="/docs/capabilities">capabilities</a>. Provenance and runner: <a href={SITE.githubTestsuite}>moxml-testsuite</a>.
       </p>
 
       <h2>canon <span class="pill">v{VERSIONS.canon}</span></h2>

@@ -1,42 +1,81 @@
 ---
 import BaseLayout from '~/components/BaseLayout.astro';
 import { DOCS_NAV, SITE, VERSIONS } from '~/data/site';
+import { RUNTIMES } from '~/data/ia';
+
+const groups: { name: string; entries: typeof DOCS_NAV }[] = [];
+for (const entry of DOCS_NAV) {
+  const name = entry.group ?? 'Guides';
+  let group = groups.find((g) => g.name === name);
+  if (!group) {
+    group = { name, entries: [] };
+    groups.push(group);
+  }
+  group.entries.push(entry);
+}
 ---
 
 <BaseLayout
   title="Docs — moxml"
-  description="Guides and reference for moxml: the serializer engine for XML, JSON, TOML and YAML across Rust, Ruby, Python, TypeScript and C."
+  description="Guides and reference for moxml: the conformance-first XML and HTML processing model for Ruby, Rust, Python and TypeScript."
 >
   <section class="page-head">
     <div class="wrap">
       <p class="sec-label">Documentation</p>
       <h1 class="sec-title">Pick your <em>runtime</em></h1>
       <p class="sec-lede">
-        One shared model over the primary engines leptris (XML),
-        yeptris (YAML and JSON) and teptris (TOML) — Ruby gem
-        v{VERSIONS.gem}, Rust crate v{VERSIONS.rs}, TypeScript package
-        v{VERSIONS.ts}, Python package v{VERSIONS.py}, with the C library
-        in development — and canon v{VERSIONS.canon} for canonicalization
-        and semantic comparison. These guides are curated; the repositories
-        are canonical.
+        One shared model over the engine family leptris (XML/HTML), yeptris (YAML/JSON) and
+        teptris (TOML) — Ruby gem v{VERSIONS.gem}, Rust crate v{VERSIONS.rs}, Python package
+        v{VERSIONS.py}, TypeScript package v{VERSIONS.ts}, plus the early C ABI and canon
+        v{VERSIONS.canon} for canonicalization and semantic comparison. These guides are
+        curated; the repositories are canonical.
       </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/getting-started">Getting started</a>
+        <a class="btn" href="/runtimes">Runtime hubs</a>
+        <a class="btn" href="/trust">Trust &amp; evidence</a>
+      </div>
     </div>
   </section>
 
   <section class="sec" style="padding-top:3rem">
     <div class="wrap">
-      <div class="card-grid">
-        {DOCS_NAV.map((entry, i) => ( <a class="card" href={entry.href}> <span class="card-tag">guide</span>
-            <h3><span class="num">{String(i + 1).padStart(2, '0')}</span> {entry.label} <span class="arrow">→</span></h3>
-            <p>{entry.blurb}</p>
+      <p class="sec-label">Quick links</p>
+      <h2 class="sec-title">Jump to a <em>runtime</em></h2>
+      <div class="card-grid card-grid-4">
+        {RUNTIMES.map((runtime) => (
+          <a class="card" href={runtime.docsHref}>
+            <span class="card-tag">{runtime.eyebrow}</span>
+            <h3>{runtime.name} guide <span class="arrow">→</span></h3>
+            <p>{runtime.lede}</p>
+            <p style="margin-top:0.6rem"><a href={`/runtimes/${runtime.slug}`}>Runtime hub&nbsp;→</a></p>
           </a>
-        ))} <a class="card" href="/changelog"> <span class="card-tag">reference</span>
-          <h3><span class="num">{String(DOCS_NAV.length + 1).padStart(2, '0')}</span> Changelog <span class="arrow">→</span></h3>
-          <p>Releases across the runtimes, with canonical links.</p>
-        </a> <a class="card" href={`${SITE.githubRuby}/tree/main/docs`}> <span class="card-tag">canonical</span>
-          <h3><span class="num">{String(DOCS_NAV.length + 2).padStart(2, '0')}</span> Repo docs <span class="arrow">→</span></h3>
-          <p>The processing model, divergence register and conformance notes — in the source tree.</p>
-        </a>
+        ))}
+      </div>
+
+      {groups.map((group) => (
+        <>
+          <p class="sec-label" style="margin-top:3rem">{group.name}</p>
+          <div class="card-grid">
+            {group.entries.map((entry) => (
+              <a class="card" href={entry.href}>
+                <span class="card-tag">{group.name}</span>
+                <h3>{entry.label} <span class="arrow">→</span></h3>
+                <p>{entry.blurb}</p>
+              </a>
+            ))}
+          </div>
+        </>
+      ))}
+
+      <p class="sec-label" style="margin-top:3rem">Reference &amp; evidence</p>
+      <div class="card-grid">
+        <a class="card" href="/reports"><span class="card-tag">Evidence</span><h3>Conformance reports <span class="arrow">→</span></h3><p>Per-release results against pinned external suites.</p></a>
+        <a class="card" href="/benchmarks"><span class="card-tag">Performance</span><h3>Benchmarks <span class="arrow">→</span></h3><p>Cross-language benchmark board and structural parity scoreboard.</p></a>
+        <a class="card" href="/trust"><span class="card-tag">Trust</span><h3>Trust &amp; evidence <span class="arrow">→</span></h3><p>Versions, SBOMs, security posture and methodology.</p></a>
+        <a class="card" href="/changelog"><span class="card-tag">Releases</span><h3>Changelog <span class="arrow">→</span></h3><p>Release history across the runtimes and engine family.</p></a>
+        <a class="card" href="/playground"><span class="card-tag">Interactive</span><h3>Playground <span class="arrow">→</span></h3><p>Parse, XPath, C14N and XSD validation in your browser — no upload.</p></a>
+        <a class="card" href={`${SITE.githubRuby}/tree/main/docs`}><span class="card-tag">Canonical</span><h3>Repo docs <span class="arrow">→</span></h3><p>The processing model, divergence register and conformance notes in the source tree.</p></a>
       </div>
     </div>
   </section>

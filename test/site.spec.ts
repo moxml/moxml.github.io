@@ -42,6 +42,28 @@ describe('navigation resolves to pages', () => {
   });
 });
 
+describe('IA refactor pages', () => {
+  const pageExists = (href: string) => {
+    const rel = href === '/' ? 'index' : href.replace(/^\//, '');
+    return [`${rel}.astro`, `${rel}/index.astro`].some((candidate) =>
+      existsSync(join(root, 'src/pages', candidate)),
+    );
+  };
+
+  it('every runtime, use-case and comparison hub has a page', () => {
+    for (const href of ['/why', '/trust', '/capabilities', '/runtimes', '/use-cases', '/compare']) {
+      expect(pageExists(href), `${href} should have a page`).toBe(true);
+    }
+    for (const dynamic of [
+      'runtimes/[slug].astro',
+      'use-cases/[slug].astro',
+      'compare/[slug].astro',
+    ]) {
+      expect(existsSync(join(root, 'src/pages', dynamic)), `${dynamic} should exist`).toBe(true);
+    }
+  });
+});
+
 describe('blog posts', () => {
   const blogDir = join(root, 'src/content/blog');
   const DATE_PREFIX = /^\d{4}-\d{2}-\d{2}-[\w-]+\.(md|mdx)$/;

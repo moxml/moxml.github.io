@@ -4,6 +4,8 @@ import BaseLayout from '~/components/BaseLayout.astro';
 import Logo from '~/components/Logo.astro';
 import CodeTabs from '~/components/CodeTabs.vue';
 import { SITE, VERSIONS } from '~/data/site';
+import { RUNTIMES, USE_CASES, COMPARISONS, CAPABILITY_GROUPS } from '~/data/ia';
+import { REPORTS } from '~/data/reports';
 
 const hl = async (code: string, lang: string) =>
   codeToHtml(code, { lang, theme: 'github-dark' });
@@ -14,23 +16,12 @@ const tabs = [
     html: await hl(
       `require "moxml"
 
-doc = Moxml.new(:leptris).parse(File.read("record.xml"))
-record = doc.at_xpath("//record[@id='1042']")
+ctx = Moxml.new(:leptris)
+doc = ctx.parse('<record id="1042"><name>Ada</name></record>')
 
-puts record.text        # the element's text
-puts doc.to_xml         # the serialized document`,
+puts doc.at_xpath("//record/name").text   # => "Ada"
+puts doc.canonical_digest`,
       'ruby',
-    ),
-  },
-  {
-    label: 'TypeScript',
-    html: await hl(
-      `import { parse } from "@moxml/moxml";
-
-const doc = await parse('<record id="1042">hello</record>');
-console.log(doc.xpathCount("//record"));  // 1
-console.log(doc.toXml());`,
-      'typescript',
     ),
   },
   {
@@ -38,7 +29,7 @@ console.log(doc.toXml());`,
     html: await hl(
       `use moxml::document::Document;
 
-let doc = Document::parse(b"<record id=\\"1042\\">hello</record>")?;
+let doc = Document::parse(b"<record id=\\"1042\\"><name>Ada</name></record>")?;
 println!("{}", doc.to_xml()?);`,
       'rust',
     ),
@@ -46,89 +37,73 @@ println!("{}", doc.to_xml()?);`,
   {
     label: 'Python',
     html: await hl(
-      `from moxml import parse, canonicalize_xml
+      `from moxml import parse, canonical_digest_xml
 
-doc = parse('<record id="1042">hello</record>')
+doc = parse('<record id="1042"><name>Ada</name></record>')
 print(doc.to_xml())
-print(canonicalize_xml('<r b="2" a="1"/>'))`,
+print(canonical_digest_xml('<r b="2" a="1"/>'))`,
       'python',
     ),
   },
   {
-    label: 'C',
+    label: 'TypeScript',
     html: await hl(
-      `#include <moxml.h>
+      `import { parse } from "@moxml/moxml";
 
-MoxmlDocument *doc = moxml_parse(record_xml, record_len);
-moxml_serialize(doc, stdout);
-
-/* the C library is on the roadmap */`,
-      'c',
+const doc = await parse('<record id="1042"><name>Ada</name></record>');
+console.log(doc.xpathCount("//record")); // 1
+console.log(doc.toXml());`,
+      'typescript',
     ),
   },
 ];
 
-const formats = [
-  {
-    tag: 'XML',
-    color: 'var(--color-rose-deep)',
-    href: '/docs/formats',
-    name: 'XML',
-    blurb: 'The original model: one object model, document order, namespaces, XPath 1.0, canonicalization, XSD and RELAX NG semantics.',
-  },
-  {
-    tag: 'JSON',
-    color: 'var(--color-amber-deep)',
-    href: '/docs/formats',
-    name: 'JSON',
-    blurb: 'The same committed answers for the JSON syntax — parse, serialize, and agree across every runtime.',
-  },
-  {
-    tag: 'TOML',
-    color: 'var(--color-periwinkle-deep)',
-    href: '/docs/formats',
-    name: 'TOML',
-    blurb: 'One TOML document model — tables, arrays, datetimes — carried by teptris and modelled the same way, never a second dialect.',
-  },
-  {
-    tag: 'YAML',
-    color: 'var(--color-sage-deep)',
-    href: '/docs/formats',
-    name: 'YAML',
-    blurb: 'YAML 1.2 with its anchors, tags and streams — one answer for every runtime that reads or writes it.',
-  },
-];
-
-const runtimes = [
-  { name: 'Ruby', how: 'leptris', href: '/docs/ruby', note: 'the moxml gem' },
-  { name: 'Rust', how: 'crate', href: '/docs/rust', note: 'cargo add moxml' },
-  { name: 'Python', how: 'pyo3', href: '/docs/python', note: 'pip install moxml' },
-  { name: 'TypeScript', how: 'WebAssembly', href: '/docs/typescript', note: 'npm install @moxml/moxml' },
-  { name: 'C', how: 'C ABI', href: '/docs/c', note: 'on the roadmap' },
-];
+interface ReportImpl {
+  version: string;
+  suites: Record<
+    string,
+    { metrics: { passed: number; scored: number; pass_rate: number; unsupported?: number } }
+  >;
+}
+const reportImpls = (
+  REPORTS as unknown as { implementations: Record<string, ReportImpl>; generated_at: string }
+).implementations;
+const rubyReport = reportImpls['moxml-ruby'];
+const rsReport = reportImpls['moxml-rs'];
+const html5Ruby = rubyReport?.suites['html5lib-tree-construction']?.metrics;
+const html5Rs = rsReport?.suites['html5lib-tree-construction']?.metrics;
+const xsdRuby = rubyReport?.suites['xsd']?.metrics;
+const fmtRate = (rate?: number) => (rate === undefined ? '—' : `${(rate * 100).toFixed(2)}%`);
+const reportDate = (
+  REPORTS as unknown as { generated_at: string }
+).generated_at.slice(0, 10);
+const standards = CAPABILITY_GROUPS.map((group) => ({
+  eyebrow: group.eyebrow,
+  title: group.title,
+  items: group.items.map((item) => item.name),
+}));
 ---
 
 <BaseLayout>
   <!-- ————— hero ————— -->
   <section class="hero">
     <div class="hero-inner">
-      <div class="hero-copy"> <span class="etym">XML · JSON · TOML · YAML</span>
+      <div class="hero-copy"> <span class="etym">XML · HTML · YAML · JSON · TOML</span>
         <h1 class="hero-title">
-          One model.<br /><em>Every format.</em>
+          One XML/HTML model.<br /><em>Four runtimes. Same answers.</em>
         </h1>
-        <p class="hero-lede"> <strong>moxml</strong> is the serializer engine for XML, JSON, TOML
-          and YAML — one shared model over the primary engines
-          <strong>leptris</strong> (XML), <strong>yeptris</strong> (YAML and JSON)
-          and <strong>teptris</strong> (TOML), with runtimes for Ruby, Rust,
-          Python, TypeScript and C. One model, one committed answer per
-          question, whichever language asks it.
+        <p class="hero-lede"> <strong>moxml</strong> is the conformance-first XML and HTML
+          processing model for <strong>Ruby</strong>, <strong>Rust</strong>, <strong>Python</strong>
+          and <strong>TypeScript</strong>. XSD 1.1, WHATWG HTML5, XPath 2.0/3.1, XSLT,
+          C14N, XML Signature and YAML/JSON/TOML — with published conformance reports
+          and libxml2-class speed.
         </p>
-        <div class="hero-actions"> <a class="btn solid" href="/docs/getting-started">Get started</a> <a class="btn" href="/docs">Read the docs</a>
+        <div class="hero-actions"> <a class="btn solid" href="/docs/getting-started">Get started</a> <a class="btn" href="/why">Why moxml</a> <a class="btn" href="/reports">Conformance reports</a>
         </div>
         <ul class="hero-points">
-          <li><strong>Four formats, one model</strong> — XML, JSON, TOML and YAML share the same semantic contract.</li>
-          <li><strong>Five runtimes, one answer</strong> — Ruby, Rust, Python, TypeScript and a C library, on the primary engines leptris, yeptris and teptris.</li>
-          <li><strong>Loud, never silent</strong> — where an engine cannot answer, it fails with a named error; nothing diverges quietly.</li>
+          <li><strong>One model, four runtimes</strong> — Ruby, Rust, Python and TypeScript answer the same questions the same way, certified by the shared identity corpus.</li>
+          <li><strong>Conformance you can inspect</strong> — pinned external suites, per-release pass rates and failure buckets published in the open.</li>
+          <li><strong>Safe and fast by default</strong> — untrusted-document profile, lazy autoloads, YJIT/Ractor-safe Ruby and libxml2-class benchmark parity.</li>
         </ul>
       </div>
       <div class="hero-mark">
@@ -143,178 +118,104 @@ const runtimes = [
   <!-- ————— stats band ————— -->
   <div class="stats">
     <div class="wrap">
-      <div class="stat"><span class="n" data-count="4">0</span><span class="l">serialization formats in one model</span></div>
-      <div class="stat"><span class="n" data-count="5">0</span><span class="l">runtimes — Ruby · Rust · Python · TypeScript · C</span></div>
-      <div class="stat"><span class="n" data-count="177">0</span><span class="l">conformance cases in the shared suite</span></div>
-      <div class="stat"><span class="n" data-raw="one">one</span><span class="l">committed answer per semantic question</span></div>
+      <div class="stat"><span class="n" data-count="4">0</span><span class="l">runtimes · Ruby · Rust · Python · TypeScript</span></div>
+      <div class="stat"><span class="n" data-count="13">0</span><span class="l">identity-corpus families certified across all four runtimes</span></div>
+      <div class="stat"><span class="n" data-raw={fmtRate(html5Ruby?.pass_rate)}>{fmtRate(html5Ruby?.pass_rate)}</span><span class="l">html5lib tree-construction · {html5Ruby ? `${html5Ruby.scored.toLocaleString('en-US')} tests scored` : 'published reports'}</span></div>
+      <div class="stat"><span class="n" data-raw={fmtRate(xsdRuby?.pass_rate)}>{fmtRate(xsdRuby?.pass_rate)}</span><span class="l">W3C XSD 1.0 · {xsdRuby ? `${xsdRuby.scored.toLocaleString('en-US')} tests scored` : 'published reports'}</span></div>
     </div>
   </div>
 
-  <!-- ————— the mark ————— -->
-  <section class="sec" id="mark" data-ghost="01">
-    <div class="wrap motif">
-      <div class="reveal">
-        <div class="orbit">
-          <Logo variant="full" size={320} class="medallion" alt="the moxml mark — four strokes, one M" />
-        </div>
-        <p class="medallion-caption">XML · JSON · TOML · YAML — one letter, one model</p>
-      </div>
-      <div class="motif-text">
-        <p class="sec-label reveal" data-num="01">The mark</p>
-        <h2 class="sec-title reveal">Four strokes, <em>one M</em></h2>
-        <p class="reveal" data-d="1">
-          Each stroke of the mark is a serialization format in its own
-          permanent colour: <strong>XML</strong>, <strong>JSON</strong>, <strong>TOML</strong> and <strong>YAML</strong>. Together they draw
-          a single <strong>M</strong> — the name, and the model that the
-          engines carry all four formats through.
-        </p>
-        <p class="reveal" data-d="2">
-          Where the strokes meet sits the model: a node that every format
-          passes through, answering each question the same way every time. <strong>Which runtime is running is a deployment decision, never an
-          API decision.</strong>
-        </p>
-        <p class="reveal" data-d="3"><a href="/about">The full story of the mark&nbsp;→</a></p>
+  <!-- ————— proof strip ————— -->
+  <section class="sec" id="proof" data-ghost="01">
+    <div class="wrap">
+      <p class="sec-label reveal" data-num="01">The evidence</p>
+      <h2 class="sec-title reveal">Claims we <em>publish</em></h2>
+      <p class="sec-lede reveal" data-d="1">
+        Every headline on this site links to a reproducible artifact: pinned conformance suites,
+        cross-runtime identity verdicts, performance scoreboards and release SBOMs.
+      </p>
+      <div class="proof-grid">
+        <a class="proof-card reveal" href="/reports">
+          <span class="kpi">{fmtRate(html5Ruby?.pass_rate)}<small> html5lib</small></span>
+          <h3>Conformance reports</h3>
+          <p>W3C XMLTS, html5lib tree construction, W3C XSD 1.0, DTD, RELAX NG, C14N and formats — per release, with failure buckets. Updated {reportDate}.</p>
+        </a>
+        <a class="proof-card reveal" data-d="1" href="/docs/capabilities">
+          <span class="kpi">13<small> families</small></span>
+          <h3>Cross-runtime identity</h3>
+          <p>215 identity rows across thirteen families; the certification gate certifies Ruby, Rust, Python and TypeScript row for row.</p>
+        </a>
+        <a class="proof-card reveal" data-d="2" href="/benchmarks">
+          <span class="kpi">parity<small> with Nokogiri</small></span>
+          <h3>Performance &amp; memory</h3>
+          <p>Parse, serialize, XPath, attribute listing, cold walk and builder rows measured against raw engines; deterministic allocation gates in CI.</p>
+        </a>
+        <a class="proof-card reveal" data-d="3" href="/trust">
+          <span class="kpi">2-5 ms<small> require</small></span>
+          <h3>Trust &amp; evidence</h3>
+          <p>Safe parser defaults, untrusted-document profile, SBOMs on releases, fuzz and sanitizer gates, lazy autoloads on Ruby 3.4+.</p>
+        </a>
       </div>
     </div>
   </section>
 
-  <!-- ————— features ————— -->
-  <section class="sec-alt sec-tint-periwinkle" id="features" data-ghost="02">
+  <!-- ————— audiences ————— -->
+  <section class="sec-alt sec-tint-periwinkle" id="audiences" data-ghost="02">
     <div class="wrap">
-      <p class="sec-label reveal" data-num="02">What it is</p>
-      <h2 class="sec-title reveal">A serializer engine built on <em>one model</em></h2>
+      <p class="sec-label reveal" data-num="02">Who it is for</p>
+      <h2 class="sec-title reveal">Built for <em>real XML work</em></h2>
       <p class="sec-lede reveal" data-d="1">
-        Semantics are not left to each language to rediscover. moxml owns a
-        single committed answer to every semantic question — and every
-        runtime, format and engine is measured against it.
+        From standards publishing to polyglot services, moxml replaces a stack of divergent
+        parsers with one documented model.
       </p>
-
-      <div class="feat-grid">
-        <div class="feat feat-speed reveal"> <span class="big">one<small> model, written down</small></span>
-          <h3>One committed answer per question</h3>
-          <p>
-            Document order, name and namespace resolution, serialization
-            shapes, canonicalization, error shapes — the normative processing
-            model is written down, pinned as executable expectations, and
-            shared across every language. Equivalence is to the model, not
-            merely adapter to adapter.
-          </p>
-        </div>
-        <div class="feat feat-bound sage reveal" data-d="1"> <span class="big">4<small> formats</small></span>
-          <h3>XML · JSON · TOML · YAML</h3>
-          <p>
-            Four serialization formats over the same model and the same
-            answer discipline — <strong>leptris</strong> carries XML,
-            <strong>yeptris</strong> carries YAML and JSON, <strong>teptris</strong>
-            carries TOML. A new syntax joins the model — never a second dialect.
-          </p>
-        </div>
-        <div class="feat feat-conform reveal"> <span class="big">177<small> pinned cases</small></span>
-          <h3>Cross-language conformance</h3>
-          <p>
-            The shared conformance dataset spans seven families — lexical
-            tables, XSD regex translation, schema wildcards, entity registry,
-            serialization, canonicalization, structural validation — and
-            drives every runtime row for row.
-          </p>
-        </div>
-        <div class="feat feat-compact periwinkle reveal" data-d="1"> <span class="big">5<small> runtimes</small></span>
-          <h3>Runtimes that feel native</h3>
-          <p>
-            Ruby (leptris primary), Rust (the moxml crate), Python (<strong>pyo3</strong>),
-            TypeScript (<strong>WebAssembly</strong>), and a <strong>C library</strong> over one
-            ABI — the same engines, the same model, the same semantics in every language.
-          </p>
-        </div>
-        <div class="feat feat-sax sage reveal" data-d="2"> <span class="big">loud<small> not silent</small></span>
-          <h3>Degradation you can hear</h3>
-          <p>
-            Unsupported capability is a named error, never a different answer.
-            A divergence between engines is a registered, documented finding —
-            an undocumented difference is a bug.
-          </p>
-        </div>
-        <div class="feat feat-bindings periwinkle reveal" data-d="1">
-          <h3>Small surface, deep engine</h3>
-          <p>
-            Parse, query, serialize, canonicalize, validate. The surface is
-            narrow enough to learn in an afternoon; the model underneath
-            answers every edge case the same way in Ruby, Rust, Python,
-            TypeScript or C.
-          </p>
-        </div>
-        <div class="feat feat-cli reveal" data-d="2">
-          <h3>Made to be embedded</h3>
-          <p>
-            No global state, no hidden configuration. The engines are the
-            libraries; the runtimes are bindings; the model lives in one
-            place and is tested as one contract.
-          </p>
-        </div>
-        <div class="feat feat-bindings periwinkle reveal" data-d="2">
-          <h3>Built on the model: canon</h3>
-          <p>
-            <strong>canon</strong> — a Ruby gem and RSpec matchers for
-            canonicalization, digests and semantic comparison of XML, HTML,
-            JSON and YAML, on the same moxml model.
-            <a href="/docs/canon">canon docs&nbsp;→</a>
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ————— formats ————— -->
-  <section class="sec" id="formats" data-ghost="03">
-    <div class="wrap">
-      <p class="sec-label reveal" data-num="03">The formats</p>
-      <h2 class="sec-title reveal">Four syntaxes, <em>one contract</em></h2>
-      <p class="sec-lede reveal" data-d="1">
-        Every format joins the same processing model. Pick a syntax; the
-        semantics underneath are the same everywhere.
-      </p>
-      <div class="card-grid card-grid-4">
-        {formats.map((f) => ( <a class="card reveal" href={f.href}> <span class="card-tag" style={`color:${f.color}`}>{f.tag}</span>
-            <h3>{f.name} <span class="arrow">→</span></h3>
-            <p>{f.blurb}</p>
+      <div class="audience-grid">
+        {USE_CASES.map((useCase, i) => (
+          <a class="audience-card reveal" data-d={i} href={`/use-cases/${useCase.slug}`}>
+            <span class="card-tag">{useCase.eyebrow}</span>
+            <h3>{useCase.title}</h3>
+            <p>{useCase.lede}</p>
+            <span class="arrow">Explore use case →</span>
           </a>
         ))}
       </div>
-      <p class="reveal" data-d="2" style="margin-top:1.8rem"> <a href="/docs/formats">The formats, in detail&nbsp;→</a>
-      </p>
     </div>
   </section>
 
   <!-- ————— runtimes ————— -->
-  <section class="sec-alt sec-tint-sage" id="runtimes" data-ghost="04">
+  <section class="sec" id="runtimes" data-ghost="03">
     <div class="wrap">
-      <p class="sec-label reveal" data-num="04">The runtimes</p>
-      <h2 class="sec-title reveal">Write it once. <em>Run it anywhere.</em></h2>
+      <p class="sec-label reveal" data-num="03">The runtimes</p>
+      <h2 class="sec-title reveal">Four runtimes. <em>One answer.</em></h2>
       <p class="sec-lede reveal" data-d="1">
-        The engines are leptris (XML), yeptris (YAML and JSON) and teptris
-        (TOML); the runtimes bring the same model to the languages your
-        programs already live in.
+        The engines are shared — leptris (XML/HTML), yeptris (YAML/JSON) and teptris (TOML).
+        The bindings bring the same model to the languages your programmes already live in.
       </p>
-      <div class="card-grid">
-        {runtimes.map((r) => (
-          <a class="card reveal" href={r.href}>
-            <span class="card-tag">{r.how}</span>
-            <h3>{r.name} <span class="arrow">→</span></h3>
-            <p>{r.note}</p>
+      <div class="card-grid card-grid-4">
+        {RUNTIMES.map((runtime) => (
+          <a class="card reveal" href={`/runtimes/${runtime.slug}`}>
+            <span class="card-tag">{runtime.eyebrow}</span>
+            <h3>{runtime.name} <span class="arrow">→</span></h3>
+            <p>{runtime.lede}</p>
           </a>
         ))}
+      </div>
+      <div class="release-strip" style="margin-top:1.4rem">
+        <div class="release-item"><span class="tag">Ruby gem</span><strong>v{VERSIONS.gem}</strong><span class="date">{VERSIONS.gemDate}</span></div>
+        <div class="release-item"><span class="tag">Rust crate</span><strong>v{VERSIONS.rs}</strong><span class="date">{VERSIONS.rsDate}</span></div>
+        <div class="release-item"><span class="tag">Python package</span><strong>v{VERSIONS.py}</strong><span class="date">{VERSIONS.pyDate}</span></div>
+        <div class="release-item"><span class="tag">TypeScript package</span><strong>v{VERSIONS.ts}</strong><span class="date">{VERSIONS.tsDate}</span></div>
       </div>
     </div>
   </section>
 
   <!-- ————— code showcase ————— -->
-  <section class="sec" id="code" data-ghost="05">
+  <section class="sec-alt sec-tint-sage" id="code" data-ghost="04">
     <div class="wrap">
-      <p class="sec-label reveal" data-num="05">The surface</p>
+      <p class="sec-label reveal" data-num="04">The surface</p>
       <h2 class="sec-title reveal">Small API, <em>everywhere</em></h2>
       <p class="sec-lede reveal" data-d="1">
-        The same verbs in every runtime: parse, query, serialize. Bindings
-        ship with the engine and the model — not a per-language rewrite.
+        The same verbs in every runtime: parse, query, serialize, canonicalize, validate.
+        Bindings ship with the engine and the model — not a per-language rewrite.
       </p>
       <div class="reveal" data-d="1">
         <CodeTabs client:visible tabs={tabs} />
@@ -322,16 +223,87 @@ const runtimes = [
     </div>
   </section>
 
-  <!-- ————— install ————— -->
-  <section class="sec-alt sec-tint-rose" id="install" data-ghost="06">
+  <!-- ————— standards ————— -->
+  <section class="sec" id="standards" data-ghost="05">
     <div class="wrap">
-      <p class="sec-label reveal" data-num="06">Start</p>
-      <h2 class="sec-title reveal">Install, <em>your runtime</em></h2>
+      <p class="sec-label reveal" data-num="05">Standards &amp; capabilities</p>
+      <h2 class="sec-title reveal">A full <em>XML stack</em>, not just a parser</h2>
       <p class="sec-lede reveal" data-d="1">
-        Current releases: the Ruby gem <strong>v{VERSIONS.gem}</strong>, the
-        Rust crate <strong>v{VERSIONS.rs}</strong>, the TypeScript package <strong>v{VERSIONS.ts}</strong>,
-        the Python package <strong>v{VERSIONS.py}</strong>. The C library is in development.
+        Parsing, validation, querying, transformation, canonicalization, signing and data
+        formats — under one model, with per-runtime availability documented in the capability matrix.
       </p>
+      <div class="matrix-groups">
+        {standards.map((group) => (
+          <div class="matrix-card reveal">
+            <span class="card-tag">{group.eyebrow}</span>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (<li><strong>{item}</strong></li>))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p class="reveal" data-d="2" style="margin-top:1.8rem"> <a href="/capabilities">Explore capabilities in detail&nbsp;→</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ————— comparison ————— -->
+  <section class="sec-alt sec-tint-rose" id="compare" data-ghost="06">
+    <div class="wrap">
+      <p class="sec-label reveal" data-num="06">Honest comparisons</p>
+      <h2 class="sec-title reveal">Where moxml fits <em>next to</em> your current parser</h2>
+      <p class="sec-lede reveal" data-d="1">
+        Nokogiri, lxml, xmldom and libxml2 are mature tools. We publish the trade-offs — including
+        where they remain the better choice — so you can decide with evidence.
+      </p>
+      <div class="audience-grid">
+        {COMPARISONS.map((comparison, i) => (
+          <a class="audience-card reveal" data-d={i} href={`/compare/${comparison.slug}`}>
+            <span class="card-tag">{comparison.eyebrow}</span>
+            <h3>{comparison.name} <span class="arrow">→</span></h3>
+            <p>{comparison.summary}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ————— use cases CTA ————— -->
+  <section class="sec" id="use-cases" data-ghost="07">
+    <div class="wrap">
+      <p class="sec-label reveal" data-num="07">Start with your job</p>
+      <h2 class="sec-title reveal">Pick the path that matches <em>your workload</em></h2>
+      <div class="card-grid card-grid-4">
+        <a class="card reveal" href="/use-cases/standards-publishing">
+          <span class="card-tag">Publishing</span>
+          <h3>Standards &amp; publishing <span class="arrow">→</span></h3>
+          <p>Schema validation, XSLT, canonicalization and signing for ISO/IEC, NISO STS and JATS pipelines.</p>
+        </a>
+        <a class="card reveal" data-d="1" href="/use-cases/polyglot-parity">
+          <span class="card-tag">Platform</span>
+          <h3>Polyglot parity <span class="arrow">→</span></h3>
+          <p>One XML/HTML model across Ruby, Rust, Python and TypeScript services, CLIs and WASM.</p>
+        </a>
+        <a class="card reveal" data-d="2" href="/use-cases/signed-documents">
+          <span class="card-tag">Security</span>
+          <h3>Signed documents <span class="arrow">→</span></h3>
+          <p>Untrusted-document profile, deterministic C14N, XMLDSig/XAdES and auditable releases.</p>
+        </a>
+        <a class="card reveal" data-d="3" href="/use-cases/multi-format">
+          <span class="card-tag">Data</span>
+          <h3>Multi-format data <span class="arrow">→</span></h3>
+          <p>XML, HTML, YAML, JSON and TOML through one model, one error taxonomy and one runtime family.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ————— install ————— -->
+  <section class="sec-alt sec-tint-periwinkle" id="install" data-ghost="08">
+    <div class="wrap">
+      <p class="sec-label reveal" data-num="08">Start</p>
+      <h2 class="sec-title reveal">Install <em>your runtime</em></h2>
       <div class="install-grid">
         <div class="install-card reveal">
           <h4>Ruby — gem</h4>
@@ -350,6 +322,14 @@ let doc = Document::parse(b"<record>hello</record>")?;
 println!("{}", doc.to_xml()?);`}</pre>
         </div>
         <div class="install-card reveal" data-d="1">
+          <h4>Python — PyPI</h4>
+          <pre>{`pip install moxml
+
+from moxml import parse
+doc = parse('<record id="1042">hello</record>')
+print(doc.to_xml())`}</pre>
+        </div>
+        <div class="install-card reveal" data-d="2">
           <h4>TypeScript — npm</h4>
           <pre>{`npm install @moxml/moxml
 
@@ -357,19 +337,10 @@ import { parse } from "@moxml/moxml";
 const doc = await parse("<record>hello</record>");
 console.log(doc.toXml());`}</pre>
         </div>
-        <div class="install-card reveal" data-d="2">
-          <h4>Python — PyPI</h4>
-          <pre>{`pip install moxml
-
-from moxml import parse
-doc = parse('<record id="1042">hello</record>')
-print(doc.to_xml())
-
-# C library (C ABI) — on the roadmap: /docs/c`}</pre>
-        </div>
       </div>
       <p class="sec-lede reveal" data-d="2" style="margin-top:2.4rem; margin-bottom:0">
-        Guides for every runtime: <a href="/docs/getting-started">the getting-started guide&nbsp;→</a>
+        Guides for every runtime: <a href="/docs/getting-started">getting started&nbsp;→</a> ·
+        <a href="/docs">all docs&nbsp;→</a> · <a href="/playground">playground&nbsp;→</a>
       </p>
     </div>
   </section>
@@ -377,14 +348,13 @@ print(doc.to_xml())
   <!-- ————— CTA ————— -->
   <section class="cta">
     <div class="cta-inner">
-      <h2 class="reveal">One model.<br /><em>Every format.</em></h2>
+      <h2 class="reveal">One XML/HTML model.<br /><em>Four runtimes. Same answers.</em></h2>
       <p class="reveal" data-d="1">
-        XML, JSON, TOML and YAML — leptris, yeptris and teptris under one
-        model, one committed answer, every runtime.
+        Start with the conformance evidence or pick a runtime hub — then bring your XML into one model.
       </p>
-      <div class="reveal" data-d="2"> <code class="quick">gem install moxml · cargo add moxml · npm install @moxml/moxml · pip install moxml</code>
+      <div class="reveal" data-d="2"> <code class="quick">gem install moxml · cargo add moxml · pip install moxml · npm install @moxml/moxml</code>
       </div>
-      <div class="hero-actions reveal" data-d="3" style="justify-content:center"> <a class="btn solid" href={SITE.githubOrg}>GitHub</a> <a class="btn" href="/about">Why “moxml”?</a>
+      <div class="hero-actions reveal" data-d="3" style="justify-content:center"> <a class="btn solid" href="/runtimes">Choose your runtime</a> <a class="btn" href="/trust">Trust &amp; evidence</a>
       </div>
     </div>
   </section>
