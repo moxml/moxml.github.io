@@ -7,20 +7,163 @@ import { SITE, VERSIONS } from '~/data/site';
 
 <BaseLayout
   title="canon — moxml docs"
-  description="canon: canonicalization, pretty-printing and semantic comparison for XML, HTML, JSON and YAML — a Ruby gem and RSpec matchers built on the moxml model."
+  description="canon: canonical forms, canonical digests, semantic comparison, standard patches, structural three-way merge and streaming digests for XML, HTML, JSON, YAML, CBOR and RDFC-1.0 — one contract across Ruby, Rust, Python, TypeScript and C."
 >
   <DocsShell
     crumb="canon"
-    title="canon — canonical forms and semantic comparison"
-    lede="canon turns moxml documents into canonical forms, digests and readable diffs. Compare meaning, not formatting — attributes by expanded name, prefixes never matter — from Ruby, the CLI, or RSpec."
+    title="canon — canonicalization, comparison, patch & merge"
+    lede="canon turns structured documents into canonical forms, byte-exact digests and structured diffs. Compare meaning, not formatting; patch and merge at the data model; and get the same bytes from Ruby, Rust, Python, TypeScript and C — one contract, one shared conformance corpus."
   >
+    <h2>Guide map</h2>
+    <p>
+      canon is the layer above the model: canonical forms, digests and comparison resting on
+      the moxml processing model. Pick the guide for the job.
+    </p>
+    <div class="card-grid">
+      <a class="card" href="/docs/canon/canonical-forms">
+        <span class="card-tag">Reference</span>
+        <h3>Canonical forms <span class="arrow">→</span></h3>
+        <p>C14N 1.1, Exclusive C14N and subset, HTML, RFC 8785 JCS, YAML, deterministic CBOR and RDFC-1.0 — per runtime.</p>
+      </a>
+      <a class="card" href="/docs/canon/compare-and-diff">
+        <span class="card-tag">Reference</span>
+        <h3>Compare and diff <span class="arrow">→</span></h3>
+        <p>The DOM comparator and the semantic tree diff: two separate pipelines, profiles, match options and output modes.</p>
+      </a>
+      <a class="card" href="/docs/canon/patch-and-merge">
+        <span class="card-tag">Reference</span>
+        <h3>Patch and merge <span class="arrow">→</span></h3>
+        <p>RFC 6902, RFC 7396 and RFC 5261 patches, structural three-way merge, the canon merge CLI and the git merge driver.</p>
+      </a>
+      <a class="card" href="/docs/canon/digests-and-streaming">
+        <span class="card-tag">Reference</span>
+        <h3>Digests and streaming <span class="arrow">→</span></h3>
+        <p>Canonical SHA-256 digests, streaming digest and canonical output, directory-tree digests and bounded memory.</p>
+      </a>
+      <a class="card" href="/docs/canon/signing-and-verification">
+        <span class="card-tag">Reference</span>
+        <h3>Signing and verification <span class="arrow">→</span></h3>
+        <p>Which canonicalization each signature standard demands, the preimage and pre-hash entry points, hazard limits.</p>
+      </a>
+      <a class="card" href="/docs/canon/runtimes">
+        <span class="card-tag">Runtimes</span>
+        <h3>Canon runtimes <span class="arrow">→</span></h3>
+        <p>Ruby, Rust, Python, TypeScript wasm and the C ABI — the parity matrix, including what is not wrapped yet.</p>
+      </a>
+    </div>
+
+    <h2 id="where-canon-fits">Where canon fits</h2>
+    <p>
+      canon occupies the engine layer: an open-source, embeddable, multi-language library for
+      canonical forms, byte-exact digests, semantic diff, patches and structural merge of
+      structured data. Adjacent products serve different layers — some can embed canon, and
+      developers can build redline workflows on top of it. As of December 2026:
+    </p>
+    <div class="card-grid">
+      <div class="card">
+        <span class="card-tag">Enterprise document-compare suites</span>
+        <h3>DeltaXignia and Oxygen XML Suite</h3>
+        <p style="margin-bottom:0.8rem">
+          This category — DeltaXignia (formerly DeltaXML), whose DeltaNova platform launched in
+          July 2026, and the Oxygen XML Suite v29 (November 2026) — sells GUI/REST workflows,
+          PDF/Word/Office comparison, AI explanations and enterprise scale.
+        </p>
+        <p>
+          canon is the open-source, embeddable, multi-language engine for structured data:
+          canonical forms, byte-exact digests, semantic diff, patches and structural merge —
+          with standards conformance and cross-runtime CI identity. Suites can embed canon;
+          developers can build redline workflows on top of it.
+        </p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Legal document comparison</span>
+        <h3>Litera Compare/Workshare and Draftable</h3>
+        <p style="margin-bottom:0.8rem">
+          Legal comparison products redline Word and PDF documents for review.
+        </p>
+        <p>
+          canon is structured-data compare and merge — XML, HTML, JSON and YAML, plus CBOR
+          and RDFC-1.0 — which is a different layer. A change-marked redline and HTML report
+          is on our roadmap (<a href="https://github.com/moxml/canon/issues/456">moxml/canon#456</a>).
+        </p>
+      </div>
+      <div class="card">
+        <span class="card-tag">Single-language OSS libraries</span>
+        <h3>xmldiff, Graphtage, jsondiffpatch, jsonmerge, JCS libraries</h3>
+        <p style="margin-bottom:0.8rem">
+          xmldiff and Graphtage (Python), gudf, Suture, jsondiffpatch, jsonmerge and the
+          reference JCS libraries each target one language or one format.
+        </p>
+        <p>
+          canon ships one Rust core with Ruby, Python, TypeScript wasm and C ABI bindings
+          gated on a shared conformance corpus, and breadth across C14N 1.1 / Exclusive /
+          subset, RFC 8785 JCS, RFC 8949 §4.2.1 CBOR, RDFC-1.0, RFC 6902/7396/5261 patch and
+          structural three-way merge.
+        </p>
+      </div>
+    </div>
+    <div class="hub-aside">
+      <h3>Read the evidence</h3>
+      <p>
+        The field comparison and performance rows live in the canon repository:
+        <a href={SITE.canonSotaBoard}>the SOTA board (canon against the field)</a>. Product
+        names and dates above are public facts as of December 2026 and are not an endorsement
+        or a claim of equivalence; each product remains the right tool for its own layer.
+      </p>
+    </div>
+    <div class="rel-list">
+      <a href={SITE.githubCanon}>moxml/canon →</a>
+      <a href={SITE.githubCanonRs}>moxml/canon-rs →</a>
+      <a href={SITE.githubCanonPy}>moxml/canon-py →</a>
+      <a href={SITE.githubCanonTs}>moxml/canon-ts →</a>
+      <a href={SITE.canonSotaBoard}>SOTA board →</a>
+    </div>
+
     <h2>Install</h2>
-    <CodeBlock lang="bash" code={`gem install canon`} />
-    <p>Current release: <strong>v{VERSIONS.canon}</strong> on
-      <a href={SITE.rubygemsCanon}>RubyGems</a> ·
-      <span class="pill periwinkle">{VERSIONS.canonDate}</span>. Ruby 2.7+.
-      Canonicalization, comparison and matchers are one gem:
-      <a href={SITE.githubCanon}>moxml/canon</a>.
+    <table>
+      <thead><tr><th>Runtime</th><th>Distribution</th><th>Install</th><th>Version</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Ruby</strong></td>
+          <td>gem <code>canon</code></td>
+          <td><code>gem install canon</code></td>
+          <td><strong>v{VERSIONS.canon}</strong> · <span class="pill periwinkle">{VERSIONS.canonDate}</span></td>
+        </tr>
+        <tr>
+          <td><strong>Rust</strong></td>
+          <td>crate <code>canon-rs</code></td>
+          <td><code>cargo add canon-rs</code></td>
+          <td><strong>v{VERSIONS.canonRs}</strong> · <a href={SITE.cratesCanon}>crates.io</a></td>
+        </tr>
+        <tr>
+          <td><strong>Python</strong></td>
+          <td>PyPI <code>moxml-canon</code> (import <code>canon</code>)</td>
+          <td><code>pip install moxml-canon</code></td>
+          <td><strong>v{VERSIONS.canonPy}</strong> · <a href={SITE.pypiCanon}>PyPI</a></td>
+        </tr>
+        <tr>
+          <td><strong>TypeScript</strong></td>
+          <td><code>canon-ts</code> over the canon-rs wasm bundle</td>
+          <td>npm tarball / <code>canon-wasm-&lt;version&gt;.tgz</code> from <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
+          <td>npm publish pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>C ABI</strong></td>
+          <td><code>canon-c</code> — <code>canon.h</code>, shared and static libraries</td>
+          <td>per-platform archives on <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
+          <td>ABI version 1</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Current detailed releases: Ruby <strong>v{VERSIONS.canon}</strong> on
+      <a href={SITE.rubygemsCanon}>RubyGems</a>, Rust <strong>v{VERSIONS.canonRs}</strong> on
+      <a href={SITE.cratesCanon}>crates.io</a>, Python <strong>v{VERSIONS.canonPy}</strong> on
+      <a href={SITE.pypiCanon}>PyPI</a>. Source:
+      <a href={SITE.githubCanon}>moxml/canon</a> ·
+      <a href={SITE.githubCanonRs}>moxml/canon-rs</a> ·
+      <a href={SITE.githubCanonPy}>moxml/canon-py</a> ·
+      <a href={SITE.githubCanonTs}>moxml/canon-ts</a>.
     </p>
 
     <h2>Canonicalize and digest</h2>
@@ -42,6 +185,13 @@ Canon.digest_xml('<r b="2" a="1"/>')
 # the document (SAX-fed C14N; JSON/YAML container-at-a-time)
 File.open("big.xml") { |io| Canon::Digest.digest_io(io, :xml) }
 
+# Streaming canonical output and constant-memory equivalence
+Canon.canonicalize_io(input_io, output_io, format: :xml)
+Canon.equivalent_io?(io1, io2, format: :xml)
+
+# Directory-tree digest with a manifest
+Canon::Digest.digest_tree("artifacts/", manifest: true)
+
 # Pretty-print, and sorted-key JSON/YAML
 Canon.format('<root><b>2</b><a>1</a></root>', :xml)
 Canon.format('{"b":2,"a":1}', :json)
@@ -52,12 +202,13 @@ Canon.format("b: 2\\na: 1\\n", :yaml)`} />
       xml:base/xml:lang/xml:space/xml:id handling: the exclusive reference
       processor passes the W3C Exc-C14N suite byte-identically (subset
       selection via the C14N selection idiom, the InclusiveNamespaces
-      PrefixList and the XMLDSig <code>ds:SignedInfo</code> form). JSON and
-      YAML canonical forms sort keys at every level. The same canonical
-      forms stream: <code>Canon::Digest.digest_io</code> and
+      PrefixList and the XMLDSig <code>ds:SignedInfo</code> form). JSON's
+      canonical form is RFC 8785 JCS; YAML sorts keys at every level. The
+      same canonical forms stream: <code>Canon::Digest.digest_io</code> and
       <code>digest_file</code> hash them while reading — a SAX-fed C14N
       writer for XML, one container at a time for JSON and YAML — so a
-      gigabytes-sized document digests in constant memory.
+      gigabyte-sized document digests in constant memory.
+      <a href="/docs/canon/canonical-forms">All canonical forms&nbsp;→</a>
     </p>
 
     <h2>Compare semantically</h2>
@@ -76,7 +227,13 @@ result = Canon::Comparison.equivalent?(
   '<root><a>1</a></root>', '<root><a>2</a></root>', verbose: true
 )
 result.equivalent?   # => false
-result.differences   # => [DiffNode, ...]`} />
+result.differences   # => [DiffNode, ...]
+
+# Semantic tree diff: matched nodes and insert/delete/update/move operations
+result = Canon::Comparison.equivalent?(
+  xml1, xml2, verbose: true, diff_algorithm: :semantic
+)
+result.operations  # => [INSERT, DELETE, UPDATE, MOVE, ...]`} />
     <p>
       Two comparison algorithms are provided, and they answer different
       questions. <strong>DOM comparison</strong> (the default) is a positional
@@ -86,14 +243,11 @@ result.differences   # => [DiffNode, ...]`} />
       and <code>:content_only</code> profiles. <strong>Semantic tree diff</strong>
       (<code>diff_algorithm: :semantic</code>) matches nodes by signature and
       reports INSERT, DELETE, UPDATE and MOVE operations, so nodes that moved
-      are found rather than flagged.
+      are found rather than flagged. They are separate pipelines, never merged:
+      <a href="/docs/canon/compare-and-diff">Compare and diff&nbsp;→</a>
     </p>
-    <CodeBlock lang="ruby" code={`result = Canon::Comparison.equivalent?(
-  xml1, xml2, verbose: true, diff_algorithm: :semantic
-)
-result.operations  # => [INSERT, DELETE, UPDATE, MOVE, ...]`} />
 
-    <h2>Patch formats</h2>
+    <h2>Patch, apply and merge</h2>
     <p>
       A comparison answers <em>what differs</em>; the patch layer answers
       <em>how do I turn one document into the other</em> — in the standard
@@ -105,7 +259,7 @@ result.operations  # => [INSERT, DELETE, UPDATE, MOVE, ...]`} />
 ops = Canon.patch('{"a":1,"b":2}', '{"a":3}', format: :json)
 # => [{"op"=>"replace", "path"=>"/a", "value"=>3}, {"op"=>"remove", "path"=>"/b"}]
 Canon.apply_patch('{"a":1,"b":2}', ops)
-# => "{\n  \\"a\\": 3\n}"
+# => "{\\n  \\"a\\": 3\\n}"
 
 # RFC 7396 JSON Merge Patch (null deletes, objects merge recursively)
 Canon.merge_patch('{"a":1,"b":2}', '{"b":null}')
@@ -113,8 +267,14 @@ Canon.merge_patch('{"a":1,"b":2}', '{"b":null}')
 # XML — RFC 5261 XML Patch: a <diff> of add / replace / remove with
 # XPath selectors (positions, @attr, text()[n], comment(), PI)
 diff = Canon.patch('<doc><a>1</a></doc>', '<doc><a>2</a></doc>', format: :xml)
-# => "<diff>\n  <replace sel=\\"doc/a/text()[1]\\">2</replace>\n</diff>"
-Canon.apply_patch('<doc><a>1</a></doc>', diff, format: :xml)`} />
+# => "<diff>\\n  <replace sel=\\"doc/a/text()[1]\\">2</replace>\\n</diff>"
+Canon.apply_patch('<doc><a>1</a></doc>', diff, format: :xml)
+
+# Structural three-way merge (JSON / YAML) — conflicts are data, not hunks
+result = Canon.merge(base, ours, theirs, format: :json)
+result.clean?      # => true when no conflicts
+result.merged      # => canonical merged document
+result.conflicts   # => [{path:, base:, ours:, theirs:, reason:}, ...]`} />
     <p>
       Array alignment is simulated against RFC 6902's sequential apply, so a
       re-ordered element is one <code>move</code> and every index is valid
@@ -122,8 +282,39 @@ Canon.apply_patch('<doc><a>1</a></doc>', diff, format: :xml)`} />
       never round-trips through JSON. XML selectors use the target's
       namespace URIs (prefixes declared on the <code>&lt;diff&gt;</code>),
       and added content is copied self-contained with its inherited
-      namespace declarations.
+      namespace declarations. Structural three-way merge runs over the data
+      model — reformatting and key reordering are never conflicts — with
+      conflict reasons <code>value</code>, <code>add_add</code>,
+      <code>modify_delete</code> and <code>sequence_overlap</code>:
+      <a href="/docs/canon/patch-and-merge">Patch and merge&nbsp;→</a>
     </p>
+
+    <h2>Beyond XML and JSON</h2>
+    <p>
+      canon also reaches binary and graph formats used by signing and verifiable-data
+      pipelines, through dedicated surfaces (not <code>SUPPORTED_FORMATS</code> entries):
+    </p>
+    <ul>
+      <li>
+        <strong>Deterministic CBOR</strong> (RFC 8949 §4.2.1) — canon-rs 0.1.10 on Rust,
+        wasm and the C ABI (<code>cbor_canonical_form</code>, <code>cbor_canonical_digest</code>,
+        <code>cbor_equivalent</code>, <code>cbor_diff</code>); Ruby's <code>Canon::Cbor</code> is
+        in review (PR #474) for the current release cycle.
+      </li>
+      <li>
+        <strong>RDFC-1.0</strong> (W3C RDF Dataset Canonicalization 1.0, canonical N-Quads) —
+        canon-rs 0.1.11 on Rust, wasm and the C ABI (<code>rdfc_canonicalize</code>,
+        <code>rdfc_canonical_digest</code>, <code>rdfc_equivalent</code>,
+        <code>rdfc_diff</code>) with the W3C <code>rdf-canon</code> suite vendored; Ruby's
+        <code>Canon::Rdfc</code> is in review (PR #475).
+      </li>
+      <li>
+        <strong>Native Rust engine in Ruby</strong> — <code>Canon::Native</code> binds canon-rs
+        through the magnus extension: canonical forms, JCS, semantic diff, patch generation and
+        application, merge patch and three-way merge, with a differential-parity suite against
+        the pure-Ruby implementation. It is optional: the gem loads and runs without it.
+      </li>
+    </ul>
 
     <h2>RSpec matchers</h2>
     <CodeBlock lang="ruby" title="canon_spec.rb" code={`expect(actual).to be_xml_equivalent_to(expected)
@@ -154,7 +345,15 @@ canon patch a.xml b.xml              # RFC 5261 XML diff document
 
 # Apply a patch and print the canonical result
 canon apply a.json patch.json
-canon apply a.xml patch.xml`} />
+canon apply a.xml patch.xml
+
+# Canonical digests — one file (streaming) or a directory tree
+canon digest invoice.xml --json
+canon digest --tree artifacts/ --json
+
+# Structural three-way merge (JSON / YAML): exit 0 clean, 1 conflicts
+canon merge --base base.json --ours ours.json --theirs theirs.json --output merged.json
+canon merge --base base.yml --ours a.yml --theirs t.yml --conflict-style markers`} />
 
     <h2>On the moxml model</h2>
     <p>
@@ -173,7 +372,7 @@ canon apply a.xml patch.xml`} />
       is a module ivar).
     </p>
 
-    <h2>One contract, four runtimes</h2>
+    <h2>One contract, four runtimes — and the C ABI</h2>
     <p>
       The Ruby gem is the contract. The same canonical bytes, digests and
       equivalence answers ship from one Rust implementation and are bound
@@ -184,41 +383,58 @@ canon apply a.xml patch.xml`} />
       <li>
         <strong>canon</strong> (Ruby) — <a href={SITE.rubygemsCanon}>gem</a> ·
         <a href={SITE.githubCanon}>source</a>. <code>gem install canon</code>.
+        Full surface: canonical forms, DOM and semantic comparison, patches,
+        structural merge, streaming digests and canonical output, tree digest,
+        the <code>Canon::Native</code> Rust engine, CLI and RSpec matchers;
+        CBOR and RDFC-1.0 in review (PRs #474, #475).
       </li>
       <li>
         <strong>canon-rs</strong> (Rust) — <a href={SITE.cratesCanon}>crate</a> ·
         <a href={SITE.githubCanonRs}>source</a>. The Rust implementation:
-        XML on C14N 1.1, JSON on RFC 8785 JCS, YAML on Psych-byte forms,
-        HTML on the WHATWG engine parse; equivalence and structured
-        differences under the gem's profiles. A <code>vendored</code>
-        feature compiles both engines from their bundled sources, and a
-        <code>wasm</code> feature exposes the contract as a WebAssembly
-        module.
+        XML on C14N 1.1, RFC 8785 JCS, YAML on Psych-byte forms, HTML on the
+        WHATWG engine parse; equivalence and structured differences under the
+        gem's profiles; exclusive and subset C14N, patches, structural merge,
+        streaming digests and canonical writers, semantic tree diff,
+        deterministic CBOR (0.1.10) and RDFC-1.0 (0.1.11). A
+        <code>vendored</code> feature compiles both engines from their bundled
+        sources, and a <code>wasm</code> feature exposes the contract as a
+        WebAssembly module.
       </li>
       <li>
-        <strong>canon-py</strong> (Python) — <a href={SITE.githubCanonPy}>source</a>.
-        PyO3 bindings over canon-rs with the engines compiled into the
-        wheels: <code>canonical_form</code>, <code>canonical_digest</code>,
-        <code>equivalent</code>, <code>diff</code> returning
-        <code>ComparisonResult</code> objects, across the 14-platform
-        wheel matrix.
+        <strong>moxml-canon</strong> (Python) — <a href={SITE.pypiCanon}>PyPI</a> ·
+        <a href={SITE.githubCanonPy}>source</a>. PyO3 bindings over canon-rs with
+        the engines compiled into the wheels: canonical forms, digests, JCS,
+        <code>equivalent</code>, <code>diff</code>, patches, merge, streaming
+        digest and canonical output, and semantic tree diff; CBOR and RDFC-1.0
+        wrappers are planned.
       </li>
       <li>
         <strong>canon-ts</strong> (TypeScript) — <a href={SITE.githubCanonTs}>source</a>.
-        A typed binding over the canon-rs WebAssembly bundle, shipped in
-        the npm tarball: the same async API for Node and the browser
-        (<code>canonicalForm</code>, <code>canonicalDigest</code>,
-        <code>equivalent</code>, <code>diff</code>). The bundle carries no
-        YAML engine yet, so YAML refuses explicitly there.
+        A typed binding over the canon-rs WebAssembly bundle for Node and the
+        browser: canonical forms, comparison, semantic diff, patches, merge and
+        streaming. YAML is refused in the wasm bundle until the YAML engine has
+        a freestanding wasm build; CBOR and RDFC-1.0 wrappers are planned; npm
+        publish is pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>).
+      </li>
+      <li>
+        <strong>canon-c</strong> (C ABI) — <a href={SITE.githubCanonRs}>source</a>.
+        Stable C ABI (<code>libcanon</code>, <code>CANON_ABI_VERSION 1</code>):
+        canonical form/bytes/digest, JCS, equivalence, diff, merge, patch
+        surfaces, CBOR and RDFC-1.0, with a header and per-platform archives on
+        canon-rs releases.
       </li>
     </ul>
+    <p>
+      Per-runtime operation parity, including the gaps:
+      <a href="/docs/canon/runtimes">Canon runtimes&nbsp;→</a>
+    </p>
 
     <h2>Release and source</h2>
     <ul>
-      <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a>.</li>
-      <li>Source, issues and the full documentation source: <a href={SITE.githubCanon}>moxml/canon</a> · <a href={`${SITE.githubCanon}/tree/main/docs`}>docs/</a>.</li>
+      <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a> (<span class="pill periwinkle">{VERSIONS.canonDate}</span>).</li>
+      <li>Source, issues and the full documentation source: <a href={SITE.githubCanon}>moxml/canon</a> · <a href={`${SITE.githubCanon}/tree/main/docs`}>docs/</a> · <a href={SITE.githubCanonRefs}>reference docs (docs/_references)</a>.</li>
       <li><a href="/docs/ruby">Ruby runtime</a> — the moxml gem canon runs on.</li>
-      <li><a href="/docs/formats">Formats</a> — the four syntaxes canon compares.</li>
+      <li><a href="/docs/formats">Formats</a> — the syntaxes canon compares.</li>
       <li><a href="/changelog">Changelog</a> — releases as they ship.</li>
     </ul>
   </DocsShell>

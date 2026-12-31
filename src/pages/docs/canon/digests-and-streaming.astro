@@ -1,0 +1,217 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE } from '~/data/site';
+---
+
+<BaseLayout
+  title="Digests and streaming — canon docs"
+  description="canon canonical digests: SHA-256 of the canonical form, streaming digest_io / digest_file, streaming canonical output, constant-memory equivalent_io?, deterministic directory-tree digests with manifests, and the canon digest CLI."
+>
+  <DocsShell
+    crumb="canon / Digests and streaming"
+    title="Digests and streaming — hash the canonical form, never hold the document"
+    lede="The canonical digest is the OpenSSL hash of a document's canonical form: equivalent documents hash identically, distinct documents hash distinctly. canon computes it in memory, in constant-memory streaming lanes, and over whole directory trees."
+  >
+    <h2>The digest contract</h2>
+    <p>
+      <code>Canon::Digest.digest(content, format, algorithm: "sha256")</code> accepts any
+      OpenSSL digest name and returns lowercase hex. <code>canonical_form(content, format)</code>
+      exposes the hashed bytes; the per-format shorthands (<code>Canon.digest_xml</code>,
+      <code>digest_yaml</code>, <code>digest_json</code>, …) mirror the format lane. The
+      digest is an API over the comparison semantics, not a new canonicalization: XML rides
+      C14N 1.1, JSON rides RFC 8785 JCS, YAML rides the key-sorted form, HTML rides the
+      whitespace-law form with sorted attributes.
+    </p>
+    <p>
+      <strong>Stability contract:</strong> digests are stable across releases for as long as
+      the underlying canonical form is. A representative document per format has its digest
+      hex pinned in the stability suite — a canonical-form change moves a digest and must fail
+      that suite, forcing a conscious pin update and a release note rather than silent drift
+      for downstream deduplication stores.
+    </p>
+    <p>
+      Canonical forms: <a href="/docs/canon/canonical-forms">Canonical forms&nbsp;→</a>
+    </p>
+
+    <h2>Ruby API</h2>
+    <CodeBlock lang="ruby" title="digests.rb" code={`require "canon"
+
+# In-memory canonical digest: lowercase SHA-256 of the canonical form
+Canon::Digest.digest(content, :xml, algorithm: "sha256")
+Canon.digest_xml('<r b="2" a="1"/>')          # per-format shorthand
+Canon::Digest.canonical_form(content, :json)  # the hashed bytes
+
+# Streaming digest (default chunk 65_536 bytes; XML profile :c14n10_stream)
+File.open("big.xml") { |io| Canon::Digest.digest_io(io, :xml) }
+Canon::Digest.digest_file("big.json", :json)
+
+# Streaming canonical output into any << target
+File.open("in.xml") do |io|
+  File.open("canonical.xml", "wb") do |out|
+    Canon.canonicalize_io(io, out, format: :xml)
+  end
+end
+
+# Constant-memory equivalence: digest equality while streaming both inputs
+Canon.equivalent_io?(File.open("a.xml"), File.open("b.xml"), format: :xml)
+
+# Deterministic directory-tree digest with a manifest
+Canon::Digest.digest_tree("artifacts/", ignore: ["*.tmp"], manifest: true)`} />
+
+    <h2>Streaming digests and canonical output</h2>
+    <p>
+      <code>Canon::Digest.digest_io(io, format, algorithm: "sha256", chunk: 65_536,
+      xml_profile: :c14n10_stream)</code> hashes the canonical form while reading the io — the
+      document is never held in memory — and <code>digest_file(path, format, …)</code> wraps
+      it for a path. Wherever the lane claims identity, the streaming digest equals
+      <code>digest(content, format)</code>.
+    </p>
+    <table>
+      <thead><tr><th>Format</th><th>Streaming lane</th><th>Memory</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>XML</strong></td>
+          <td>SAX event feed drives a streaming C14N writer — the inclusive C14N 1.0 whole-document profile <code>:c14n10_stream</code>: in-scope namespace bindings render where they first come into scope, attributes sort by (namespace URI, local name), whitespace-only text nodes follow the libxml2 blank-run rule, comments are omitted, document-level PIs emit in document order. C14N 1.1's subset-only rules (<code>xml:base</code> fixup, inherited <code>xml:lang</code>/<code>xml:space</code>, <code>xml:id</code>) do not apply to a whole document.</td>
+          <td>Constant memory; divergences from the in-memory C14N 1.1 lane are ledgered per lane in the parity specs (e.g. internal DTD subsets, non-ASCII element names on the streaming transport, raw PI payload spacing).</td>
+        </tr>
+        <tr>
+          <td><strong>JSON</strong></td>
+          <td>One container at a time — objects buffer their members until the keys sort (the object, never the document); arrays and scalars stream. The bytes are the RFC 8785 JCS canonical shape with the strict engine's refusals: duplicate keys, lone surrogates, non-finite numbers and the 1000-deep nesting guard.</td>
+          <td>Constant memory.</td>
+        </tr>
+        <tr>
+          <td><strong>YAML</strong></td>
+          <td>A top-level sequence streams item by item; any other root is held as one root value. The parser is Psych's event stream, so its parser-acceptance differences against yeptris are ledgered in the same parity spec.</td>
+          <td>Bounded by one document.</td>
+        </tr>
+        <tr>
+          <td><strong>HTML</strong></td>
+          <td>No streaming lane: <code>digest_io</code> reads the io and uses the in-memory lane.</td>
+          <td>In-memory.</td>
+        </tr>
+      </tbody>
+    </table>
+    <ul>
+      <li>
+        <strong><code>Canon::Digest.canonicalize_io(io, out, format: :xml, chunk: 65_536,
+        xml_profile: :c14n10_stream)</code></strong> (also <code>Canon.canonicalize_io</code>)
+        streams the canonical form into any <code>&lt;&lt;</code> output target without holding
+        the document. XML uses the <code>:c14n10_stream</code> writer; JSON and YAML use the
+        same streaming writers as the digest lane; HTML falls back to a whole read through the
+        in-memory canonical form. It writes exactly the bytes <code>digest_io</code> hashes,
+        byte-identical to <code>Digest.canonical_form</code> wherever the streaming lane claims
+        identity.
+      </li>
+      <li>
+        <strong><code>Canon::Digest.equivalent_io?(io1, io2, format: :xml, algorithm: "sha256",
+        chunk: 65_536, xml_profile: :c14n10_stream)</code></strong> (also
+        <code>Canon.equivalent_io?</code>) compares two streams in constant memory by digest
+        equality. Both ios are read from their current positions to EOF (no rewind, reset or
+        close assumed); validation errors propagate.
+      </li>
+    </ul>
+
+    <h2>Directory-tree digest</h2>
+    <p>
+      <code>Canon::Digest.digest_tree(path, format: :auto, algorithm: "sha256", ignore: [],
+      manifest: false, chunk: 65_536, xml_profile: :c14n10_stream)</code> (also
+      <code>Canon.digest_tree</code>) hashes a directory deterministically:
+    </p>
+    <ul>
+      <li>
+        <strong>Digest shape:</strong> sorted relative paths with <code>/</code> separators;
+        the tree digest is the OpenSSL hash of the JCS array of
+        <code>[path, format, file_digest]</code> triples.
+      </li>
+      <li>
+        <strong>Per-file format:</strong> from the extension (<code>.xml</code>,
+        <code>.html</code>/<code>.htm</code>, <code>.json</code>, <code>.yaml</code>/
+        <code>.yml</code>, case-insensitive). Unknown extensions are hashed raw as
+        <code>:raw</code>; an explicit format forces every file.
+      </li>
+      <li>
+        <strong>What counts:</strong> only regular files contribute. Directories (including
+        empty ones) are not entries, symlinks are never followed and are skipped, hidden files
+        are included, and file modes are not hashed.
+      </li>
+      <li>
+        <strong>Ignore globs:</strong> <code>ignore:</code> path patterns (with <code>/</code>)
+        match relative paths; basename patterns match at any depth; matched directories are
+        pruned.
+      </li>
+      <li>
+        <strong>Manifest:</strong> <code>manifest: true</code> returns
+        <code>&#123; digest:, algorithm:, files: [&#123; path:, format:, digest: &#125;] &#125;</code>.
+      </li>
+    </ul>
+
+    <h2>Command line</h2>
+    <CodeBlock lang="bash" code={`# Streaming file digest (format from extension or --format)
+canon digest invoice.xml --algorithm sha256 --json
+
+# Tree digest: --tree DIR or a directory argument; --json prints the manifest
+canon digest --tree artifacts/ --json
+canon digest artifacts/ --ignore "*.tmp" --json`} />
+    <p>
+      Options: <code>--format</code>, <code>--algorithm</code>, repeatable
+      <code>--ignore</code>, and <code>--json</code> (a machine-readable object for a file,
+      the file manifest in tree mode).
+    </p>
+
+    <h2>Rust, wasm and Python</h2>
+    <ul>
+      <li>
+        <strong>canon-rs</strong> (0.1.8+): <code>canon_rs::digest_io(reader, format)</code> —
+        the same SHA-256 hex as <code>canonical_digest</code> over the whole input;
+        <code>canonicalize_io(reader, writer, format)</code> /
+        <code>canonicalize_io_with</code> — bytes identical to
+        <code>canonical_form</code> / <code>canonical_form_with</code>; and the chunk-fed state
+        machines <code>DigestStream</code> / <code>CanonicalStream</code>
+        (<code>new</code> / <code>update</code> / <code>finish</code>), also exported from the
+        wasm face as JS classes. Constant memory for XML and JSON; YAML bounded by one
+        document. One XML divergence (<code>tab-in-attribute</code>) and the JSON depth-guard
+        boundary are documented and ledgered.
+      </li>
+      <li>
+        <strong>canon-ts</strong>: <code>createDigestStream(format)</code> and
+        <code>createCanonicalStream(format)</code> wrap the wasm state machines; feed
+        <code>Uint8Array</code> chunks to <code>update()</code> and call
+        <code>finish()</code>.
+      </li>
+      <li>
+        <strong>moxml-canon</strong> (Python): <code>canon.digest_io(file_like, format,
+        chunk_size=65536)</code>, <code>canon.digest_file(path, format)</code>,
+        <code>canon.canonicalize_io(reader, writer, format, with_comments=False)</code>,
+        <code>canon.canonicalize_file(src, dst, format)</code>;
+        <code>canon.DEFAULT_CHUNK_SIZE</code> is 65,536.
+      </li>
+    </ul>
+
+    <h2>Bounded memory notes</h2>
+    <div class="hub-aside">
+      <h3>What streams, and what stays in memory</h3>
+      <p>
+        XML and JSON streaming are constant memory; YAML is bounded by one document (a
+        top-level sequence streams item by item); HTML always uses the in-memory lane. A
+        streaming digest is not a substitute for comparison semantics: for equivalence of two
+        large files, <code>equivalent_io?</code> short-circuits on digest equality, and a full
+        structural diff still parses the documents.
+      </p>
+      <p>
+        The streaming XML profile is the inclusive whole-document form
+        (<code>:c14n10_stream</code>), not the subset-aware C14N 1.1 form. Where the two lanes
+        diverge, the divergence is ledgered per lane and pinned by
+        <code>spec/canon/digest_stream_parity_spec.rb</code>; allocation budgets carry the
+        per-call allocation ceilings.
+      </p>
+    </div>
+
+    <h2>Reference</h2>
+    <ul>
+      <li><a href={`${SITE.githubCanonRefs}/canonical-digests.adoc`}>docs/_references/canonical-digests.adoc</a> — the digest law, entry points, stability contract, streaming lanes and tree digest.</li>
+      <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon/runtimes">Canon runtimes</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

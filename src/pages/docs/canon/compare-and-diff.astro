@@ -1,0 +1,233 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import Callout from '~/components/Callout.astro';
+import { SITE } from '~/data/site';
+---
+
+<BaseLayout
+  title="Compare and diff — canon docs"
+  description="canon comparison: the DOM positional comparator and the semantic signature-based tree diff — two separate pipelines, their profiles, match options, difference classification and output modes."
+>
+  <DocsShell
+    crumb="canon / Compare and diff"
+    title="Compare and diff — two algorithms, two questions"
+    lede="canon answers semantic equivalence with two deliberately separate engines: the DOM comparator (the default, positional, O(n)) and the semantic tree diff (signature matching, operations). They accept different options, produce different intermediate representations and solve different problems."
+  >
+    <Callout kind="warn">
+      <p>
+        <strong>Two pipelines, never merged.</strong> The DOM algorithm and the semantic tree
+        algorithm are distinct by design. They share only the infrastructure around them —
+        format detection, config, match-option resolution, preprocessing, parsing and output
+        formatting. A DOM-only option such as <code>attribute_order</code> has no meaning in
+        signature matching; a semantic-only option such as <code>similarity_threshold</code>
+        has no meaning in the positional walk. Neither pipeline is an implementation of the
+        other.
+      </p>
+    </Callout>
+
+    <h2>The four-layer pipeline</h2>
+    <table>
+      <thead><tr><th>Layer</th><th>Decides</th><th>Resolved from</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Preprocessing</strong></td>
+          <td>What byte form enters the parse: <code>:none</code>, <code>:c14n</code>, <code>:normalize</code>, <code>:format</code>, <code>:rendered</code></td>
+          <td>The profile's <code>preprocessing</code> key</td>
+        </tr>
+        <tr>
+          <td><strong>2. Algorithm</strong></td>
+          <td><code>:dom</code> (position-based recursive descent) or <code>:semantic</code> (signature matching producing insert/update/delete/move)</td>
+          <td><code>diff_algorithm:</code> (default <code>:dom</code>)</td>
+        </tr>
+        <tr>
+          <td><strong>3. Matching</strong></td>
+          <td>How nodes are deemed equal: one behavior per dimension</td>
+          <td>The profile or explicit per-dimension options, resolved by the format's resolver</td>
+        </tr>
+        <tr>
+          <td><strong>4. Presentation</strong></td>
+          <td>How results are spelled: <code>by_line</code> or <code>by_object</code>, normative-only filtering</td>
+          <td><code>show_diffs:</code> and the formatter choice</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>DOM comparison — the default</h2>
+    <p>
+      The DOM algorithm is a position-based recursive descent through the tree: children by
+      position, attributes by expanded name (namespace URI + local name — prefixes never affect
+      the result), namespace by URI. It is deterministic, linear in document size and the
+      product lane for equivalence checks at scale. Its options are match dimensions with
+      closed behavior sets plus the named profiles.
+    </p>
+    <CodeBlock lang="ruby" title="dom-compare.rb" code={`require "canon/comparison"
+
+# Equivalent despite formatting differences
+Canon::Comparison.equivalent?(
+  '<root><a>1</a></root>',
+  "<root>\\n  <a>1</a>\\n</root>",
+) # => true
+
+# Named profile, or explicit dimensions (an invalid behavior raises)
+Canon::Comparison.equivalent?(a, b, match_profile: :spec_friendly)
+Canon::Comparison.equivalent?(a, b, text_content: :normalize, attribute_order: :ignore)
+
+# verbose: a ComparisonResult with DiffNodes and display strings
+result = Canon::Comparison.equivalent?(
+  '<root><a>1</a></root>', '<root><a>2</a></root>', verbose: true
+)
+result.equivalent?         # => false
+result.differences         # => [DiffNode, ...]
+result.preprocessed_strings`} />
+
+    <h3>Match profiles</h3>
+    <table>
+      <thead><tr><th>Profile</th><th>Available for</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>strict</code></td>
+          <td>all formats</td>
+          <td>Nothing is relaxed: preprocessing <code>:none</code>; text content, structural whitespace, attribute presence/order/values, element position and comments all <code>strict</code>; namespace prefixes significant.</td>
+        </tr>
+        <tr>
+          <td><code>spec_friendly</code></td>
+          <td>all formats</td>
+          <td>Formatting is not meaning: structural whitespace ignored, attribute order ignored, element position ignored, comments ignored, namespace prefixes ignored; text normalized; JSON/YAML key order ignored; XML/HTML preprocessing <code>:rendered</code>, JSON/YAML <code>:normalize</code>.</td>
+        </tr>
+        <tr>
+          <td><code>rendered</code></td>
+          <td>XML / HTML</td>
+          <td>The rendered form: preprocessing <code>:none</code>; text content and structural whitespace normalized; attribute order and comments ignored; attribute values strict; element position strict; namespace prefixes significant.</td>
+        </tr>
+        <tr>
+          <td><code>content_only</code></td>
+          <td>all formats</td>
+          <td>Content only: XML/HTML preprocessing <code>:c14n</code>, JSON/YAML <code>:normalize</code>; text normalized; structural whitespace, attribute order, element position, comments, namespace prefixes and JSON/YAML key order all ignored; attribute values normalized.</td>
+        </tr>
+        <tr>
+          <td><code>html4</code> / <code>html5</code></td>
+          <td>HTML</td>
+          <td>HTML parsing profiles: preprocessing <code>:rendered</code>, text and structural whitespace normalized, element position and comments ignored, attribute order strict; <code>html4</code> normalizes attribute values, <code>html5</code> keeps them strict.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h3>Dimensions (XML / HTML)</h3>
+    <table>
+      <thead><tr><th>Dimension</th><th>Behaviors</th><th>Semantics</th></tr></thead>
+      <tbody>
+        <tr><td><code>text_content</code></td><td><code>strict</code>, <code>normalize</code>, <code>ignore</code></td><td>Character-exact, whitespace-collapsed and stripped, or not compared.</td></tr>
+        <tr><td><code>structural_whitespace</code></td><td><code>strict</code>, <code>normalize</code>, <code>ignore</code></td><td>Whitespace-only nodes between elements as content, equivalent regardless of shape, or dropped before the walk.</td></tr>
+        <tr><td><code>attribute_presence</code></td><td><code>strict</code>, <code>ignore</code></td><td>Whether an attribute exists; <code>ignore</code> drops all attributes.</td></tr>
+        <tr><td><code>attribute_order</code></td><td><code>strict</code>, <code>ignore</code></td><td>Attribute order significant, or attributes compared as a set.</td></tr>
+        <tr><td><code>attribute_values</code></td><td><code>strict</code>, <code>strip</code>, <code>compact</code>, <code>normalize</code>, <code>ignore</code></td><td>Character-exact, trimmed, internal runs collapsed, both, or never differing.</td></tr>
+        <tr><td><code>element_position</code></td><td><code>strict</code>, <code>ignore</code></td><td>Child order significant, or children matched by identity (id attribute).</td></tr>
+        <tr><td><code>comments</code></td><td><code>strict</code>, <code>ignore</code></td><td>Comment nodes compared or dropped.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      JSON and YAML carry the matching dimensions for their model — <code>text_content</code>,
+      <code>structural_whitespace</code>, <code>comments</code> and <code>key_order</code>
+      (<code>strict</code> / <code>ignore</code>) — and HTML aliases resolve to the XML
+      dimension set.
+    </p>
+
+    <h2>Semantic tree diff</h2>
+    <p>
+      The semantic algorithm computes node signatures and matches nodes across the two trees
+      in three phases: <strong>hash matching</strong>, <strong>similarity matching</strong>
+      and <strong>structural propagation</strong>. It reports
+      <code>insert</code>, <code>delete</code>, <code>update</code> and <code>move</code>
+      operations (with <code>merge</code>, <code>split</code>, <code>upgrade</code> and
+      <code>downgrade</code> in the operation taxonomy), so content that moved or was renamed
+      is found rather than flagged as a delete plus an insert.
+    </p>
+    <CodeBlock lang="ruby" title="semantic-diff.rb" code={`require "canon/comparison"
+
+result = Canon::Comparison.equivalent?(
+  xml1, xml2, verbose: true, diff_algorithm: :semantic
+)
+result.operations     # => [INSERT, DELETE, UPDATE, MOVE, ...]
+result.statistics     # => counts per operation / match
+result.matching       # => matched node pairs`} />
+    <p>
+      Semantic options: <code>similarity_threshold</code> (default 0.95),
+      <code>hash_matching</code>, <code>similarity_matching</code>,
+      <code>propagation</code>, <code>match_by</code> (an XML/HTML attribute name or a
+      JSON/YAML field path for keyed alignment), <code>rename_detection</code>,
+      <code>rename_threshold</code>, <code>move_matching</code> and
+      <code>max_node_count</code>. In canon-rs 0.1.9 the semantic lane is a near-linear
+      Merkle/anchor matcher with keyed <code>match_by</code> alignment, move/rename detection
+      and a similarity probe — exposed to Python and TypeScript and to Ruby through
+      <code>Canon::Native.semantic_diff</code>; the original pure-Ruby signature matcher
+      remains available and is the slower, experimental lane. The DOM comparator is the
+      large-document lane in Ruby.
+    </p>
+    <p>
+      Entry points: Ruby <code>Canon::Native.semantic_diff</code> /
+      <code>semantic_diff_options</code> / <code>semantic_equivalent</code>; Rust
+      <code>canon_rs::semantic_diff</code>, <code>semantic_diff_with_options</code>,
+      <code>semantic_diff_json</code>, <code>semantic_equivalent</code>; Python
+      <code>canon.semantic_diff</code>, <code>semantic_diff_json</code>,
+      <code>semantic_equivalent</code>; TypeScript <code>semanticDiff</code>,
+      <code>semanticDiffOptions</code>, <code>semanticEquivalent</code>.
+    </p>
+
+    <h2>When to use each</h2>
+    <div class="compare-two">
+      <div class="compare-col">
+        <h3>DOM comparator</h3>
+        <ul>
+          <li>Equivalence gates in CI and tests (<code>be_xml_equivalent_to</code> and friends).</li>
+          <li>Large documents: linear positional walk.</li>
+          <li>Fine-grained format policies: whitespace, comments, attribute order/values, element position, key order.</li>
+          <li>“Are these two documents the same under my profile?”</li>
+        </ul>
+      </div>
+      <div class="compare-col">
+        <h3>Semantic tree diff</h3>
+        <ul>
+          <li>“What changed, and where did it move?” — operations as data.</li>
+          <li>Reorganized documents where a positional walk cascades every following sibling.</li>
+          <li>Keyed collections with <code>match_by</code> alignment.</li>
+          <li>Move and rename detection; structured reports for tooling.</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Diff output</h2>
+    <ul>
+      <li>
+        <strong>Difference classification:</strong> normative (affects equivalence),
+        informative (tracked but not equivalence-affecting) and formatting-only (content
+        matches after normalization). <code>show_diffs: :normative</code> displays only the
+        equivalence-affecting differences.
+      </li>
+      <li>
+        <strong>Output modes:</strong> <code>by_line</code> (line-oriented, used for HTML and
+        strings) and <code>by_object</code> (semantic/object-level, used for XML/JSON/YAML).
+      </li>
+      <li>
+        <strong>Verbose result:</strong> a <code>ComparisonResult</code> exposing
+        <code>differences</code>, <code>equivalent?</code>, <code>preprocessed_strings</code> /
+        <code>original_strings</code>, and — for the semantic algorithm —
+        <code>tree_diff_operations</code>, <code>tree_diff_statistics</code> and
+        <code>tree_diff_matching</code>.
+      </li>
+      <li>
+        <strong>CLI:</strong> <code>canon diff a.xml b.xml --verbose</code>,
+        <code>--show-diffs normative</code>, <code>--diff-algorithm semantic</code>,
+        <code>--match-profile spec_friendly</code>.
+      </li>
+    </ul>
+
+    <h2>Reference</h2>
+    <ul>
+      <li><a href={`${SITE.githubCanonRefs}/comparison-theory.adoc`}>docs/_references/comparison-theory.adoc</a> — the dimension registry and profile semantics, reviewed against the implementation.</li>
+      <li><a href={`${SITE.githubCanon}/tree/main/docs`}>docs/advanced/</a> — diff pipeline, classification and semantic report notes.</li>
+      <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon/patch-and-merge">Patch and merge</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>
