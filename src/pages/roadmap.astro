@@ -1,0 +1,226 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import {
+  INDUSTRY_CONTEXT,
+  ROADMAP_PRIORITIES,
+  ROADMAP_TRACKS,
+  type RoadmapStatus,
+} from '~/data/ia';
+import { REPORTS } from '~/data/reports';
+import { SITE } from '~/data/site';
+
+interface Metrics {
+  passed: number;
+  scored: number;
+  failed: number;
+  pass_rate: number;
+}
+interface ReportData {
+  generated_at: string;
+  implementations: Record<
+    string,
+    { version: string; suites: Record<string, { metrics: Metrics }> }
+  >;
+}
+const report = REPORTS as unknown as ReportData;
+const suiteMetrics = (impl: string, suite: string) =>
+  report.implementations[impl]?.suites[suite]?.metrics;
+const html5Ruby = suiteMetrics('moxml-ruby', 'html5lib-tree-construction');
+const html5Rs = suiteMetrics('moxml-rs', 'html5lib-tree-construction');
+const xsdRuby = suiteMetrics('moxml-ruby', 'xsd');
+const xsdRs = suiteMetrics('moxml-rs', 'xsd');
+const xmltsRuby = suiteMetrics('moxml-ruby', 'xmlts');
+const xmltsRs = suiteMetrics('moxml-rs', 'xmlts');
+const fmtRate = (m?: Metrics) => (m ? `${(m.pass_rate * 100).toFixed(2)}%` : '—');
+const fmtCount = (m?: Metrics) =>
+  m ? `${m.passed.toLocaleString('en-US')}/${m.scored.toLocaleString('en-US')}` : '—';
+const reportDate = report.generated_at.slice(0, 10);
+
+const priorityGroups = ROADMAP_PRIORITIES.map((priority) => ({
+  ...priority,
+  tracks: ROADMAP_TRACKS.filter((track) => track.priority === priority.key),
+})).filter((group) => group.tracks.length > 0);
+
+const statusClass = (status: RoadmapStatus) =>
+  status === 'In progress' ? 'progress' : status.toLowerCase();
+
+const baselineRows = [
+  {
+    area: 'HTML5 tree construction',
+    suite: 'Legacy html5lib 1,792-test suite',
+    ruby: `${fmtRate(html5Ruby)} (${fmtCount(html5Ruby)})`,
+    rs: `${fmtRate(html5Rs)} (${fmtCount(html5Rs)})`,
+    target: 'WPT html/syntax/parsing suites; 100% or documented host-environment exclusions — #961',
+  },
+  {
+    area: 'W3C XSD 1.0',
+    suite: 'W3C XML Schema Test Suite',
+    ruby: `${fmtRate(xsdRuby)} (${fmtCount(xsdRuby)})`,
+    rs: `${fmtRate(xsdRs)} (${fmtCount(xsdRs)})`,
+    target: 'Close remaining failures and expand XSD 1.1/XPath/XSLT coverage — #962',
+  },
+  {
+    area: 'W3C XMLTS',
+    suite: 'XML Conformance Test Suite',
+    ruby: `${fmtRate(xmltsRuby)} (${fmtCount(xmltsRuby)})`,
+    rs: `${fmtRate(xmltsRs)} (${fmtCount(xmltsRs)})`,
+    target: 'Per-category scoring and completeness for applicable cases — #962',
+  },
+  {
+    area: 'Cross-runtime identity',
+    suite: 'Shared identity corpus',
+    ruby: '215 rows · 13 families',
+    rs: '215 rows · 13 families',
+    target: 'Test-backed capability matrix across all four runtimes — #965',
+  },
+];
+---
+
+<BaseLayout
+  title="Roadmap — moxml SOTA 2027"
+  description="The moxml SOTA 2027 roadmap: sourced industry context, published conformance baseline, and every track issue — HTML5 WPT, XML conformance, post-quantum XML security, server-side XSLT, Rust assurance and agent tooling."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Roadmap · SOTA 2027</p>
+      <h1 class="sec-title">The road to <em>SOTA 2027</em></h1>
+      <p class="sec-lede">
+        What moxml is building to lead XML and HTML processing in 2027 — and what ships
+        today. This page is a roadmap of planned work, not a list of shipped features;
+        every track links to a GitHub issue, and current shipped results live in the
+        conformance reports.
+      </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/reports">Current conformance reports</a>
+        <a class="btn" href="/why">Why moxml</a>
+        <a class="btn" href={`${SITE.githubRuby}/issues/968`}>Umbrella issue #968</a>
+      </div>
+      <p class="sec-lede" style="margin-top:1.4rem; margin-bottom:0">
+        <strong>Status key:</strong> Shipped = available today ·
+        In progress = shipped baseline with an active track ·
+        Planned = scoped in the linked issue, not yet shipped.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" id="context">
+    <div class="wrap">
+      <p class="sec-label" data-num="01">2027 industry context</p>
+      <h2 class="sec-title">What changed in <em>the XML landscape</em></h2>
+      <p class="sec-lede">
+        Seven sourced shifts shape the 2027 roadmap — from the HTML5 suite moving to
+        web-platform-tests and Chrome removing XSLT, to post-quantum signature
+        requirements and hard e-invoicing deadlines.
+      </p>
+      <div class="context-grid">
+        {INDUSTRY_CONTEXT.map((item) => (
+          <article class="context-card">
+            <span class="context-date">{item.date}</span>
+            <h3>{item.title}</h3>
+            <p>{item.body}</p>
+            <div class="context-sources">
+              {item.sources.map((source) => (
+                <a href={source.href}>{source.label} →</a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle" id="baseline">
+    <div class="wrap">
+      <p class="sec-label" data-num="02">Published baseline</p>
+      <h2 class="sec-title">Where we are <em>today</em></h2>
+      <p class="sec-lede">
+        These are the latest published report figures (snapshot {reportDate}), not
+        roadmap targets. Targets on the right are tracked in the linked issues.
+      </p>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead>
+            <tr><th>Area</th><th>Suite</th><th>Ruby today</th><th>Rust today</th><th>2027 target</th></tr>
+          </thead>
+          <tbody>
+            {baselineRows.map((row) => (
+              <tr>
+                <td><strong>{row.area}</strong></td>
+                <td>{row.suite}</td>
+                <td>{row.ruby}</td>
+                <td>{row.rs}</td>
+                <td>{row.target}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="sec-lede" style="margin-top:1.6rem; margin-bottom:0">
+        Full methodology, failure buckets and provenance:
+        <a href="/reports">conformance reports&nbsp;→</a> ·
+        <a href="/trust">trust &amp; evidence&nbsp;→</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec" id="tracks">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">Track issues</p>
+      <h2 class="sec-title">Every track, <em>linked to its issue</em></h2>
+      <p class="sec-lede">
+        Grouped by priority from the umbrella roadmap issue
+        <a href={`${SITE.githubRuby}/issues/968`}>#968</a>. Each card states what ships
+        today and what the linked issue covers.
+      </p>
+      {priorityGroups.map((group) => (
+        <div class="roadmap-group">
+          <h3 class="roadmap-group-title">
+            {group.label}
+            <span class="count">{group.tracks.length} track{group.tracks.length === 1 ? '' : 's'}</span>
+          </h3>
+          <p class="roadmap-group-blurb">{group.blurb}</p>
+          <div class="roadmap-grid">
+            {group.tracks.map((track) => (
+              <article class="roadmap-card" id={track.id}>
+                <div class="roadmap-meta">
+                  <span class="card-tag">{track.eyebrow}</span>
+                  <span class={`roadmap-status ${statusClass(track.status)}`}>{track.status}</span>
+                </div>
+                <h3>{track.title}</h3>
+                <p>{track.summary}</p>
+                <p class="roadmap-baseline"><strong>Today:</strong> {track.baseline}</p>
+                <a class="roadmap-issue" href={track.issue.href}>
+                  {track.issue.repo}#{track.issue.number} — track on GitHub →
+                </a>
+              </article>
+            ))}
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-sage" id="follow">
+    <div class="wrap">
+      <p class="sec-label" data-num="04">Follow the roadmap</p>
+      <h2 class="sec-title">Evidence, issues and <em>the conversation</em></h2>
+      <div class="card-grid">
+        <a class="card" href={`${SITE.githubRuby}/issues/968`}>
+          <span class="card-tag">Umbrella issue</span>
+          <h3>SOTA 2027 roadmap <span class="arrow">→</span></h3>
+          <p>The full strategy, USP and track table in moxml/moxml-ruby#968.</p>
+        </a>
+        <a class="card" href="/reports">
+          <span class="card-tag">Evidence</span>
+          <h3>Conformance reports <span class="arrow">→</span></h3>
+          <p>Published per-release results for the suites that ship today, with failure buckets and methodology.</p>
+        </a>
+        <a class="card" href={SITE.githubOrg}>
+          <span class="card-tag">Contribute</span>
+          <h3>Track the issues <span class="arrow">→</span></h3>
+          <p>Every roadmap item is a public GitHub issue; bring a workload that should shape 2027 priorities.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

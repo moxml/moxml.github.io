@@ -402,6 +402,83 @@ puts Moxml::Formats.capabilities.inspect
     ],
     related: ['polyglot-parity', 'standards-publishing'],
   },
+  {
+    slug: 'ai-agent-pipelines',
+    eyebrow: 'AI & agent pipelines',
+    title: 'Deterministic XML tools for agent workflows',
+    lede: 'Agents are good at proposing changes and bad at guessing XML semantics. moxml gives them — and the services around them — one deterministic parser, validator and transformer as the oracle.',
+    problem:
+      'Agent workflows that read, validate, repair or transform XML need more than a text editor: exact namespace resolution, schema-aware validation, reproducible canonicalization and structured errors a tool loop can act on. Ad-hoc parsers or prompt-only edits drift, hallucinate elements and make it hard to tell a valid repair from a lucky guess. Today that deterministic surface is usually split across scripts and per-language libraries.',
+    approach: [
+      'Parse and transform through one deterministic model across Ruby, Rust, Python and TypeScript — same namespaces, same errors, same bytes.',
+      'Validate with XSD 1.0/1.1 across the four runtimes, plus DTD, RELAX NG and Schematron where the capability matrix lists support.',
+      'Use schema-aware tooling already shipped in Rust: moxml lsp (XSD completion and hover), moxml fmt, and CLI validation and transformation over the same core.',
+      'Feed agents structured diagnostics with line/column/offset positions so a validate → explain → patch → revalidate loop has machine-checkable stop conditions.',
+      'Run the same checks in CI and at the agent boundary under safe defaults: DOCTYPE rejected, entity-expansion and depth caps.',
+      'Roadmap: a first-party MCP server plus a schema oracle (allowed children, attributes and types at a node path) is scoped in moxml-rs#88 — not shipped yet.',
+    ],
+    example: {
+      lang: 'ruby',
+      title: 'agent-oracle.rb',
+      code: `require "moxml"
+
+ctx = Moxml.new(:leptris)
+doc = ctx.parse(File.read("draft.xml"), strict: true)
+schema = ctx.xsd_file("article.xsd")
+
+unless schema.valid?(doc)
+  abort schema.validate(doc).map(&:message).join("\\n")
+end
+
+puts doc.canonical_digest
+# Roadmap: moxml MCP server + schema oracle (moxml-rs#88)`,
+    },
+    proof: [
+      { label: 'Roadmap: MCP server + schema oracle (moxml-rs#88)', href: `${SITE.githubRs}/issues/88` },
+      { label: '2027 roadmap', href: '/roadmap#agent-mcp' },
+      { label: 'Capability matrix', href: '/docs/capabilities' },
+      { label: 'Conformance reports', href: '/reports' },
+    ],
+    related: ['polyglot-parity', 'standards-publishing'],
+  },
+  {
+    slug: 'financial-documents',
+    eyebrow: 'Finance & e-invoicing',
+    title: 'Validated XML for regulated finance documents',
+    lede: 'E-invoicing mandates and financial reporting depend on layered validation — XSD structure, semantic bindings and Schematron business rules. moxml gives that pipeline one deterministic XML engine across four runtimes.',
+    problem:
+      'EN 16931 is a semantic data model with UBL 2.1 and UN/CEFACT CII syntax bindings and Schematron business rules; XSD validation proves structure only. Germany phases in e-invoice issuance from Jan 1 2027 for businesses above €800k turnover and Jan 1 2028 for others; France requires SMEs and micro-enterprises from Sep 1 2027. Factur-X 1.10 / ZUGFeRD 2.6, effective Jan 4 2027, moves to CII D25A-1 with updated schemas and Schematron. XBRL adds XSD, XLink and XPath-based validation. Pipelines typically split parsing, schema validation and business rules across different libraries and languages.',
+    approach: [
+      'Parse UBL, CII and XBRL XML under safe defaults: DOCTYPE rejected, entity-expansion and nesting-depth caps.',
+      'Validate structure with the XSD 1.0/1.1 engine across Ruby, Rust, Python and TypeScript; evaluate Schematron business rules where the runtime exposes Schematron (Rust and Python today — see the capability matrix).',
+      'Query with XPath 1.0 across all four runtimes; use the XPath 2.0/3.1 lane and XSLT 2.0/3.0 on the runtimes that expose them.',
+      'Canonicalize with C14N 1.0/1.1 or Exclusive C14N for deterministic digests; sign and verify with XMLDSig/XAdES on Ruby, Rust and Python.',
+      'Roadmap: packaged, CI-tested fixtures and recipes for EN 16931/Peppol UBL 2.1 and CII, XRechnung, Factur-X 1.10 / ZUGFeRD 2.6, XBRL, NISO STS/JATS/TEI and OOXML/ODF/EPUB are tracked in moxml-ruby#966. The repo currently CI-tests compilation of a vendored NISO STS 1.2 XSD; the invoice and XBRL recipes are planned, not shipped.',
+    ],
+    example: {
+      lang: 'ruby',
+      title: 'validate-invoice.rb',
+      code: `require "moxml"
+
+ctx = Moxml.new(:leptris)
+schema = ctx.xsd_file("UBL-Invoice-2.1.xsd")
+doc = ctx.parse(File.read("invoice.xml"), strict: true)
+
+unless schema.valid?(doc)
+  abort schema.validate(doc).map(&:message).join("\\n")
+end
+
+puts doc.canonical_digest
+# Roadmap: packaged EN 16931 / Factur-X / XBRL recipes (moxml-ruby#966)`,
+    },
+    proof: [
+      { label: 'Roadmap: regulated document recipes (moxml-ruby#966)', href: `${SITE.githubRuby}/issues/966` },
+      { label: '2027 roadmap', href: '/roadmap#regulated-documents' },
+      { label: 'Capability matrix', href: '/docs/capabilities' },
+      { label: 'Conformance reports', href: '/reports' },
+    ],
+    related: ['standards-publishing', 'signed-documents'],
+  },
 ];
 
 export interface Comparison {
@@ -626,5 +703,275 @@ export const CAPABILITY_GROUPS: CapabilityGroup[] = [
       { name: 'Error positions & diagnostics', detail: 'Line/column/offset error positions and structured diagnostics', runtimes: 'Ruby · Rust · Python · TypeScript' },
       { name: 'Playground', detail: 'Client-side parse, XPath, C14N and XSD validation in the browser', runtimes: 'TypeScript / WASM' },
     ],
+  },
+];
+
+export interface IndustryContextItem {
+  date: string;
+  title: string;
+  body: string;
+  sources: { label: string; href: string }[];
+}
+
+export const INDUSTRY_CONTEXT: IndustryContextItem[] = [
+  {
+    date: '2026 · HTML5',
+    title: 'HTML5 conformance moved to web-platform-tests',
+    body: 'The html5lib-tests corpus is frozen at 1.1; the canonical HTML tree-construction, tokenizer, encoding and serializer suites now live in web-platform-tests under html/syntax/parsing. Modern parsers advertise 100% on the legacy 1,792 tree-construction cases.',
+    sources: [
+      {
+        label: 'web-platform-tests html/syntax/parsing',
+        href: 'https://github.com/web-platform-tests/wpt/tree/master/html/syntax/parsing',
+      },
+      {
+        label: 'html5lib-tests (frozen at 1.1)',
+        href: 'https://github.com/html5lib/html5lib-tests',
+      },
+    ],
+  },
+  {
+    date: '2025–2026 · XML engines',
+    title: 'libxml2’s maintenance risk opens the field',
+    body: 'After its lead maintainer stepped back in 2025, libxml2 is volunteer-maintained with a CVE backlog. Memory-safe Rust XML parsers now advertise 99.9–100% XMLTS conformance, raising the bar for a libxml2 successor.',
+    sources: [
+      { label: 'libxml2 repository', href: 'https://github.com/GNOME/libxml2' },
+    ],
+  },
+  {
+    date: '17 Nov 2026 · 17 Aug 2027',
+    title: 'Chrome removes browser XSLT',
+    body: 'Chrome 158 (Nov 17 2026) stops XSLT for Stable users outside Origin Trial and Enterprise Policy; Chrome 176 (Aug 17 2027) expires both. Firefox and WebKit have signaled removal plans, and server-side XslCompiledTransform is XSLT 1.0-only.',
+    sources: [
+      {
+        label: 'Chrome: Removing XSLT for a more secure browser',
+        href: 'https://developer.chrome.com/docs/web-platform/deprecating-xslt',
+      },
+    ],
+  },
+  {
+    date: 'Dec 2026 · Security',
+    title: 'Post-quantum XML signatures enter procurement',
+    body: 'ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA support for XAdES. IETF draft-eastlake-rfc9231bis-xmlsec-uris -12 (Dec 2026) defines ML-DSA, SLH-DSA, ML-KEM, hybrid KEM and SignatureContext URIs under a provisional W3C namespace.',
+    sources: [
+      {
+        label: 'draft-eastlake-rfc9231bis-xmlsec-uris',
+        href: 'https://datatracker.ietf.org/doc/draft-eastlake-rfc9231bis-xmlsec-uris/',
+      },
+      {
+        label: 'ETSI TS 119 312',
+        href: 'https://www.etsi.org/deliver/etsi_ts/119300_119399/119312/',
+      },
+    ],
+  },
+  {
+    date: '1 Jan 2027 · 1 Sep 2027',
+    title: 'E-invoicing mandates arrive in Germany and France',
+    body: 'Germany requires e-invoice issuance from Jan 1 2027 (prior-year turnover above €800k; everyone else Jan 1 2028). France requires SMEs and micro-enterprises to be able to receive and issue by Sep 1 2027. EN 16931 binds UBL 2.1 and CII plus Schematron business rules.',
+    sources: [
+      {
+        label: 'France & German e-invoicing standard update 2027 (VATCalc)',
+        href: 'https://www.vatcalc.com/germany/france-german-e-invoicing-standard-update/',
+      },
+    ],
+  },
+  {
+    date: '8 Dec 2026 · effective 4 Jan 2027',
+    title: 'Factur-X 1.10 and ZUGFeRD 2.6 take effect',
+    body: 'The joint FeRD–FNFE release moves to CII D25A-1, adds VAT-inclusive prices and updates code lists, XML schemas and Schematron rules; a spring 2027 release is planned to align with EN 16931:2026.',
+    sources: [
+      {
+        label: 'Factur-X 1.10 / ZUGFeRD 2.6 press release (FeRD)',
+        href: 'https://www.ferd-net.de/fileadmin/user_upload/FeRD/Downloads/ZUGFeRD_2.6/ZUGFeRD_2-6_Factur-X_1-10_Press_Release_EN.pdf',
+      },
+    ],
+  },
+  {
+    date: '2027 · Tooling',
+    title: 'Agents need deterministic XML tools',
+    body: 'Agent frameworks increasingly call MCP tools and validation loops instead of hand-generating markup; schema-aware validation, canonicalization and structured errors are becoming the interface between models and XML pipelines.',
+    sources: [
+      { label: 'Model Context Protocol specification', href: 'https://modelcontextprotocol.io/' },
+    ],
+  },
+];
+
+export type RoadmapStatus = 'Shipped' | 'In progress' | 'Planned';
+
+export interface RoadmapTrack {
+  id: string;
+  priority: 'Programme' | 'P0' | 'P1' | 'P2';
+  eyebrow: string;
+  title: string;
+  status: RoadmapStatus;
+  summary: string;
+  baseline: string;
+  issue: { repo: string; number: number; href: string };
+}
+
+export const ROADMAP_PRIORITIES: { key: RoadmapTrack['priority']; label: string; blurb: string }[] = [
+  {
+    key: 'Programme',
+    label: 'Programme',
+    blurb: 'The umbrella issue that tracks the whole SOTA 2027 roadmap.',
+  },
+  {
+    key: 'P0',
+    label: 'P0 · Credibility',
+    blurb: 'Conformance evidence and the test platform that make every other claim verifiable.',
+  },
+  {
+    key: 'P1',
+    label: 'P1 · Differentiation',
+    blurb: 'Capabilities that set moxml apart in 2027: post-quantum signing, assurance and server-side XSLT.',
+  },
+  {
+    key: 'P2',
+    label: 'P2 · Growth',
+    blurb: 'Parity, vertical recipes, agent tooling and industry adoption.',
+  },
+];
+
+export const ROADMAP_TRACKS: RoadmapTrack[] = [
+  {
+    id: 'programme',
+    priority: 'Programme',
+    eyebrow: 'Umbrella · SOTA 2027',
+    title: 'SOTA 2027 roadmap: reach industry leadership',
+    status: 'In progress',
+    summary:
+      'Collects the 2026–2027 market shifts, moxml’s USP and prominence strategy, and links every track issue in one place.',
+    baseline: 'Living issue; current release baseline is published on the reports and trust pages.',
+    issue: { repo: 'moxml-ruby', number: 968, href: `${SITE.githubRuby}/issues/968` },
+  },
+  {
+    id: 'html5',
+    priority: 'P0',
+    eyebrow: 'HTML5 conformance · moxml-ruby',
+    title: 'Adopt WPT HTML5 suites and close the gap to 100%',
+    status: 'Planned',
+    summary:
+      'Move the primary HTML5 suite to web-platform-tests html/syntax/parsing (tree construction, tokenizer, encoding and serializer) on Ruby and Rust, with explicit exclusions only for host-environment cases.',
+    baseline:
+      'Legacy html5lib 1,792-test tree-construction suite is published per release: 96.37% Ruby and 96.09% Rust. html5lib-tests is frozen at 1.1; WPT is the canonical suite.',
+    issue: { repo: 'moxml-ruby', number: 961, href: `${SITE.githubRuby}/issues/961` },
+  },
+  {
+    id: 'xml-conformance',
+    priority: 'P0',
+    eyebrow: 'XML stack conformance · moxml-ruby',
+    title: 'XML conformance completeness',
+    status: 'Planned',
+    summary:
+      'Report XMLTS by category, drive both engines to 100% on applicable well-formed and invalid cases, and expand coverage for DTD, RELAX NG, Schematron, XSD 1.0/1.1 and QT3/XSLT 3.0 suites.',
+    baseline:
+      'Published XMLTS: 82.66% Ruby / 59.29% Rust; W3C XSD 1.0: 97.72% Ruby / 97.59% Rust.',
+    issue: { repo: 'moxml-ruby', number: 962, href: `${SITE.githubRuby}/issues/962` },
+  },
+  {
+    id: 'conformance-platform',
+    priority: 'P0',
+    eyebrow: 'Conformance & benchmark platform · moxml-testsuite',
+    title: 'Expand the conformance and benchmark platform',
+    status: 'In progress',
+    summary:
+      'Integrate WPT and expanded XML stack suites, add reproducible benchmarks against safe Rust parsers, quick-xml and libxml2, and publish per-category JSON with regression gates.',
+    baseline:
+      'Pinned reports and benchmark scoreboards are published today; per-category detail and external baseline comparisons are the next step.',
+    issue: { repo: 'moxml-testsuite', number: 20, href: `${SITE.githubTestsuite}/issues/20` },
+  },
+  {
+    id: 'pqc-xml-security',
+    priority: 'P1',
+    eyebrow: 'Post-quantum security · moxml-ruby',
+    title: 'Post-quantum XML security',
+    status: 'Planned',
+    summary:
+      'Add ML-DSA/SLH-DSA XMLDSig URIs, SignatureContext handling, ML-KEM/hybrid XML Encryption key transport and XAdES archive digest renewal, validated against OR13 test vectors and interop fixtures.',
+    baseline:
+      'Classical XMLDSig 1.1, XML Encryption 1.1 and XAdES baseline profiles ship on Ruby, Rust and Python; PQ algorithms and renewal are not shipped yet.',
+    issue: { repo: 'moxml-ruby', number: 963, href: `${SITE.githubRuby}/issues/963` },
+  },
+  {
+    id: 'rust-assurance',
+    priority: 'P1',
+    eyebrow: 'Assurance & benchmarks · moxml-rs',
+    title: 'Rust assurance, benchmarks and libxml2 C ABI lane',
+    status: 'In progress',
+    summary:
+      'Expand fuzzing and sanitizers, verify critical parser invariants, benchmark against safe Rust parsers and libxml2, evaluate a libxml2-compatible C ABI and harden release provenance.',
+    baseline:
+      'Rust core ships safe defaults, differential fuzzing, ASan/UBSan/TSan gates, SBOMs and a schema-aware LSP and formatter; formal verification, external benchmarks and a C ABI lane are planned.',
+    issue: { repo: 'moxml-rs', number: 87, href: `${SITE.githubRs}/issues/87` },
+  },
+  {
+    id: 'server-side-xslt',
+    priority: 'P1',
+    eyebrow: 'Transformations · moxml-ruby',
+    title: 'Server-side XSLT 3.0 and streaming',
+    status: 'Planned',
+    summary:
+      'Provide browser-XSLTProcessor migration recipes and a bounded-memory streaming mode for XSLT 3.0 constructs before Chrome 176 (Aug 17 2027) disables XSLT for all users.',
+    baseline:
+      'XSLT 2.0/3.0 lane ships on Ruby, Rust and Python; streaming/bounded-memory mode and migration recipes are planned.',
+    issue: { repo: 'moxml-ruby', number: 964, href: `${SITE.githubRuby}/issues/964` },
+  },
+  {
+    id: 'runtime-parity',
+    priority: 'P2',
+    eyebrow: 'Cross-runtime parity · moxml-ruby',
+    title: 'Test-backed runtime parity matrix',
+    status: 'In progress',
+    summary:
+      'Generate a capability matrix from tests across Ruby, Rust, Python and TypeScript, extend cross-runtime identity tests and close feature gaps with linked issues.',
+    baseline:
+      '215 identity rows across 13 families are certified across all four runtimes; the test-backed capability matrix and gap closure are the next step.',
+    issue: { repo: 'moxml-ruby', number: 965, href: `${SITE.githubRuby}/issues/965` },
+  },
+  {
+    id: 'regulated-documents',
+    priority: 'P2',
+    eyebrow: 'Vertical standards · moxml-ruby',
+    title: 'Regulated document and e-invoicing recipes',
+    status: 'Planned',
+    summary:
+      'Ship CI-tested fixtures and recipes for EN 16931 UBL/CII, XRechnung, Factur-X 1.10/ZUGFeRD 2.6, XBRL, NISO STS/JATS/TEI and OOXML/ODF/EPUB, including Schematron rule evaluation.',
+    baseline:
+      'XSD, RELAX NG, DTD, Schematron, XPath and XSLT engines ship with per-runtime availability; a NISO STS 1.2 XSD fixture is vendored in specs; invoice and XBRL recipes are planned.',
+    issue: { repo: 'moxml-ruby', number: 966, href: `${SITE.githubRuby}/issues/966` },
+  },
+  {
+    id: 'agent-mcp',
+    priority: 'P2',
+    eyebrow: 'Agent tooling · moxml-rs',
+    title: 'MCP server and schema oracle',
+    status: 'Planned',
+    summary:
+      'Ship an MCP server exposing deterministic parse, format, validate, XPath/XSLT, canonicalization and signing tools, plus a schema oracle for allowed children, attributes and types at a path.',
+    baseline:
+      'Schema-aware LSP, formatter, CLI and deterministic validation ship today; the MCP server and schema oracle are not shipped yet.',
+    issue: { repo: 'moxml-rs', number: 88, href: `${SITE.githubRs}/issues/88` },
+  },
+  {
+    id: 'adoption',
+    priority: 'P2',
+    eyebrow: 'Adoption · moxml-ruby',
+    title: 'Industry prominence and adoption programme',
+    status: 'Planned',
+    summary:
+      'Migration cookbooks for Nokogiri, lxml, libxml2 and browser XSLT, a verified install matrix, evidence dashboards, vertical recipes, governance and adoption metrics.',
+    baseline:
+      'Published reports, SBOMs, migration shims and runtime docs exist; the structured adoption programme is planned.',
+    issue: { repo: 'moxml-ruby', number: 967, href: `${SITE.githubRuby}/issues/967` },
+  },
+  {
+    id: 'website',
+    priority: 'P2',
+    eyebrow: 'Website · moxml.github.io',
+    title: 'Website IA for SOTA 2027',
+    status: 'Shipped',
+    summary:
+      'Adds this roadmap page, sourced 2027 industry context, AI/agent and financial-documents use cases, and updated positioning on the why and trust pages.',
+    baseline: 'Delivered in the SOTA 2027 site update tracked by this issue.',
+    issue: { repo: 'moxml.github.io', number: 56, href: `${SITE.githubSite}/issues/56` },
   },
 ];

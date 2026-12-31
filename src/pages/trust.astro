@@ -24,6 +24,8 @@ const html5Ruby = ruby?.suites['html5lib-tree-construction']?.metrics;
 const html5Rs = rs?.suites['html5lib-tree-construction']?.metrics;
 const xsdRuby = ruby?.suites['xsd']?.metrics;
 const xsdRs = rs?.suites['xsd']?.metrics;
+const xmltsRuby = ruby?.suites['xmlts']?.metrics;
+const xmltsRs = rs?.suites['xmlts']?.metrics;
 const fmtRate = (m?: Metrics) => (m ? `${(m.pass_rate * 100).toFixed(2)}%` : '—');
 const fmtCount = (m?: Metrics) =>
   m ? `${m.passed.toLocaleString('en-US')}/${m.scored.toLocaleString('en-US')}` : '—';
@@ -107,9 +109,49 @@ const reportDate = report.generated_at.slice(0, 10);
     </div>
   </section>
 
+  <section class="sec-alt sec-tint-rose">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">2027 readiness</p>
+      <h2 class="sec-title">Published baseline today, <em>labelled roadmap</em> for 2027</h2>
+      <p class="sec-lede">
+        The XML stack is being re-platformed: libxml2 is volunteer-maintained with a CVE
+        backlog while memory-safe Rust parsers set a 99.9–100% XMLTS bar; Chrome disables
+        XSLT in Chrome 158 (Nov 17 2026) and ends exceptions in Chrome 176 (Aug 17 2027);
+        ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA for XAdES; and e-invoicing
+        mandates arrive in Germany and France in 2027. Here is what we publish today versus
+        what is planned; roadmap items are not claims about current support.
+      </p>
+      <div class="hub-grid">
+        <div class="compare-col">
+          <h3>Published baseline today</h3>
+          <ul class="check-list" style="margin-top:0.6rem">
+            <li><strong>HTML5:</strong> {fmtRate(html5Ruby)} Ruby ({fmtCount(html5Ruby)}) · {fmtRate(html5Rs)} Rust ({fmtCount(html5Rs)}) on the legacy html5lib 1,792-test suite, which is frozen at 1.1.</li>
+            <li><strong>W3C XSD 1.0:</strong> {fmtRate(xsdRuby)} Ruby ({fmtCount(xsdRuby)}) · {fmtRate(xsdRs)} Rust ({fmtCount(xsdRs)}).</li>
+            <li><strong>W3C XMLTS:</strong> {fmtRate(xmltsRuby)} Ruby ({fmtCount(xmltsRuby)}) · {fmtRate(xmltsRs)} Rust ({fmtCount(xmltsRs)}).</li>
+            <li><strong>Cross-runtime identity:</strong> 215 rows across 13 families certified on Ruby, Rust, Python and TypeScript.</li>
+            <li><strong>Security baseline:</strong> untrusted-document profile, fuzz and sanitizer gates, CycloneDX SBOMs on releases.</li>
+          </ul>
+          <p style="font-size:0.84rem; color:var(--color-ink-muted)">Evidence: <a href="/reports">conformance reports</a> · <a href="/docs/capabilities">capability matrix</a> · <a href="/benchmarks">benchmarks</a>.</p>
+        </div>
+        <div class="compare-col">
+          <h3>On the 2027 roadmap</h3>
+          <ul class="check-list" style="margin-top:0.6rem">
+            <li><a href="/roadmap#html5">HTML5 WPT suites and the gap to 100%</a> — moving from the frozen html5lib corpus to web-platform-tests html/syntax/parsing.</li>
+            <li><a href="/roadmap#xml-conformance">XML conformance completeness</a> — per-category XMLTS, DTD, RELAX NG, Schematron, XSD 1.1 and QT3/XSLT 3.0 suites.</li>
+            <li><a href="/roadmap#pqc-xml-security">Post-quantum XML security</a> — ML-DSA/SLH-DSA XMLDSig, SignatureContext, ML-KEM/hybrid encryption and XAdES renewal.</li>
+            <li><a href="/roadmap#server-side-xslt">Server-side XSLT 3.0 and streaming</a> — browser-XSLT migration recipes and bounded-memory transforms.</li>
+            <li><a href="/roadmap#rust-assurance">Rust assurance and benchmarks</a> — formal verification, external Rust/libxml2 comparisons and a libxml2 C ABI lane.</li>
+            <li><a href="/roadmap#agent-mcp">Agent-ready MCP server and schema oracle</a>, <a href="/roadmap#regulated-documents">EN 16931/Factur-X/XBRL recipes</a> and a <a href="/roadmap#runtime-parity">test-backed parity matrix</a>.</li>
+          </ul>
+          <p style="font-size:0.84rem; color:var(--color-ink-muted)">Every item links to its GitHub issue from the <a href="/roadmap">SOTA 2027 roadmap</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <section class="sec">
     <div class="wrap">
-      <p class="sec-label" data-num="03">Security posture</p>
+      <p class="sec-label" data-num="04">Security posture</p>
       <h2 class="sec-title">Safe by <em>default</em></h2>
       <ul class="check-list">
         <li><strong>Untrusted-document profile</strong> — DOCTYPE is rejected by default, with entity-expansion and nesting-depth caps on the explicit opt-in path and external entities always refused.</li>
@@ -131,7 +173,7 @@ const reportDate = report.generated_at.slice(0, 10);
 
   <section class="sec-alt sec-tint-sage">
     <div class="wrap">
-      <p class="sec-label" data-num="04">Methodology</p>
+      <p class="sec-label" data-num="05">Methodology</p>
       <h2 class="sec-title">How we make <em>claims</em></h2>
       <div class="card-grid">
         <div class="card"><span class="card-tag">Conformance</span><h3>Pinned suites, published floors</h3><p>Every suite is pinned by version and hash; thresholds.json encodes per-runtime floors and regression gates; failure buckets are linked from the reports.</p></div>

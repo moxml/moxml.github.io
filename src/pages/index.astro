@@ -166,9 +166,9 @@ const standards = CAPABILITY_GROUPS.map((group) => ({
         From standards publishing to polyglot services, moxml replaces a stack of divergent
         parsers with one documented model.
       </p>
-      <div class="audience-grid">
+      <div class="audience-grid audience-grid-3">
         {USE_CASES.map((useCase, i) => (
-          <a class="audience-card reveal" data-d={i} href={`/use-cases/${useCase.slug}`}>
+          <a class="audience-card reveal" data-d={i % 4} href={`/use-cases/${useCase.slug}`}>
             <span class="card-tag">{useCase.eyebrow}</span>
             <h3>{useCase.title}</h3>
             <p>{useCase.lede}</p>
@@ -272,35 +272,69 @@ const standards = CAPABILITY_GROUPS.map((group) => ({
     <div class="wrap">
       <p class="sec-label reveal" data-num="07">Start with your job</p>
       <h2 class="sec-title reveal">Pick the path that matches <em>your workload</em></h2>
-      <div class="card-grid card-grid-4">
-        <a class="card reveal" href="/use-cases/standards-publishing">
-          <span class="card-tag">Publishing</span>
-          <h3>Standards &amp; publishing <span class="arrow">→</span></h3>
-          <p>Schema validation, XSLT, canonicalization and signing for ISO/IEC, NISO STS and JATS pipelines.</p>
-        </a>
-        <a class="card reveal" data-d="1" href="/use-cases/polyglot-parity">
-          <span class="card-tag">Platform</span>
-          <h3>Polyglot parity <span class="arrow">→</span></h3>
-          <p>One XML/HTML model across Ruby, Rust, Python and TypeScript services, CLIs and WASM.</p>
-        </a>
-        <a class="card reveal" data-d="2" href="/use-cases/signed-documents">
-          <span class="card-tag">Security</span>
-          <h3>Signed documents <span class="arrow">→</span></h3>
-          <p>Untrusted-document profile, deterministic C14N, XMLDSig/XAdES and auditable releases.</p>
-        </a>
-        <a class="card reveal" data-d="3" href="/use-cases/multi-format">
-          <span class="card-tag">Data</span>
-          <h3>Multi-format data <span class="arrow">→</span></h3>
-          <p>XML, HTML, YAML, JSON and TOML through one model, one error taxonomy and one runtime family.</p>
-        </a>
+      <div class="card-grid">
+        {USE_CASES.map((useCase, i) => (
+          <a class="card reveal" data-d={i % 4} href={`/use-cases/${useCase.slug}`}>
+            <span class="card-tag">{useCase.eyebrow}</span>
+            <h3>{useCase.title} <span class="arrow">→</span></h3>
+            <p>{useCase.lede}</p>
+          </a>
+        ))}
       </div>
     </div>
   </section>
 
-  <!-- ————— install ————— -->
-  <section class="sec-alt sec-tint-periwinkle" id="install" data-ghost="08">
+  <!-- ————— 2027 roadmap ————— -->
+  <section class="sec" id="roadmap" data-ghost="08">
     <div class="wrap">
-      <p class="sec-label reveal" data-num="08">Start</p>
+      <p class="sec-label reveal" data-num="08">2027 roadmap</p>
+      <h2 class="sec-title reveal">What the <em>2027 landscape</em> asks for</h2>
+      <p class="sec-lede reveal" data-d="1">
+        libxml2’s maintenance risk, Chrome removing browser XSLT, post-quantum signature
+        requirements and 2027 e-invoicing mandates are re-platforming the XML stack. Here is
+        where moxml stands today — and what is on the roadmap, clearly labelled.
+      </p>
+      <div class="card-grid">
+        <a class="card reveal" href="/roadmap#rust-assurance">
+          <span class="card-tag">Memory safety</span>
+          <h3>A memory-safe Rust core <span class="arrow">→</span></h3>
+          <p>libxml2 is volunteer-maintained with a CVE backlog while safe Rust parsers raise the bar. moxml’s Rust core ships fuzz and sanitizer gates today; formal assurance, external benchmarks and a libxml2 C ABI lane are on the roadmap.</p>
+        </a>
+        <a class="card reveal" data-d="1" href="/roadmap#server-side-xslt">
+          <span class="card-tag">XSLT migration</span>
+          <h3>Server-side XSLT after browser removal <span class="arrow">→</span></h3>
+          <p>Chrome 158 disables XSLT (Nov 17 2026) and Chrome 176 ends the escape hatches (Aug 17 2027). The XSLT 2.0/3.0 lane ships on Ruby, Rust and Python; streaming and migration recipes are planned.</p>
+        </a>
+        <a class="card reveal" data-d="2" href="/roadmap#pqc-xml-security">
+          <span class="card-tag">Post-quantum</span>
+          <h3>Post-quantum signed documents <span class="arrow">→</span></h3>
+          <p>ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA for XAdES. Classical XMLDSig/XAdES ships today; PQ URIs, SignatureContext, ML-KEM and XAdES renewal are planned.</p>
+        </a>
+        <a class="card reveal" data-d="3" href="/roadmap#regulated-documents">
+          <span class="card-tag">Regulated XML</span>
+          <h3>E-invoicing deadlines, validated <span class="arrow">→</span></h3>
+          <p>Germany issues e-invoices from Jan 1 2027 and France SMEs from Sep 1 2027; Factur-X 1.10 / ZUGFeRD 2.6 takes effect Jan 4 2027. XSD and Schematron engines ship; packaged EN 16931/UBL/CII recipes are planned.</p>
+        </a>
+        <a class="card reveal" href="/roadmap#agent-mcp">
+          <span class="card-tag">Agents</span>
+          <h3>Deterministic tools for agent loops <span class="arrow">→</span></h3>
+          <p>Schema-aware LSP, formatter, CLI and validation ship today. A first-party MCP server and schema oracle (allowed children, attributes and types at a path) are on the roadmap.</p>
+        </a>
+        <a class="card reveal" data-d="1" href="/roadmap#html5">
+          <span class="card-tag">Conformance targets</span>
+          <h3>WPT HTML5 and XML conformance <span class="arrow">→</span></h3>
+          <p>Published today: html5lib tree construction {fmtRate(html5Ruby?.pass_rate)} and W3C XSD 1.0 {fmtRate(xsdRuby?.pass_rate)}. Moving HTML5 to WPT and closing XMLTS/XSD gaps are P0 roadmap items.</p>
+        </a>
+      </div>
+      <p class="reveal" data-d="2" style="margin-top:1.8rem"> <a href="/roadmap">Read the full SOTA 2027 roadmap, sources and issue links&nbsp;→</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ————— install ————— -->
+  <section class="sec-alt sec-tint-periwinkle" id="install" data-ghost="09">
+    <div class="wrap">
+      <p class="sec-label reveal" data-num="09">Start</p>
       <h2 class="sec-title reveal">Install <em>your runtime</em></h2>
       <div class="install-grid">
         <div class="install-card reveal">
