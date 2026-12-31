@@ -81,32 +81,40 @@ import { SITE, VERSIONS } from '~/data/site';
 
       <h2>canon <span class="pill">v{VERSIONS.canon}</span></h2>
       <p> <span class="pill periwinkle">{VERSIONS.canonDate}</span> — canonicalization,
-        pretty-printing and semantic comparison for XML, HTML, JSON and YAML:
-        the Ruby gem and RSpec matchers, now in the moxml organization, with
-        W3C C14N 1.1 and Exclusive C14N (REC xml-exc-c14n, the W3C suite
-        byte-identical, subset selection and the XMLDSig SignedInfo round
-        trip) and canonical digests, DOM and semantic comparison
-        algorithms, worker-Ractor-safe comparison and diff formatting, and
-        the standard patch formats — RFC 6902 JSON Patch and RFC 7396 merge
-        patch for JSON and YAML, RFC 5261 XML Patch for XML — and streaming
-        canonical digests (<code>Canon::Digest.digest_io</code>: a SAX-fed
-        C14N writer and container-at-a-time JSON/YAML, a gigabytes-sized
-        document hashed in constant memory).
+        pretty-printing, canonical digests, semantic comparison, patches and structural merge
+        across XML, HTML, JSON, YAML, TOML, CBOR, RDFC-1.0 and JSON-LD: the Ruby gem and RSpec
+        matchers in the moxml organization, with W3C C14N 1.1 and Exclusive C14N (REC
+        xml-exc-c14n, the W3C suite byte-identical, subset selection and the XMLDSig SignedInfo
+        round trip), canonical
+        digests, DOM and semantic comparison algorithms, worker-Ractor-safe comparison and diff
+        formatting, and the standard patch formats — RFC 6902 JSON Patch and RFC 7396 merge
+        patch for JSON and YAML, RFC 5261 XML Patch for XML, plus TOML patches — and streaming
+        canonical digests (<code>Canon::Digest.digest_io</code>: a SAX-fed C14N writer and
+        container-at-a-time JSON/YAML, a gigabyte-sized document hashed in constant memory).
+        The 0.3.153–0.3.156 line adds TOML 1.1 canonical form (teptris), YAML multi-document and
+        JSON Lines streams, JSON-LD 1.1 expansion to RDFC-1.0, XML/HTML structural three-way
+        merge with a git merge driver, EN 16931 e-invoicing profiles (UBL/CII/Factur-X),
+        OOXML/ODF/EPUB package digest and part diff, the XMLDSig/JWS/JWK toolkit, the
+        <code>Canon::AgentPayload</code> helpers, the word-level redline HTML report and
+        <code>canon explain</code> change summaries, match-option depth rules, hazard limits,
+        and CLI 2.0 (exit codes, JSON/SARIF/unified diff output, recursive modes, <code>canon
+        serve</code>, GitHub Action and pre-commit hooks).
         Published on <a href={SITE.rubygemsCanon}>RubyGems</a>; canonical
         source at <a href={SITE.githubCanon}>moxml/canon</a>.
       </p>
       <p>
         One contract, four runtimes — one repository each:
-        <a href={SITE.githubCanonRs}>canon-rs</a> (Rust, on
-        <a href={SITE.cratesCanon}>crates.io</a>; the Rust implementation and
-        the WebAssembly bundle), <a href={SITE.githubCanonPy}>canon-py</a>
-        (Python wheels over canon-rs) and
-        <a href={SITE.githubCanonTs}>canon-ts</a> (TypeScript over the
-        bundle). The gem, the crate and the corpus are pinned to each other:
-        the released gem re-derives the corpus on every canon-rs CI run,
-        canon-rs main reproduces it from this repository's main, and a
-        reusable identity workflow drives every runtime against the shared
-        corpus's canonical digests.
+        <a href={SITE.githubCanonRs}>canon-rs</a> (Rust, v{VERSIONS.canonRs}: GitHub release with
+        wasm, C ABI and WASI assets; crates.io publish pending),
+        <a href={SITE.githubCanonPy}>canon-py</a> (Python wheels over canon-rs, v{VERSIONS.canonPy}:
+        CBOR/RDFC-1.0 wrappers, parity-surface gate and per-dimension diff options; PyPI publish
+        pending) and <a href={SITE.githubCanonTs}>canon-ts</a> (TypeScript over the bundle,
+        v{VERSIONS.canonTs}: CBOR/RDFC-1.0 wrappers, parity-surface gate and per-dimension match
+        options; npm publish pending). The gem, the crate and the corpus are pinned to each other:
+        the released gem re-derives the corpus on every canon-rs CI run, canon-rs main reproduces
+        it from this repository's main, a reusable identity workflow drives every runtime against
+        the shared corpus's canonical digests, and each runtime's suite asserts its surface
+        against the published cross-runtime parity matrix.
       </p>
 
       <p style="margin-top:2.4rem"> <a href="/docs/conformance">The conformance model&nbsp;→</a> · <a href="/blog">From the blog&nbsp;→</a>

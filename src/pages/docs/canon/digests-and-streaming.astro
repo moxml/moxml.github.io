@@ -2,17 +2,17 @@
 import BaseLayout from '~/components/BaseLayout.astro';
 import DocsShell from '~/components/DocsShell.astro';
 import CodeBlock from '~/components/CodeBlock.astro';
-import { SITE } from '~/data/site';
+import { SITE, VERSIONS } from '~/data/site';
 ---
 
 <BaseLayout
   title="Digests and streaming — canon docs"
-  description="canon canonical digests: SHA-256 of the canonical form, streaming digest_io / digest_file, streaming canonical output, constant-memory equivalent_io?, deterministic directory-tree digests with manifests, and the canon digest CLI."
+  description="canon canonical digests: SHA-256 of the canonical form, streaming digest_io / digest_file, streaming canonical output, constant-memory equivalent_io?, deterministic directory-tree and document-package digests with manifests, and the canon digest CLI."
 >
   <DocsShell
     crumb="canon / Digests and streaming"
     title="Digests and streaming — hash the canonical form, never hold the document"
-    lede="The canonical digest is the OpenSSL hash of a document's canonical form: equivalent documents hash identically, distinct documents hash distinctly. canon computes it in memory, in constant-memory streaming lanes, and over whole directory trees."
+    lede="The canonical digest is the OpenSSL hash of a document's canonical form: equivalent documents hash identically, distinct documents hash distinctly. canon computes it in memory, in constant-memory streaming lanes, over EDI invoice batches, directory trees and document packages."
   >
     <h2>The digest contract</h2>
     <p>
@@ -22,7 +22,9 @@ import { SITE } from '~/data/site';
       <code>digest_yaml</code>, <code>digest_json</code>, …) mirror the format lane. The
       digest is an API over the comparison semantics, not a new canonicalization: XML rides
       C14N 1.1, JSON rides RFC 8785 JCS, YAML rides the key-sorted form, HTML rides the
-      whitespace-law form with sorted attributes.
+      whitespace-law form with sorted attributes. TOML rides its canonical TOML 1.1 form, and
+      the multi-document streams, JSON-LD, CBOR and RDFC-1.0 lanes have their own digest
+      entry points (below).
     </p>
     <p>
       <strong>Stability contract:</strong> digests are stable across releases for as long as
@@ -58,7 +60,17 @@ end
 Canon.equivalent_io?(File.open("a.xml"), File.open("b.xml"), format: :xml)
 
 # Deterministic directory-tree digest with a manifest
-Canon::Digest.digest_tree("artifacts/", ignore: ["*.tmp"], manifest: true)`} />
+Canon::Digest.digest_tree("artifacts/", ignore: ["*.tmp"], manifest: true)
+
+# TOML 1.1, multi-document streams and JSON-LD digests
+Canon::Toml.canonical_digest("b = 2\\na = 1\\n")
+Canon.yaml_multidoc_canonical_digest("a: 1\\n---\\nb: 2\\n")
+Canon.jsonl_canonical_digest("{\\"b\\":1,\\"a\\":2}\\n[3, 2]\\n")
+Canon::Multidoc::Jsonl.digest_io(io)           # streaming, bounded by the longest record
+Canon::Jsonld.canonical_digest(jsonld_doc)
+
+# Document packages (OOXML / ODF / EPUB): canonical digest over every part
+Canon.package_digest("report.docx")            # or bytes / IO / Pathname`} />
 
     <h2>Streaming digests and canonical output</h2>
     <p>
@@ -147,17 +159,111 @@ Canon::Digest.digest_tree("artifacts/", ignore: ["*.tmp"], manifest: true)`} />
       </li>
     </ul>
 
+    <h2>Other canonical digests</h2>
+    <ul>
+      <li>
+        <strong>TOML 1.1</strong> — <code>Canon::Toml.canonical_digest(source, algorithm: "sha256")</code>
+        (top-level <code>Canon.toml_canonical_digest</code>) is the digest of the canonical TOML
+        form; TOML has no streaming lane (the teptris engine parses a whole document).
+      </li>
+      <li>
+        <strong>YAML multi-document and JSON Lines</strong> — <code>Canon.yaml_multidoc_canonical_digest</code>
+        hashes the canonical stream; <code>Canon.yaml_multidoc_digests</code> returns one digest
+        per document. <code>Canon.jsonl_canonical_digest</code> hashes the canonical records joined
+        by <code>\n</code> without the final terminator — so a one-record JSON Lines digest equals
+        the SHA-256 of the record's JCS form and is independent of a trailing newline;
+        <code>Canon::Multidoc::Jsonl.digest_io</code> streams record by record (order-sensitive
+        mode is bounded by the longest record plus one chunk).
+      </li>
+      <li>
+        <strong>JSON-LD</strong> — <code>Canon::Jsonld.canonical_digest(doc)</code> is the SHA-256
+        of the RDFC-1.0 canonical N-Quads after JSON-LD 1.1 expansion;
+        <code>Canon.jsonld_equivalent?</code> compares those digests through canonical form.
+      </li>
+      <li>
+        <strong>CBOR and RDFC-1.0</strong> — <code>Canon::Cbor.canonical_digest</code> (RFC 8949
+        §4.2.1 canonical bytes) and <code>Canon::Rdfc.canonical_digest</code> (RDFC-1.0 canonical
+        N-Quads). See <a href="/docs/canon/canonical-forms">Canonical forms</a>.
+      </li>
+      <li>
+        <strong>E-invoicing batches</strong> —
+        <code>Canon::Profiles::Einvoice.digest_tree</code> digests an EN 16931 invoice directory
+        with a manifest; see <a href="/docs/canon/compare-and-diff">Compare and diff</a>.
+      </li>
+    </ul>
+
+    <h2>Document-package digest</h2>
+    <p>
+      <code>Canon.package_digest(input, algorithm: "sha256", ignore: [], manifest: false)</code>
+      (also <code>Canon::Package.digest</code>) hashes a ZIP-packaged document — OOXML
+      (<code>docx</code>/<code>xlsx</code>/<code>pptx</code>), ODF (<code>odt</code>/<code>ods</code>/<code>odp</code>)
+      or EPUB — by the same manifest law as the directory-tree digest: the OpenSSL hash of the
+      RFC 8785 canonical JSON array of <code>[path, format, part_digest]</code> triples sorted
+      by path byte order.
+    </p>
+    <ul>
+      <li>
+        <strong>Per-part canonicalization:</strong> XML-family parts (<code>.xml</code>,
+        <code>.rels</code>, <code>.opf</code>, <code>.ncx</code>, <code>.rdf</code>, <code>.svg</code>,
+        <code>.vml</code>) ride Canonical XML 1.1; (X)HTML content documents (<code>.xhtml</code>,
+        <code>.html</code>, <code>.htm</code>) ride the HTML canonical form; every other part
+        (media, fonts, <code>mimetype</code>, unknown extensions) is hashed raw over its
+        uncompressed bytes.
+      </li>
+      <li>
+        <strong>Determinism:</strong> only part paths and part contents contribute — ZIP entry
+        order, timestamps, comments, compression method (stored vs deflate), ZIP64 layout and
+        formatting of XML parts never change the digest. Timestamps <em>inside</em> content
+        (<code>dcterms:modified</code>, ODF <code>meta:generation-date</code>) are content and
+        count. All parts are digested; <code>ignore:</code> globs exclude volatile parts.
+      </li>
+      <li>
+        <strong>Manifest:</strong> <code>manifest: true</code> returns
+        <code>&#123; digest:, algorithm:, format:, subtype:, parts: [...] &#125;</code> — each part
+        carries <code>path</code>, <code>format</code> (<code>:xml</code>, <code>:html</code> or
+        <code>:raw</code>), <code>content_type</code>, <code>size</code>,
+        <code>compressed_size</code> and <code>digest</code>.
+      </li>
+      <li>
+        <strong>Safety:</strong> the pure-Ruby ZIP reader (stdlib zlib) is in-memory only and
+        supports stored, deflate and ZIP64; it refuses encrypted entries, unsupported compression
+        and zip-slip paths, and enforces part-count, uncompressed-size and compression-ratio bomb
+        limits. Undecodable or uncanonicalizable XML/(X)HTML parts raise
+        <code>Canon::Package::PartParseError</code> — there is no silent raw fallback.
+      </li>
+      <li>
+        <strong>Related:</strong> <code>Canon.package_equivalent?</code> compares two canonical
+        package digests and <code>Canon.package_diff</code> returns the semantic part diff — see
+        <a href="/docs/canon/patch-and-merge#document-packages">Patch and merge</a>.
+      </li>
+    </ul>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/package-formats.adoc`}>docs/_references/package-formats.adoc</a>.
+    </p>
+
     <h2>Command line</h2>
-    <CodeBlock lang="bash" code={`# Streaming file digest (format from extension or --format)
+    <CodeBlock lang="bash" code={`# Streaming file digest (format from extension or --format); verify one
 canon digest invoice.xml --algorithm sha256 --json
+canon digest invoice.xml --check <expected-digest>
 
 # Tree digest: --tree DIR or a directory argument; --json prints the manifest
 canon digest --tree artifacts/ --json
-canon digest artifacts/ --ignore "*.tmp" --json`} />
+canon digest artifacts/ --ignore "*.tmp" --json
+
+# E-invoicing profile digest (see Compare and diff)
+canon digest --format xml --profile ubl-invoice invoice.xml`} />
     <p>
       Options: <code>--format</code>, <code>--algorithm</code>, repeatable
-      <code>--ignore</code>, and <code>--json</code> (a machine-readable object for a file,
-      the file manifest in tree mode).
+      <code>--ignore</code>, <code>--check EXPECTED</code> (exit <code>0</code> on match,
+      <code>1</code> on mismatch — the error line goes to stderr and <code>--json</code> adds
+      <code>expected</code> and <code>match</code>), <code>--json</code> (a machine-readable
+      object for a file, the file manifest in tree mode), and the e-invoicing profile options
+      (<code>--profile</code>, <code>--schematron-result</code>, <code>--xsd-result</code>,
+      <code>--validator-command</code> — see <a href="/docs/canon/compare-and-diff">Compare and
+      diff</a>). Exit codes follow the CLI 2.0
+      contract: <code>0</code> success, <code>1</code> digest mismatch or invalid validation,
+      <code>2</code> error. <code>canon diff --recursive</code> reports each tree's digest
+      alongside the per-file comparison.
     </p>
 
     <h2>Rust, wasm and Python</h2>
@@ -171,8 +277,13 @@ canon digest artifacts/ --ignore "*.tmp" --json`} />
         machines <code>DigestStream</code> / <code>CanonicalStream</code>
         (<code>new</code> / <code>update</code> / <code>finish</code>), also exported from the
         wasm face as JS classes. Constant memory for XML and JSON; YAML bounded by one
-        document. One XML divergence (<code>tab-in-attribute</code>) and the JSON depth-guard
-        boundary are documented and ledgered.
+        document; TOML has no streaming lane (the teptris engine parses a whole document).
+        One XML divergence (<code>tab-in-attribute</code>) and the JSON depth-guard
+        boundary are documented and ledgered. canon-rs 0.1.12 also carries the multi-document
+        stream digests (<code>yaml_multidoc_*</code> / <code>jsonl_*</code>) and the JSON-LD
+        digest (<code>jsonld_canonical_digest</code>) with wasm and C ABI exports; the wasm
+        bundle exports the <code>jsonl_*</code> functions and refuses <code>yaml_multidoc_*</code>
+        (YAML is refused in every wasm32 build).
       </li>
       <li>
         <strong>canon-ts</strong>: <code>createDigestStream(format)</code> and
@@ -186,6 +297,12 @@ canon digest artifacts/ --ignore "*.tmp" --json`} />
         <code>canon.canonicalize_io(reader, writer, format, with_comments=False)</code>,
         <code>canon.canonicalize_file(src, dst, format)</code>;
         <code>canon.DEFAULT_CHUNK_SIZE</code> is 65,536.
+      </li>
+      <li>
+        <strong>Ruby-only surfaces:</strong> document-package digests and part diffs
+        (<code>Canon::Package</code>), e-invoicing batch digests, and the streaming JSON Lines
+        lanes (<code>Canon::Multidoc::Jsonl.canonicalize_io</code> / <code>digest_io</code>) are
+        shipped in canon v{VERSIONS.canon} only.
       </li>
     </ul>
 
@@ -211,6 +328,10 @@ canon digest artifacts/ --ignore "*.tmp" --json`} />
     <h2>Reference</h2>
     <ul>
       <li><a href={`${SITE.githubCanonRefs}/canonical-digests.adoc`}>docs/_references/canonical-digests.adoc</a> — the digest law, entry points, stability contract, streaming lanes and tree digest.</li>
+      <li><a href={`${SITE.githubCanonRefs}/package-formats.adoc`}>docs/_references/package-formats.adoc</a> — OOXML/ODF/EPUB package digest and part diff.</li>
+      <li><a href={`${SITE.githubCanonRefs}/multidoc-streams.adoc`}>docs/_references/multidoc-streams.adoc</a> — YAML multi-document and JSON Lines digests and streaming lanes.</li>
+      <li><a href={`${SITE.githubCanonRefs}/toml-canonical-form.adoc`}>docs/_references/toml-canonical-form.adoc</a> — the TOML canonical digest.</li>
+      <li><a href={`${SITE.githubCanonRefs}/hazard-limits.adoc`}>docs/_references/hazard-limits.adoc</a> — what applies to the streaming lanes.</li>
       <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon/runtimes">Canon runtimes</a>.</li>
     </ul>
   </DocsShell>

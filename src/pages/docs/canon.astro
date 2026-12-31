@@ -7,7 +7,7 @@ import { SITE, VERSIONS } from '~/data/site';
 
 <BaseLayout
   title="canon — moxml docs"
-  description="canon: canonical forms, canonical digests, semantic comparison, standard patches, structural three-way merge and streaming digests for XML, HTML, JSON, YAML, CBOR and RDFC-1.0 — one contract across Ruby, Rust, Python, TypeScript and C."
+  description="canon: canonical forms, canonical digests, semantic comparison, standard patches, structural three-way merge, e-invoicing profiles and streaming digests for XML, HTML, JSON, YAML, TOML, CBOR, RDFC-1.0 and JSON-LD — one contract across Ruby, Rust, Python, TypeScript and C."
 >
   <DocsShell
     crumb="canon"
@@ -23,27 +23,27 @@ import { SITE, VERSIONS } from '~/data/site';
       <a class="card" href="/docs/canon/canonical-forms">
         <span class="card-tag">Reference</span>
         <h3>Canonical forms <span class="arrow">→</span></h3>
-        <p>C14N 1.1, Exclusive C14N and subset, HTML, RFC 8785 JCS, YAML, deterministic CBOR and RDFC-1.0 — per runtime.</p>
+        <p>C14N 1.1, Exclusive C14N and subset, HTML, RFC 8785 JCS, YAML, TOML 1.1, multi-document streams, deterministic CBOR, RDFC-1.0 and JSON-LD — per runtime.</p>
       </a>
       <a class="card" href="/docs/canon/compare-and-diff">
         <span class="card-tag">Reference</span>
         <h3>Compare and diff <span class="arrow">→</span></h3>
-        <p>The DOM comparator and the semantic tree diff: two separate pipelines, profiles, match options and output modes.</p>
+        <p>The DOM comparator and the semantic tree diff: two separate pipelines, profiles, match options, the redline report, explain and e-invoicing profiles.</p>
       </a>
       <a class="card" href="/docs/canon/patch-and-merge">
         <span class="card-tag">Reference</span>
         <h3>Patch and merge <span class="arrow">→</span></h3>
-        <p>RFC 6902, RFC 7396 and RFC 5261 patches, structural three-way merge, the canon merge CLI and the git merge driver.</p>
+        <p>RFC 6902, RFC 7396 and RFC 5261 patches, TOML patches, structural three-way merge for JSON, YAML, XML and HTML, the canon merge CLI and the git merge driver.</p>
       </a>
       <a class="card" href="/docs/canon/digests-and-streaming">
         <span class="card-tag">Reference</span>
         <h3>Digests and streaming <span class="arrow">→</span></h3>
-        <p>Canonical SHA-256 digests, streaming digest and canonical output, directory-tree digests and bounded memory.</p>
+        <p>Canonical SHA-256 digests, streaming digest and canonical output, directory-tree and document-package digests, and bounded memory.</p>
       </a>
       <a class="card" href="/docs/canon/signing-and-verification">
         <span class="card-tag">Reference</span>
         <h3>Signing and verification <span class="arrow">→</span></h3>
-        <p>Which canonicalization each signature standard demands, the preimage and pre-hash entry points, hazard limits.</p>
+        <p>Which canonicalization each signature standard demands, the XMLDSig/JWS/JWK toolkit, agent payloads, preimage entry points and hazard limits.</p>
       </a>
       <a class="card" href="/docs/canon/runtimes">
         <span class="card-tag">Runtimes</span>
@@ -82,9 +82,10 @@ import { SITE, VERSIONS } from '~/data/site';
           Legal comparison products redline Word and PDF documents for review.
         </p>
         <p>
-          canon is structured-data compare and merge — XML, HTML, JSON and YAML, plus CBOR
-          and RDFC-1.0 — which is a different layer. A change-marked redline and HTML report
-          is on our roadmap (<a href="https://github.com/moxml/canon/issues/456">moxml/canon#456</a>).
+          canon is structured-data compare and merge — XML, HTML, JSON and YAML, plus TOML,
+          CBOR, RDFC-1.0 and JSON-LD — which is a different layer. A change-marked word-level
+          redline and self-contained HTML report ships as <code>Canon::Redline</code> and
+          <code>canon diff --report</code>.
         </p>
       </div>
       <div class="card">
@@ -133,19 +134,19 @@ import { SITE, VERSIONS } from '~/data/site';
           <td><strong>Rust</strong></td>
           <td>crate <code>canon-rs</code></td>
           <td><code>cargo add canon-rs</code></td>
-          <td><strong>v{VERSIONS.canonRs}</strong> · <a href={SITE.cratesCanon}>crates.io</a></td>
+          <td><strong>v{VERSIONS.canonRs}</strong> · <a href={`${SITE.githubCanonRs}/releases`}>GitHub release</a> (crates.io publish pending)</td>
         </tr>
         <tr>
           <td><strong>Python</strong></td>
           <td>PyPI <code>moxml-canon</code> (import <code>canon</code>)</td>
           <td><code>pip install moxml-canon</code></td>
-          <td><strong>v{VERSIONS.canonPy}</strong> · <a href={SITE.pypiCanon}>PyPI</a></td>
+          <td><strong>v{VERSIONS.canonPy}</strong> · PyPI publish pending (<a href={SITE.pypiCanon}>PyPI</a>)</td>
         </tr>
         <tr>
           <td><strong>TypeScript</strong></td>
           <td><code>canon-ts</code> over the canon-rs wasm bundle</td>
           <td>npm tarball / <code>canon-wasm-&lt;version&gt;.tgz</code> from <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
-          <td>npm publish pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>)</td>
+          <td><strong>v{VERSIONS.canonTs}</strong> · npm publish pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>)</td>
         </tr>
         <tr>
           <td><strong>C ABI</strong></td>
@@ -153,13 +154,21 @@ import { SITE, VERSIONS } from '~/data/site';
           <td>per-platform archives on <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
           <td>ABI version 1</td>
         </tr>
+        <tr>
+          <td><strong>WASI</strong></td>
+          <td><code>canon-wasi-&lt;version&gt;.wasm</code> — a wasm32-wasip1 command</td>
+          <td>attached to <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
+          <td>canonicalize, digest, equivalent and diff for XML, JSON and HTML</td>
+        </tr>
       </tbody>
     </table>
     <p>
-      Current detailed releases: Ruby <strong>v{VERSIONS.canon}</strong> on
-      <a href={SITE.rubygemsCanon}>RubyGems</a>, Rust <strong>v{VERSIONS.canonRs}</strong> on
-      <a href={SITE.cratesCanon}>crates.io</a>, Python <strong>v{VERSIONS.canonPy}</strong> on
-      <a href={SITE.pypiCanon}>PyPI</a>. Source:
+      Current releases: Ruby <strong>v{VERSIONS.canon}</strong> on
+      <a href={SITE.rubygemsCanon}>RubyGems</a> and <a href={`${SITE.githubCanon}/releases`}>GitHub releases</a>;
+      Rust <strong>v{VERSIONS.canonRs}</strong> as a GitHub release with wasm, C ABI and WASI assets
+      (crates.io publish pending — 0.1.11 is the latest crate); Python <strong>v{VERSIONS.canonPy}</strong>
+      on main (PyPI publish pending — 0.1.3 is the latest wheel); TypeScript <strong>v{VERSIONS.canonTs}</strong>
+      with npm publish pending. Source:
       <a href={SITE.githubCanon}>moxml/canon</a> ·
       <a href={SITE.githubCanonRs}>moxml/canon-rs</a> ·
       <a href={SITE.githubCanonPy}>moxml/canon-py</a> ·
@@ -240,7 +249,9 @@ result.operations  # => [INSERT, DELETE, UPDATE, MOVE, ...]`} />
       tree walk with fine-grained match options — whitespace, comments,
       attribute order, text content — grouped into the
       <code>:strict</code>, <code>:spec_friendly</code>, <code>:rendered</code>
-      and <code>:content_only</code> profiles. <strong>Semantic tree diff</strong>
+      and <code>:content_only</code> profiles, plus the opt-in depth rules
+      (<code>unicode_normalization</code>, <code>numeric_tolerance</code>,
+      <code>semantic_types</code>). <strong>Semantic tree diff</strong>
       (<code>diff_algorithm: :semantic</code>) matches nodes by signature and
       reports INSERT, DELETE, UPDATE and MOVE operations, so nodes that moved
       are found rather than flagged. They are separate pipelines, never merged:
@@ -270,11 +281,15 @@ diff = Canon.patch('<doc><a>1</a></doc>', '<doc><a>2</a></doc>', format: :xml)
 # => "<diff>\\n  <replace sel=\\"doc/a/text()[1]\\">2</replace>\\n</diff>"
 Canon.apply_patch('<doc><a>1</a></doc>', diff, format: :xml)
 
-# Structural three-way merge (JSON / YAML) — conflicts are data, not hunks
+# Structural three-way merge (JSON / YAML / XML / HTML) — conflicts are data, not hunks
 result = Canon.merge(base, ours, theirs, format: :json)
 result.clean?      # => true when no conflicts
 result.merged      # => canonical merged document
-result.conflicts   # => [{path:, base:, ours:, theirs:, reason:}, ...]`} />
+result.conflicts   # => [{path:, base:, ours:, theirs:, reason:}, ...]
+
+# TOML patches share the RFC 6902 lane
+ops = Canon.patch("a = 1\\n", "a = 2\\n", format: :toml)
+Canon.apply_patch("a = 1\\n", ops, format: :toml)`} />
     <p>
       Array alignment is simulated against RFC 6902's sequential apply, so a
       re-ordered element is one <code>move</code> and every index is valid
@@ -283,36 +298,88 @@ result.conflicts   # => [{path:, base:, ours:, theirs:, reason:}, ...]`} />
       namespace URIs (prefixes declared on the <code>&lt;diff&gt;</code>),
       and added content is copied self-contained with its inherited
       namespace declarations. Structural three-way merge runs over the data
-      model — reformatting and key reordering are never conflicts — with
-      conflict reasons <code>value</code>, <code>add_add</code>,
-      <code>modify_delete</code> and <code>sequence_overlap</code>:
+      model — reformatting, key reordering and namespace-prefix spelling are
+      never conflicts — for JSON and YAML by RFC 6901 pointer and for XML and
+      HTML by element/attribute tree with identity-attribute alignment
+      (<code>xml:id</code> / <code>id</code>), with conflict reasons
+      <code>value</code>, <code>add_add</code>, <code>modify_delete</code>
+      and <code>sequence_overlap</code>:
       <a href="/docs/canon/patch-and-merge">Patch and merge&nbsp;→</a>
     </p>
 
-    <h2>Beyond XML and JSON</h2>
+    <h2>Beyond XML, JSON and YAML</h2>
     <p>
-      canon also reaches binary and graph formats used by signing and verifiable-data
-      pipelines, through dedicated surfaces (not <code>SUPPORTED_FORMATS</code> entries):
+      canon also reaches the other structured forms and document shapes through dedicated modules
+      (not <code>SUPPORTED_FORMATS</code> entries):
     </p>
     <ul>
       <li>
-        <strong>Deterministic CBOR</strong> (RFC 8949 §4.2.1) — canon-rs 0.1.10 on Rust,
-        wasm and the C ABI (<code>cbor_canonical_form</code>, <code>cbor_canonical_digest</code>,
-        <code>cbor_equivalent</code>, <code>cbor_diff</code>); Ruby's <code>Canon::Cbor</code> is
-        in review (PR #474) for the current release cycle.
+        <strong>TOML 1.1</strong> — <code>Canon::Toml</code> (<code>canonical_form</code>,
+        <code>canonical_digest</code>, <code>equivalent?</code>, <code>diff</code>,
+        <code>parse</code>, <code>format</code>) and the top-level wrappers
+        <code>Canon.toml_canonical_form</code> / <code>toml_canonical_digest</code> /
+        <code>toml_equivalent?</code> / <code>toml_diff</code>; <code>Canon::Patch</code> accepts
+        <code>format: :toml</code>. Parsing runs on the lazily loaded <code>teptris</code> engine
+        (<code>Canon::Toml.available?</code> reports presence); canonical emission, comparison
+        and the digest are canon's own and shared byte-for-byte with canon-rs 0.1.12
+        (<code>Format::Toml</code>).
+      </li>
+      <li>
+        <strong>Multi-document streams</strong> — <code>Canon::Multidoc::Yaml</code> (YAML
+        <code>---</code> streams) and <code>Canon::Multidoc::Jsonl</code> (JSON Lines / NDJSON):
+        canonical form, digest, per-document digests, equivalence, the sorted-set JSON Lines mode
+        and streaming JSON Lines lanes (<code>canonicalize_io</code>, <code>digest_io</code>).
+      </li>
+      <li>
+        <strong>JSON-LD 1.1</strong> — <code>Canon::Jsonld</code> expands JSON-LD documents to an
+        RDF dataset and canonicalizes it under RDFC-1.0, with a static offline context loader
+        (remote contexts are refused, never fetched) and CBOR-LD 1.0 readiness hooks.
+      </li>
+      <li>
+        <strong>Deterministic CBOR</strong> (RFC 8949 §4.2.1) — <code>Canon::Cbor</code> in the
+        Ruby gem (<code>canonical_form</code>, <code>canonical_digest</code>,
+        <code>equivalent?</code>, <code>diff</code>, <code>parse</code>, <code>parse_strict</code>,
+        <code>encode_deterministic</code>), canon-rs 0.1.10 on Rust, wasm and the C ABI, plus
+        canon-py 0.1.4 and canon-ts 0.1.0 wrappers.
       </li>
       <li>
         <strong>RDFC-1.0</strong> (W3C RDF Dataset Canonicalization 1.0, canonical N-Quads) —
-        canon-rs 0.1.11 on Rust, wasm and the C ABI (<code>rdfc_canonicalize</code>,
-        <code>rdfc_canonical_digest</code>, <code>rdfc_equivalent</code>,
-        <code>rdfc_diff</code>) with the W3C <code>rdf-canon</code> suite vendored; Ruby's
-        <code>Canon::Rdfc</code> is in review (PR #475).
+        <code>Canon::Rdfc</code> in the Ruby gem, canon-rs 0.1.11 on Rust, wasm and the C ABI,
+        plus the Python and TypeScript wrappers.
+      </li>
+      <li>
+        <strong>Document packages</strong> (OOXML, ODF, EPUB) — <code>Canon::Package</code> and
+        the top-level <code>Canon.package_digest</code>, <code>package_equivalent?</code> and
+        <code>package_diff</code>: a deterministic canonical digest over every part and a
+        semantic part diff.
+      </li>
+      <li>
+        <strong>E-invoicing profiles</strong> (EN 16931 UBL 2.1 / CII / Factur-X) —
+        <code>Canon::Profiles::Einvoice</code>: canonical digest, line-ID keyed faceted
+        comparison with exact decimal tolerance, and Schematron/XSD validation-result ingestion.
+      </li>
+      <li>
+        <strong>XMLDSig / JWS / JWK</strong> — <code>Canon::Xmldsig</code> reference octets and
+        digests, SignedInfo signing input, RFC 7515 JWS signing input over JCS and RFC 7638 JWK
+        thumbprints; <code>Canon::AgentPayload</code> bundles the JCS/JWS/CBOR preimages for
+        A2A, MCP, SCITT, x402 and C2PA payloads.
+      </li>
+      <li>
+        <strong>Change reports</strong> — <code>Canon::Redline</code> word-level marks and the
+        self-contained HTML redline report; <code>Canon::Explain</code> and
+        <code>canon explain</code> deterministic change summaries (with an opt-in provider).
+      </li>
+      <li>
+        <strong>Hazard limits</strong> — <code>Canon::Limits</code> and the per-format byte,
+        depth, node-count, entity-expansion and alias limits that bound untrusted input.
       </li>
       <li>
         <strong>Native Rust engine in Ruby</strong> — <code>Canon::Native</code> binds canon-rs
         through the magnus extension: canonical forms, JCS, semantic diff, patch generation and
-        application, merge patch and three-way merge, with a differential-parity suite against
-        the pure-Ruby implementation. It is optional: the gem loads and runs without it.
+        application, merge patch and three-way merge, CBOR and RDFC-1.0, with a
+        differential-parity suite against the pure-Ruby implementation. 0.3.156 wires native
+        fast paths for JCS, streaming, semantic diff and CBOR/RDFC. It is optional: the gem loads
+        and runs without it.
       </li>
     </ul>
 
@@ -329,14 +396,23 @@ expect(actual).to be_xml_equivalent_to(expected, match_profile: :spec_friendly)
 # CANON_REGENERATE_EXPECTED=true bundle exec rspec`} />
 
     <h2>Command line</h2>
-    <CodeBlock lang="bash" code={`# Format a document
+    <CodeBlock lang="bash" code={`# Format a document; check or rewrite canonical form in place (single file or tree)
 canon format input.xml --mode pretty
+canon format --check --recursive docs/ --ignore "*.tmp"
+canon format --in-place --recursive docs/
 
-# Compare two files — semantic diff, verbose report
+# Compare two files — text, JSON (diff-v1), unified or SARIF output
 canon diff file1.xml file2.xml --verbose
+canon diff file1.xml file2.xml --output-format sarif
+canon diff old.xml new.xml --report redline --side-by-side --output report.html
+canon diff --recursive old/ new/ --output-format json
 
 # Show only the differences that affect equivalence
 canon diff file1.xml file2.xml --show-diffs normative
+
+# Explain the changes in plain language (deterministic, offline by default)
+canon explain old.json new.json
+canon explain old.json new.json --json --redact "secret-token"
 
 # Emit a standard patch between two files (JSON, YAML or XML)
 canon patch a.json b.json            # RFC 6902 JSON Patch
@@ -347,20 +423,62 @@ canon patch a.xml b.xml              # RFC 5261 XML diff document
 canon apply a.json patch.json
 canon apply a.xml patch.xml
 
-# Canonical digests — one file (streaming) or a directory tree
+# Canonical digests — one file (streaming) or a directory tree; verify one
 canon digest invoice.xml --json
 canon digest --tree artifacts/ --json
+canon digest invoice.xml --check <expected-digest>
 
-# Structural three-way merge (JSON / YAML): exit 0 clean, 1 conflicts
+# Structural three-way merge (JSON / YAML / XML / HTML): exit 0 clean, 1 conflicts
 canon merge --base base.json --ours ours.json --theirs theirs.json --output merged.json
-canon merge --base base.yml --ours a.yml --theirs t.yml --conflict-style markers`} />
+canon merge --base base.xml --ours ours.xml --theirs theirs.xml --conflict-style markers
+
+# Version and HTTP service
+canon version --json
+canon serve --port 0`} />
+    <p>
+      <strong>CLI 2.0</strong> pins one exit-status contract across every command:
+      <code>0</code> success (documents equivalent, input canonical, clean merge, digest match),
+      <code>1</code> the command's negative result (differences, conflicts, non-canonical input,
+      digest mismatch) and <code>2</code> error. <code>canon diff --output-format json</code>
+      emits the versioned <code>diff-v1</code> document
+      (<a href={`${SITE.githubCanon}/blob/main/docs/schemas/diff-v1.schema.json`}>diff-v1.schema.json</a>);
+      <code>--output-format sarif</code> emits SARIF 2.1.0 for GitHub code scanning; and
+      <code>--recursive</code> compares or formats whole directory trees. TOML patches and
+      document packages are Ruby-API surfaces (no CLI command); e-invoicing profiles are selected
+      with <code>--profile</code> on <code>canon diff</code> and <code>canon digest</code>.
+    </p>
+
+    <h2>CI, pre-commit and HTTP service</h2>
+    <ul>
+      <li>
+        <strong>GitHub Action</strong> — <code>.github/actions/canon</code> wraps
+        <code>diff</code>, <code>merge</code> and <code>digest</code> with text, JSON and SARIF
+        reports and exit-code gating.
+      </li>
+      <li>
+        <strong>Pre-commit hooks</strong> — <code>.pre-commit-hooks.yaml</code> ships
+        <code>canon-format-check</code>, <code>canon-digest-check</code> (over the committed
+        <code>.canon-digests</code> manifest) and <code>canon-diff</code>.
+      </li>
+      <li>
+        <strong>HTTP API and container</strong> — <code>canon serve</code> exposes the operations
+        as JSON over HTTP/1.1; the repository's <code>Dockerfile</code> builds an image whose
+        entrypoint is <code>canon</code> with <code>serve --host 0.0.0.0 --port 4567</code> as the
+        default command.
+      </li>
+    </ul>
+    <p>
+      Recipes:
+      <a href={`${SITE.githubCanon}/blob/main/docs/guides/ci-integration.adoc`}>docs/guides/ci-integration.adoc</a>
+      · <a href={`${SITE.githubCanon}/blob/main/docs/interfaces/http-api/index.adoc`}>docs/interfaces/http-api/</a>.
+    </p>
 
     <h2>On the moxml model</h2>
     <p>
       canon runs on the moxml processing model: XML on the leptris engine via
       moxml (Nokogiri is loaded only for HTML support and the raw
       <code>CANON_XML_BACKEND=nokogiri</code> engine), JSON and YAML on
-      yeptris. The diff report says which — DOM and semantic differences,
+      yeptris, and TOML on teptris. The diff report says which — DOM and semantic differences,
       normative versus informative versus formatting-only — in a readable
       tree or line view.
     </p>
@@ -381,47 +499,53 @@ canon merge --base base.yml --ours a.yml --theirs t.yml --conflict-style markers
     </p>
     <ul>
       <li>
-        <strong>canon</strong> (Ruby) — <a href={SITE.rubygemsCanon}>gem</a> ·
+        <strong>canon</strong> (Ruby, v{VERSIONS.canon}) — <a href={SITE.rubygemsCanon}>gem</a> ·
         <a href={SITE.githubCanon}>source</a>. <code>gem install canon</code>.
-        Full surface: canonical forms, DOM and semantic comparison, patches,
-        structural merge, streaming digests and canonical output, tree digest,
-        the <code>Canon::Native</code> Rust engine, CLI and RSpec matchers;
-        CBOR and RDFC-1.0 in review (PRs #474, #475).
+        Full surface: canonical forms (including TOML, multi-document streams, JSON-LD and the
+        binary CBOR and RDFC-1.0 lanes), DOM and semantic comparison with match-option depth
+        rules, patches (RFC 6902/7396/5261 and TOML), structural merge for JSON, YAML, XML and
+        HTML, e-invoicing profiles, document packages, XMLDSig/JWS/JWK helpers, agent payloads,
+        the redline report, change explanations, hazard limits, streaming digests and canonical
+        output, tree digest, the <code>Canon::Native</code> Rust engine, CLI 2.0, the CI/service
+        surfaces and RSpec matchers.
       </li>
       <li>
-        <strong>canon-rs</strong> (Rust) — <a href={SITE.cratesCanon}>crate</a> ·
-        <a href={SITE.githubCanonRs}>source</a>. The Rust implementation:
-        XML on C14N 1.1, RFC 8785 JCS, YAML on Psych-byte forms, HTML on the
-        WHATWG engine parse; equivalence and structured differences under the
-        gem's profiles; exclusive and subset C14N, patches, structural merge,
-        streaming digests and canonical writers, semantic tree diff,
-        deterministic CBOR (0.1.10) and RDFC-1.0 (0.1.11). A
-        <code>vendored</code> feature compiles both engines from their bundled
-        sources, and a <code>wasm</code> feature exposes the contract as a
-        WebAssembly module.
+        <strong>canon-rs</strong> (Rust, v{VERSIONS.canonRs}) — <a href={SITE.cratesCanon}>crate</a> ·
+        <a href={SITE.githubCanonRs}>source</a>. The Rust implementation: XML on C14N 1.1, RFC
+        8785 JCS, YAML, HTML; equivalence and structured differences under the gem's profiles;
+        exclusive and subset C14N, patches, structural merge for JSON/YAML and (0.1.12) XML/HTML
+        with <code>identity_attribute</code>; TOML on teptris (<code>Format::Toml</code>),
+        multi-document streams, JSON-LD, streaming digests and canonical writers, semantic tree
+        diff, deterministic CBOR (0.1.10), RDFC-1.0 (0.1.11) and agent-payload helpers (0.1.12).
+        A <code>vendored</code> feature compiles the engines from bundled sources; the
+        <code>wasm</code> feature exposes the contract (including <code>diff_options</code> /
+        <code>equivalent_options</code> match options); <code>canon-wasi</code> is a
+        wasm32-wasip1 command; and <code>canon-c</code> is the stable C ABI.
       </li>
       <li>
-        <strong>moxml-canon</strong> (Python) — <a href={SITE.pypiCanon}>PyPI</a> ·
-        <a href={SITE.githubCanonPy}>source</a>. PyO3 bindings over canon-rs with
-        the engines compiled into the wheels: canonical forms, digests, JCS,
-        <code>equivalent</code>, <code>diff</code>, patches, merge, streaming
-        digest and canonical output, and semantic tree diff; CBOR and RDFC-1.0
-        wrappers are planned.
+        <strong>moxml-canon</strong> (Python, v{VERSIONS.canonPy}) — <a href={SITE.pypiCanon}>PyPI</a> ·
+        <a href={SITE.githubCanonPy}>source</a>. PyO3 bindings over canon-rs with the engines
+        compiled into the wheels: canonical forms, digests, JCS, <code>equivalent</code>,
+        <code>diff</code> with per-dimension match options and custom
+        <code>ProfileDefinition</code>s, patches, merge, streaming digest and canonical output,
+        semantic tree diff, and the CBOR and RDFC-1.0 wrappers; a parity-surface contract test
+        asserts the shipped surface against the cross-runtime manifest. Exclusive/subset C14N
+        are not bound yet.
       </li>
       <li>
-        <strong>canon-ts</strong> (TypeScript) — <a href={SITE.githubCanonTs}>source</a>.
-        A typed binding over the canon-rs WebAssembly bundle for Node and the
-        browser: canonical forms, comparison, semantic diff, patches, merge and
-        streaming. YAML is refused in the wasm bundle until the YAML engine has
-        a freestanding wasm build; CBOR and RDFC-1.0 wrappers are planned; npm
-        publish is pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>).
+        <strong>canon-ts</strong> (TypeScript, v{VERSIONS.canonTs}) — <a href={SITE.githubCanonTs}>source</a>.
+        A typed binding over the canon-rs WebAssembly bundle for Node and the browser: canonical
+        forms, comparison with profiles and per-dimension match options, semantic diff, CBOR and
+        RDFC-1.0 wrappers, patches, merge and streaming, with a parity-surface contract test.
+        YAML is refused in the wasm bundle until the YAML engine has a freestanding wasm build;
+        npm publish is pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>).
       </li>
       <li>
         <strong>canon-c</strong> (C ABI) — <a href={SITE.githubCanonRs}>source</a>.
-        Stable C ABI (<code>libcanon</code>, <code>CANON_ABI_VERSION 1</code>):
-        canonical form/bytes/digest, JCS, equivalence, diff, merge, patch
-        surfaces, CBOR and RDFC-1.0, with a header and per-platform archives on
-        canon-rs releases.
+        Stable C ABI (<code>libcanon</code>, <code>CANON_ABI_VERSION 1</code>): canonical
+        form/bytes/digest, JCS, equivalence, diff, merge (JSON/YAML/TOML/XML/HTML, plus
+        <code>canon_merge_options</code>), patch surfaces, TOML, multi-document streams, CBOR,
+        RDFC-1.0 and JSON-LD, with a header and per-platform archives on canon-rs releases.
       </li>
     </ul>
     <p>
@@ -431,7 +555,8 @@ canon merge --base base.yml --ours a.yml --theirs t.yml --conflict-style markers
 
     <h2>Release and source</h2>
     <ul>
-      <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a> (<span class="pill periwinkle">{VERSIONS.canonDate}</span>).</li>
+      <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a> (<span class="pill periwinkle">{VERSIONS.canonDate}</span>) · <a href={`${SITE.githubCanon}/releases/tag/v${VERSIONS.canon}`}>GitHub release</a>.</li>
+      <li>Runtimes this wave: canon-rs <strong>v{VERSIONS.canonRs}</strong> (GitHub release; crates.io publish pending), moxml-canon <strong>v{VERSIONS.canonPy}</strong> (PyPI publish pending), canon-ts <strong>v{VERSIONS.canonTs}</strong> (npm publish pending).</li>
       <li>Source, issues and the full documentation source: <a href={SITE.githubCanon}>moxml/canon</a> · <a href={`${SITE.githubCanon}/tree/main/docs`}>docs/</a> · <a href={SITE.githubCanonRefs}>reference docs (docs/_references)</a>.</li>
       <li><a href="/docs/ruby">Ruby runtime</a> — the moxml gem canon runs on.</li>
       <li><a href="/docs/formats">Formats</a> — the syntaxes canon compares.</li>

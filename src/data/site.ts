@@ -35,10 +35,11 @@ export const VERSIONS = {
   tsDate: '2026-12-31',
   py: '0.1.9',
   pyDate: '2026-12-31',
-  canon: '0.3.152',
+  canon: '0.3.156',
   canonDate: '2026-12-31',
-  canonRs: '0.1.11',
-  canonPy: '0.1.3',
+  canonRs: '0.1.12',
+  canonPy: '0.1.4',
+  canonTs: '0.1.0',
 } as const;
 
 export interface NavEntry {
@@ -157,49 +158,49 @@ export const DOCS_NAV: DocsEntry[] = [
     href: '/docs/canon',
     label: 'canon',
     blurb:
-      'Canonical forms, canonical digests, comparison, patches and merge — one contract across Ruby, Rust, Python, TypeScript and C.',
+      'Canonical forms, canonical digests, comparison, patches and merge for XML, HTML, JSON, YAML, TOML, CBOR, RDFC-1.0 and JSON-LD — one contract across Ruby, Rust, Python, TypeScript and C.',
     group: 'canon',
   },
   {
     href: '/docs/canon/canonical-forms',
     label: 'Canonical forms',
     blurb:
-      'The deterministic byte form per format: C14N 1.1, Exclusive C14N and subset, HTML, RFC 8785 JCS, YAML, deterministic CBOR and RDFC-1.0.',
+      'The deterministic byte form per format: C14N 1.1, Exclusive C14N and subset, HTML, RFC 8785 JCS, YAML, TOML 1.1, multi-document streams, deterministic CBOR, RDFC-1.0 and JSON-LD.',
     group: 'canon',
   },
   {
     href: '/docs/canon/compare-and-diff',
     label: 'Compare and diff',
     blurb:
-      'The DOM comparator and the semantic tree diff — two separate pipelines, profiles, match options and diff output modes.',
+      'The DOM comparator and the semantic tree diff — two separate pipelines — plus match-option depth rules, the redline HTML report, change explanations, e-invoicing profiles and hazard limits.',
     group: 'canon',
   },
   {
     href: '/docs/canon/patch-and-merge',
     label: 'Patch and merge',
     blurb:
-      'RFC 6902 JSON Patch, RFC 7396 merge patch, RFC 5261 XML patch and structural three-way merge with a git merge driver.',
+      'RFC 6902 JSON Patch, RFC 7396 merge patch, RFC 5261 XML patch, TOML patches and structural three-way merge for JSON, YAML, XML and HTML, with the git merge driver.',
     group: 'canon',
   },
   {
     href: '/docs/canon/digests-and-streaming',
     label: 'Digests and streaming',
     blurb:
-      'Canonical SHA-256 digests, streaming digests and canonical output, directory-tree digests and the canon digest CLI.',
+      'Canonical SHA-256 digests, streaming digests and canonical output, directory-tree and document-package digests, and the canon digest CLI.',
     group: 'canon',
   },
   {
     href: '/docs/canon/signing-and-verification',
     label: 'Signing and verification',
     blurb:
-      'Which canonicalization each signature standard demands, the preimage and pre-hash entry points, and the hazard limits.',
+      'Which canonicalization each signature standard demands, the XMLDSig/JWS/JWK toolkit, agent payloads, the preimage entry points and the hazard limits.',
     group: 'canon',
   },
   {
     href: '/docs/canon/runtimes',
     label: 'Canon runtimes',
     blurb:
-      'Runtime and API parity: the Ruby gem, Rust crate, Python package, TypeScript wasm bindings and C ABI — including the gaps.',
+      'Runtime and API parity: the Ruby gem, Rust crate, Python package, TypeScript bindings and C ABI — the parity matrix, including the gaps.',
     group: 'canon',
   },
 ];
