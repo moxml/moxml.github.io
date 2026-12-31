@@ -840,7 +840,7 @@ export const ROADMAP_PRIORITIES: { key: RoadmapTrack['priority']; label: string;
   {
     key: 'Programme',
     label: 'Programme',
-    blurb: 'The umbrella issue that tracks the whole SOTA 2027 roadmap.',
+    blurb: 'The umbrella issue that tracks the whole 2027 roadmap.',
   },
   {
     key: 'P0',
@@ -863,8 +863,8 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
   {
     id: 'programme',
     priority: 'Programme',
-    eyebrow: 'Umbrella · SOTA 2027',
-    title: 'SOTA 2027 roadmap: reach industry leadership',
+    eyebrow: 'Umbrella · 2027',
+    title: '2027 roadmap: reach industry leadership',
     status: 'In progress',
     summary:
       'Collects the 2026–2027 market shifts, moxml’s USP and prominence strategy, and links every track issue in one place.',
@@ -1031,11 +1031,11 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     id: 'website',
     priority: 'P2',
     eyebrow: 'Website · moxml.github.io',
-    title: 'Website IA for SOTA 2027',
+    title: 'Website IA for 2027',
     status: 'Shipped',
     summary:
       'Adds this roadmap page, sourced 2027 industry context, AI/agent and financial-documents use cases, and updated positioning on the why and trust pages.',
-    baseline: 'Delivered in the SOTA 2027 site update tracked by this issue.',
+    baseline: 'Delivered in the 2027 site update tracked by this issue.',
     issue: { repo: 'moxml.github.io', number: 56, href: `${SITE.githubSite}/issues/56` },
   },
 ];

@@ -2000,7 +2000,7 @@ pre code {
   color: var(--color-ink-faint);
 }
 
-/* ————— SOTA 2027 roadmap & industry context ————— */
+/* ————— 2027 roadmap & industry context ————— */
 .audience-grid-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
 }

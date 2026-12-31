@@ -91,7 +91,7 @@ describe('IA refactor pages', () => {
   });
 });
 
-describe('SOTA 2027 roadmap data', () => {
+describe('2027 roadmap data', () => {
   it('covers every tracked issue with valid status and unique ids', () => {
     const expected = [
       'moxml-ruby/issues/968',

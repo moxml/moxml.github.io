@@ -24,7 +24,6 @@ export const SITE = {
   pypi: 'https://pypi.org/project/moxml/',
   pypiCanon: 'https://pypi.org/project/moxml-canon/',
   githubCanonRefs: 'https://github.com/moxml/canon/tree/main/docs/_references',
-  canonSotaBoard: 'https://github.com/moxml/canon/blob/main/docs/_references/sota-board.adoc',
 } as const;
 
 export const VERSIONS = {
