@@ -167,6 +167,18 @@ export const REPORTS = {
       },
       "missing": 0,
       "schemas": 85
+    },
+    "dtd-validation": {
+      "title": "W3C XMLTS DTD validation corpus (valid/invalid documents)",
+      "version": "xmlts20130923",
+      "source_url": "https://www.w3.org/XML/Test/xmlts20130923.tar.gz",
+      "sha256": "9b61db9f5dbffa545f4b8d78422167083a8568c59bd1129f94138f936cf6fc1f",
+      "status": "wired",
+      "total": 238,
+      "categories": {
+        "invalid": 238
+      },
+      "missing": 0
     }
   },
   "implementations": {
@@ -607,28 +619,27 @@ export const REPORTS = {
           "metrics": {
             "total": 76,
             "scored": 76,
-            "passed": 20,
-            "failed": 56,
-            "pass_rate": 0.263158,
+            "passed": 24,
+            "failed": 52,
+            "pass_rate": 0.315789,
             "failure_buckets": {
-              "canonical form mismatch": 47,
-              "canonicalization error": 3,
+              "canonical form mismatch": 46,
               "subset evaluation error": 6
             },
             "breakdown": {
               "1-1-without-comments": {
                 "total": 28,
                 "scored": 28,
-                "passed": 3,
-                "failed": 25,
-                "pass_rate": 0.107143
+                "passed": 4,
+                "failed": 24,
+                "pass_rate": 0.142857
               },
               "full": {
                 "total": 18,
                 "scored": 18,
-                "passed": 9,
-                "failed": 9,
-                "pass_rate": 0.5
+                "passed": 13,
+                "failed": 5,
+                "pass_rate": 0.722222
               },
               "subset": {
                 "total": 58,
@@ -647,16 +658,16 @@ export const REPORTS = {
               "with-comments": {
                 "total": 7,
                 "scored": 7,
-                "passed": 3,
-                "failed": 4,
-                "pass_rate": 0.428571
+                "passed": 4,
+                "failed": 3,
+                "pass_rate": 0.571429
               },
               "without-comments": {
                 "total": 20,
                 "scored": 20,
-                "passed": 6,
-                "failed": 14,
-                "pass_rate": 0.3
+                "passed": 8,
+                "failed": 12,
+                "pass_rate": 0.4
               }
             },
             "scoring": {
@@ -664,7 +675,7 @@ export const REPORTS = {
               "notes": "each vector's canonical form is compared byte-for-byte with the expected output. Variant directories select the algorithm and comment handling; .xpath vectors compare an XPath-selected node-set subset and .ns vectors carry the Exclusive C14N InclusiveNamespaces prefix list."
             }
           },
-          "known_failure_count": 56
+          "known_failure_count": 52
         },
         "relaxng": {
           "metrics": {
@@ -708,6 +719,33 @@ export const REPORTS = {
             }
           },
           "known_failure_count": 17
+        },
+        "dtd-validation": {
+          "metrics": {
+            "total": 238,
+            "scored": 238,
+            "passed": 229,
+            "failed": 9,
+            "pass_rate": 0.962185,
+            "failure_buckets": {
+              "invalid accepted": 1,
+              "parse error": 8
+            },
+            "breakdown": {
+              "invalid": {
+                "total": 238,
+                "scored": 238,
+                "passed": 229,
+                "failed": 9,
+                "pass_rate": 0.962185
+              }
+            },
+            "scoring": {
+              "method": "DTD validation verdict (valid documents validate, invalid documents fail)",
+              "notes": "valid XMLTS documents must validate against their DOCTYPE; invalid documents are well-formed but must fail DTD validation. Legacy XML 1.0 editions and NAMESPACE=no tests are excluded by the manifest."
+            }
+          },
+          "known_failure_count": 9
         }
       }
     },
@@ -1306,7 +1344,7 @@ export const REPORTS = {
     },
     "c14n": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.25,
+        "moxml-ruby": 0.315789,
         "moxml-rs": 0.184211
       }
     },
@@ -1314,6 +1352,11 @@ export const REPORTS = {
       "pass_rate_floor": {
         "moxml-ruby": 0.761006,
         "moxml-rs": 0.754717
+      }
+    },
+    "dtd-validation": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.962185
       }
     }
   },
@@ -1947,9 +1990,9 @@ export const REPORTS = {
               "c14n": {
                 "total": 76,
                 "scored": 76,
-                "passed": 20,
-                "failed": 56,
-                "pass_rate": 0.263158
+                "passed": 24,
+                "failed": 52,
+                "pass_rate": 0.315789
               },
               "relaxng": {
                 "total": 159,
@@ -1957,6 +2000,13 @@ export const REPORTS = {
                 "passed": 142,
                 "failed": 17,
                 "pass_rate": 0.893082
+              },
+              "dtd-validation": {
+                "total": 238,
+                "scored": 238,
+                "passed": 229,
+                "failed": 9,
+                "pass_rate": 0.962185
               }
             }
           },
