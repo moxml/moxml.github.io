@@ -201,20 +201,24 @@ export const REPORTS = {
         "xmlts": {
           "metrics": {
             "total": 2585,
-            "scored": 2336,
-            "passed": 1931,
-            "failed": 405,
-            "skipped": 249,
-            "not_scored": 240,
+            "scored": 1904,
+            "passed": 1902,
+            "failed": 2,
+            "skipped": 681,
+            "not_scored": 238,
+            "not_applicable": 434,
             "missing": 9,
-            "pass_rate": 0.826627,
+            "pass_rate": 0.99895,
             "exclusions": {
-              "DTD validity not evaluated": 240,
+              "DTD validity not evaluated": 238,
+              "NAMESPACE=no (namespace-unaware test)": 14,
+              "external-entity not-wf (non-validating parser)": 92,
+              "external-subset not-wf (non-validating parser)": 15,
+              "legacy XML 1.0 edition (1-4)": 313,
               "missing file": 9
             },
             "failure_buckets": {
-              "not-wf accepted": 394,
-              "valid rejected": 11
+              "not-wf accepted": 2
             },
             "categories": {
               "valid": {
@@ -222,40 +226,52 @@ export const REPORTS = {
                 "accepted": 801,
                 "rejected": 11,
                 "missing": 0,
-                "scored": 812,
-                "passed": 801,
-                "failed": 11,
+                "scored": 800,
+                "passed": 800,
+                "failed": 0,
                 "not_scored": 0,
-                "skipped": 0,
+                "not_applicable": 12,
+                "skipped": 12,
+                "exclusions": {
+                  "NAMESPACE=no (namespace-unaware test)": 12
+                },
                 "expectation": "accepted",
-                "pass_rate": 0.986453
+                "pass_rate": 1.0
               },
               "not-wf": {
                 "total": 1498,
                 "accepted": 394,
                 "rejected": 1097,
                 "missing": 7,
-                "scored": 1491,
-                "passed": 1097,
-                "failed": 394,
+                "scored": 1072,
+                "passed": 1070,
+                "failed": 2,
                 "not_scored": 0,
-                "skipped": 7,
+                "not_applicable": 419,
+                "skipped": 426,
                 "exclusions": {
+                  "external-entity not-wf (non-validating parser)": 92,
+                  "external-subset not-wf (non-validating parser)": 15,
+                  "legacy XML 1.0 edition (1-4)": 312,
                   "missing file": 7
                 },
                 "expectation": "rejected",
-                "pass_rate": 0.735748
+                "pass_rate": 0.998134
               },
               "error": {
                 "total": 33,
                 "accepted": 33,
                 "rejected": 0,
                 "missing": 0,
-                "scored": 33,
-                "passed": 33,
+                "scored": 32,
+                "passed": 32,
                 "failed": 0,
                 "not_scored": 0,
-                "skipped": 0,
+                "not_applicable": 1,
+                "skipped": 1,
+                "exclusions": {
+                  "legacy XML 1.0 edition (1-4)": 1
+                },
                 "expectation": "accepted",
                 "pass_rate": 1.0
               },
@@ -267,10 +283,12 @@ export const REPORTS = {
                 "scored": 0,
                 "passed": 0,
                 "failed": 0,
-                "not_scored": 240,
+                "not_scored": 238,
+                "not_applicable": 2,
                 "skipped": 242,
                 "exclusions": {
-                  "DTD validity not evaluated": 240,
+                  "DTD validity not evaluated": 238,
+                  "NAMESPACE=no (namespace-unaware test)": 2,
                   "missing file": 2
                 },
                 "dtd_validity": "not_evaluated",
@@ -287,10 +305,15 @@ export const REPORTS = {
                 "error": "accepted",
                 "not-wf": "rejected",
                 "invalid": "not scored (WF only; DTD validity not evaluated)"
+              },
+              "applicability": {
+                "edition": "XML 1.0 5th edition / XML 1.1 (EDITION without 5 excluded as legacy)",
+                "namespace": "namespace-aware runtime (NAMESPACE=no excluded)",
+                "external_entities": "non-validating parser does not read external entities (external-entity not-wf excluded)"
               }
             }
           },
-          "known_failure_count": 405
+          "known_failure_count": 2
         },
         "html5lib-tree-construction": {
           "metrics": {
@@ -717,21 +740,26 @@ export const REPORTS = {
         "xmlts": {
           "metrics": {
             "total": 2585,
-            "scored": 2336,
-            "passed": 1385,
-            "failed": 951,
-            "skipped": 249,
-            "not_scored": 240,
+            "scored": 1904,
+            "passed": 1265,
+            "failed": 639,
+            "skipped": 681,
+            "not_scored": 238,
+            "not_applicable": 434,
             "missing": 9,
-            "pass_rate": 0.592894,
+            "pass_rate": 0.664391,
             "exclusions": {
-              "DTD validity not evaluated": 240,
+              "DTD validity not evaluated": 238,
+              "NAMESPACE=no (namespace-unaware test)": 14,
+              "external-entity not-wf (non-validating parser)": 92,
+              "external-subset not-wf (non-validating parser)": 15,
+              "legacy XML 1.0 edition (1-4)": 313,
               "missing file": 9
             },
             "failure_buckets": {
               "error rejected": 26,
-              "not-wf accepted": 705,
-              "valid rejected": 220
+              "not-wf accepted": 402,
+              "valid rejected": 211
             },
             "categories": {
               "valid": {
@@ -739,42 +767,54 @@ export const REPORTS = {
                 "accepted": 592,
                 "rejected": 220,
                 "missing": 0,
-                "scored": 812,
-                "passed": 592,
-                "failed": 220,
+                "scored": 800,
+                "passed": 589,
+                "failed": 211,
                 "not_scored": 0,
-                "skipped": 0,
+                "not_applicable": 12,
+                "skipped": 12,
+                "exclusions": {
+                  "NAMESPACE=no (namespace-unaware test)": 12
+                },
                 "expectation": "accepted",
-                "pass_rate": 0.729064
+                "pass_rate": 0.73625
               },
               "not-wf": {
                 "total": 1498,
                 "accepted": 705,
                 "rejected": 786,
                 "missing": 7,
-                "scored": 1491,
-                "passed": 786,
-                "failed": 705,
+                "scored": 1072,
+                "passed": 670,
+                "failed": 402,
                 "not_scored": 0,
-                "skipped": 7,
+                "not_applicable": 419,
+                "skipped": 426,
                 "exclusions": {
+                  "external-entity not-wf (non-validating parser)": 92,
+                  "external-subset not-wf (non-validating parser)": 15,
+                  "legacy XML 1.0 edition (1-4)": 312,
                   "missing file": 7
                 },
                 "expectation": "rejected",
-                "pass_rate": 0.527163
+                "pass_rate": 0.625
               },
               "error": {
                 "total": 33,
                 "accepted": 7,
                 "rejected": 26,
                 "missing": 0,
-                "scored": 33,
-                "passed": 7,
+                "scored": 32,
+                "passed": 6,
                 "failed": 26,
                 "not_scored": 0,
-                "skipped": 0,
+                "not_applicable": 1,
+                "skipped": 1,
+                "exclusions": {
+                  "legacy XML 1.0 edition (1-4)": 1
+                },
                 "expectation": "accepted",
-                "pass_rate": 0.212121
+                "pass_rate": 0.1875
               },
               "invalid": {
                 "total": 242,
@@ -784,10 +824,12 @@ export const REPORTS = {
                 "scored": 0,
                 "passed": 0,
                 "failed": 0,
-                "not_scored": 240,
+                "not_scored": 238,
+                "not_applicable": 2,
                 "skipped": 242,
                 "exclusions": {
-                  "DTD validity not evaluated": 240,
+                  "DTD validity not evaluated": 238,
+                  "NAMESPACE=no (namespace-unaware test)": 2,
                   "missing file": 2
                 },
                 "dtd_validity": "not_evaluated",
@@ -804,10 +846,15 @@ export const REPORTS = {
                 "error": "accepted",
                 "not-wf": "rejected",
                 "invalid": "not scored (WF only; DTD validity not evaluated)"
+              },
+              "applicability": {
+                "edition": "XML 1.0 5th edition / XML 1.1 (EDITION without 5 excluded as legacy)",
+                "namespace": "namespace-aware runtime (NAMESPACE=no excluded)",
+                "external_entities": "non-validating parser does not read external entities (external-entity not-wf excluded)"
               }
             }
           },
-          "known_failure_count": 951
+          "known_failure_count": 639
         },
         "html5lib-tree-construction": {
           "metrics": {
@@ -1207,8 +1254,8 @@ export const REPORTS = {
   "thresholds": {
     "xmlts": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.45976,
-        "moxml-rs": 0.592894
+        "moxml-ruby": 0.99895,
+        "moxml-rs": 0.664391
       }
     },
     "html5lib-tree-construction": {
@@ -1843,10 +1890,10 @@ export const REPORTS = {
             "suites": {
               "xmlts": {
                 "total": 2585,
-                "scored": 2336,
-                "passed": 1931,
-                "failed": 405,
-                "pass_rate": 0.826627
+                "scored": 1904,
+                "passed": 1902,
+                "failed": 2,
+                "pass_rate": 0.99895
               },
               "html5lib-tree-construction": {
                 "total": 1792,
@@ -1923,10 +1970,10 @@ export const REPORTS = {
             "suites": {
               "xmlts": {
                 "total": 2585,
-                "scored": 2336,
-                "passed": 1385,
-                "failed": 951,
-                "pass_rate": 0.592894
+                "scored": 1904,
+                "passed": 1265,
+                "failed": 639,
+                "pass_rate": 0.664391
               },
               "html5lib-tree-construction": {
                 "total": 1792,
