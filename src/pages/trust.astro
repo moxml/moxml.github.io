@@ -1,0 +1,143 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { REPORTS } from '~/data/reports';
+import { SITE, VERSIONS } from '~/data/site';
+
+interface Metrics {
+  passed: number;
+  scored: number;
+  failed: number;
+  unsupported?: number;
+  pass_rate: number;
+}
+interface ReportData {
+  generated_at: string;
+  implementations: Record<
+    string,
+    { version: string; suites: Record<string, { metrics: Metrics }> }
+  >;
+}
+const report = REPORTS as unknown as ReportData;
+const ruby = report.implementations['moxml-ruby'];
+const rs = report.implementations['moxml-rs'];
+const html5Ruby = ruby?.suites['html5lib-tree-construction']?.metrics;
+const html5Rs = rs?.suites['html5lib-tree-construction']?.metrics;
+const xsdRuby = ruby?.suites['xsd']?.metrics;
+const xsdRs = rs?.suites['xsd']?.metrics;
+const fmtRate = (m?: Metrics) => (m ? `${(m.pass_rate * 100).toFixed(2)}%` : '—');
+const fmtCount = (m?: Metrics) =>
+  m ? `${m.passed.toLocaleString('en-US')}/${m.scored.toLocaleString('en-US')}` : '—';
+const reportDate = report.generated_at.slice(0, 10);
+---
+
+<BaseLayout
+  title="Trust & evidence — moxml"
+  description="moxml trust and evidence: current runtime versions, conformance reports, benchmark scoreboards, security posture, SBOMs and advisory channels — with links to every reproducible artifact."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Trust &amp; evidence</p>
+      <h1 class="sec-title">Every claim has a <em>receipt</em></h1>
+      <p class="sec-lede">
+        moxml publishes its conformance results, performance measurements, security posture
+        and release artifacts so that choosing a parser is an evidence-based decision.
+      </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/reports">Conformance reports</a>
+        <a class="btn" href="/benchmarks">Benchmarks</a>
+        <a class="btn" href="/docs/capabilities">Capability matrix</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="01">Current releases</p>
+      <h2 class="sec-title">Versions across <em>every runtime</em></h2>
+      <div class="release-strip">
+        <div class="release-item"><span class="tag">Ruby gem</span><strong>v{VERSIONS.gem}</strong><span class="date">{VERSIONS.gemDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.rubygems}>RubyGems</a> · <a href={`${SITE.githubRuby}/releases`}>release notes</a></p></div>
+        <div class="release-item"><span class="tag">Rust crate</span><strong>v{VERSIONS.rs}</strong><span class="date">{VERSIONS.rsDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.crates}>crates.io</a> · <a href={`${SITE.githubRs}/releases`}>release notes</a></p></div>
+        <div class="release-item"><span class="tag">Python package</span><strong>v{VERSIONS.py}</strong><span class="date">{VERSIONS.pyDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.pypi}>PyPI</a> · <a href={`${SITE.githubPy}/releases`}>release notes</a></p></div>
+        <div class="release-item"><span class="tag">TypeScript package</span><strong>v{VERSIONS.ts}</strong><span class="date">{VERSIONS.tsDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.npm}>npm</a> · <a href={`${SITE.githubTs}/releases`}>release notes</a></p></div>
+      </div>
+      <p class="sec-lede" style="margin-top:1.4rem; margin-bottom:0">
+        Every release carries a CycloneDX SBOM (<code>sbom.cdx.json</code>) on its GitHub release; the moxml-rs release also
+        ships the pinned WebAssembly bundle. Full history: <a href="/changelog">changelog</a> and
+        <a href="/blog">blog</a>.
+      </p>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="02">Conformance evidence</p>
+      <h2 class="sec-title">Measured against <em>pinned official suites</em></h2>
+      <p class="sec-lede">
+        Reports are regenerated from pinned copies of external suites with source hashes,
+        failure buckets and pass-rate floors. Report snapshot: {reportDate}.
+      </p>
+      <div class="proof-grid">
+        <a class="proof-card" href="/reports">
+          <span class="kpi">{fmtRate(html5Ruby)}<small> ruby</small></span>
+          <h3>html5lib tree construction</h3>
+          <p>{fmtCount(html5Ruby)} tests — {html5Ruby?.failed ?? 0} failures, {html5Ruby?.unsupported ?? 0} unsupported. moxml-rs: {fmtRate(html5Rs)} ({fmtCount(html5Rs)}).</p>
+        </a>
+        <a class="proof-card" href="/reports">
+          <span class="kpi">{fmtRate(xsdRuby)}<small> ruby</small></span>
+          <h3>W3C XSD 1.0 suite</h3>
+          <p>{fmtCount(xsdRuby)} tests over schema and instance cases. moxml-rs: {fmtRate(xsdRs)} ({fmtCount(xsdRs)}).</p>
+        </a>
+        <a class="proof-card" href="/benchmarks">
+          <span class="kpi">parity<small> scoreboard</small></span>
+          <h3>Performance &amp; memory</h3>
+          <p>Cross-language benchmark board and structural parity scoreboard against Nokogiri, lxml, xmldom and quick-xml, with load gates and reproducibility commands.</p>
+        </a>
+        <a class="proof-card" href="/docs/capabilities">
+          <span class="kpi">215<small> rows</small></span>
+          <h3>Identity corpus</h3>
+          <p>Thirteen families certified across Ruby, Rust, Python and TypeScript — unsupported faces are recorded as capability gaps, never silent divergences.</p>
+        </a>
+      </div>
+      <p class="sec-lede" style="margin-top:1.6rem; margin-bottom:0">
+        Reports include their methodology, pinned versions and failure buckets:
+        <a href="/reports">open the full reports&nbsp;→</a> ·
+        <a href="/docs/conformance">conformance model&nbsp;→</a> ·
+        <a href={`${SITE.githubTestsuite}/tree/main/reports`}>source artifacts&nbsp;→</a>
+      </p>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">Security posture</p>
+      <h2 class="sec-title">Safe by <em>default</em></h2>
+      <ul class="check-list">
+        <li><strong>Untrusted-document profile</strong> — DOCTYPE is rejected by default, with entity-expansion and nesting-depth caps on the explicit opt-in path and external entities always refused.</li>
+        <li><strong>Strict parsing</strong> — strict-lane well-formedness validation with fast paths for common namespaced XML documents, and named errors that carry line/column/offset positions.</li>
+        <li><strong>Fuzzing and sanitizers</strong> — differential fuzz targets plus ASan/UBSan and TSan sanitizer gates in moxml-rs CI.</li>
+        <li><strong>Auditable releases</strong> — CycloneDX SBOMs attached to GitHub releases; pinned dependency versions and reproducible build metadata.</li>
+        <li><strong>Security reporting</strong> — use the repository security policy / GitHub private vulnerability reporting for each runtime: <a href={`${SITE.githubRuby}/security/policy`}>Ruby</a>, <a href={`${SITE.githubRs}/security/policy`}>Rust</a>, <a href={`${SITE.githubPy}/security/policy`}>Python</a>, <a href={`${SITE.githubTs}/security/policy`}>TypeScript</a>.</li>
+      </ul>
+      <div class="hub-aside">
+        <h3>Advisories</h3>
+        <p>
+          Published advisories are listed in the GitHub Security Advisories of each repository
+          (<a href={`${SITE.githubOrg}/moxml-ruby/security/advisories`}>moxml-ruby</a> and the sibling runtimes).
+          Report newly discovered issues privately through the repository’s security tab before public disclosure.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-sage">
+    <div class="wrap">
+      <p class="sec-label" data-num="04">Methodology</p>
+      <h2 class="sec-title">How we make <em>claims</em></h2>
+      <div class="card-grid">
+        <div class="card"><span class="card-tag">Conformance</span><h3>Pinned suites, published floors</h3><p>Every suite is pinned by version and hash; thresholds.json encodes per-runtime floors and regression gates; failure buckets are linked from the reports.</p></div>
+        <div class="card"><span class="card-tag">Performance</span><h3>CPU-time medians, guarded load</h3><p>Benchmarks use interleaved rounds, warmups discarded, GC between samples and a load gate; reproduction commands are in the repository.</p></div>
+        <div class="card"><span class="card-tag">Parity</span><h3>Identity gate, not vibes</h3><p>The shared identity corpus and certification gate compare the four runtimes row for row; gaps are explicit capability answers.</p></div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,33 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { COMPARISONS } from '~/data/ia';
+---
+
+<BaseLayout
+  title="Compare moxml — Nokogiri, lxml, xmldom, libxml2"
+  description="Honest comparisons of moxml with Nokogiri, lxml, @xmldom/xmldom and libxml2: where moxml is stronger, where established tools remain the better choice."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Comparisons</p>
+      <h1 class="sec-title">Choose with <em>evidence</em></h1>
+      <p class="sec-lede">
+        Mature parsers are mature for a reason. These pages set out where moxml is stronger and
+        where the established tools may still be the better fit for your workload.
+      </p>
+    </div>
+  </section>
+  <section class="sec">
+    <div class="wrap">
+      <div class="card-grid">
+        {COMPARISONS.map((comparison) => (
+          <a class="card" href={`/compare/${comparison.slug}`}>
+            <span class="card-tag">{comparison.eyebrow}</span>
+            <h3>{comparison.name} <span class="arrow">→</span></h3>
+            <p>{comparison.lede}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

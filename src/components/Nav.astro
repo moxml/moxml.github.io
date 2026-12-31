@@ -4,8 +4,9 @@ import ThemeToggle from './ThemeToggle.astro';
 import { NAV, SITE } from '~/data/site';
 
 const current = Astro.url.pathname;
+const EXACT = new Set(['/why', '/trust', '/capabilities', '/changelog']);
 const isActive = (href: string) =>
-  href === '/' ? current === '/' : current.startsWith(href);
+  EXACT.has(href) ? current === href : current === href || current.startsWith(`${href}/`);
 ---
 
 <header class="masthead">
@@ -28,7 +29,7 @@ const isActive = (href: string) =>
     <nav id="site-nav" aria-label="Main">
       {NAV.map((item) => ( <a
           href={item.href}
-          class={item.href === '/docs' || item.href === '/about' ? '' : 'nav-extra'}
+          class={item.extra ? 'nav-extra' : ''}
           aria-current={isActive(item.href) ? 'page' : undefined}
         >
           {item.label}

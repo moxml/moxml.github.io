@@ -1,0 +1,112 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { RUNTIMES } from '~/data/ia';
+
+export function getStaticPaths() {
+  return RUNTIMES.map((runtime) => ({
+    params: { slug: runtime.slug },
+    props: { runtime },
+  }));
+}
+
+const { runtime } = Astro.props;
+const others = RUNTIMES.filter((r) => r.slug !== runtime.slug);
+---
+
+<BaseLayout
+  title={`moxml for ${runtime.name} — runtime hub`}
+  description={`moxml ${runtime.name} runtime: ${runtime.lede}`}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/runtimes">Runtimes</a> <span>/</span> <span aria-current="page">{runtime.name}</span>
+      </nav>
+      <p class="sec-label">{runtime.eyebrow}</p>
+      <h1 class="sec-title">{runtime.title}</h1>
+      <p class="sec-lede">{runtime.lede}</p>
+      <div class="page-actions">
+        <a class="btn solid" href={runtime.docsHref}>Read the {runtime.name} guide</a>
+        <a class="btn" href={runtime.registryHref}>{runtime.registryLabel} · v{runtime.version}</a>
+        <a class="btn" href="/reports">Conformance reports</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="hub-grid">
+        <div>
+          <p class="sec-label" data-num="01">Install</p>
+          <h2 class="sec-title">Add moxml to <em>your project</em></h2>
+          <p class="sec-lede">
+            Current release: <strong>v{runtime.version}</strong>
+            <span class="pill periwinkle">{runtime.versionDate}</span>
+            — published on <a href={runtime.registryHref}>{runtime.registryLabel}</a>.
+            Full release history: <a href={runtime.releasesHref}>GitHub releases</a>.
+          </p>
+          <CodeBlock lang="bash" title="install" code={runtime.install} />
+          <p style="margin-top:1.2rem">
+            <a href={runtime.docsHref}>Full {runtime.name} documentation&nbsp;→</a>
+          </p>
+        </div>
+        <div>
+          <p class="sec-label" data-num="02">Quickstart</p>
+          <h2 class="sec-title">Parse, query, <em>serialize</em></h2>
+          <CodeBlock lang={runtime.quickstart.lang} title={runtime.quickstart.title} code={runtime.quickstart.code} />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">What ships</p>
+      <h2 class="sec-title">Built for <em>production</em></h2>
+      <ul class="check-list">
+        {runtime.highlights.map((item) => (<li>{item}</li>))}
+      </ul>
+      <div class="card-grid">
+        {runtime.features.map((feature) => (
+          <div class="card">
+            <span class="card-tag">{runtime.name}</span>
+            <h3>{feature.title}</h3>
+            <p>{feature.body}</p>
+          </div>
+        ))}
+      </div>
+      {runtime.compat && (
+        <div class="hub-aside">
+          <h3>{runtime.compat.title}</h3>
+          <p>{runtime.compat.body}</p>
+          {runtime.compat.href && (
+            <p><a href={runtime.compat.href}>Read the comparison&nbsp;→</a></p>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="04">Keep going</p>
+      <h2 class="sec-title">Docs, evidence and <em>other runtimes</em></h2>
+      <div class="card-grid">
+        {runtime.next.map((item) => (
+          <a class="card" href={item.href}>
+            <span class="card-tag">{runtime.name}</span>
+            <h3>{item.label} <span class="arrow">→</span></h3>
+          </a>
+        ))}
+        {others.map((other) => (
+          <a class="card" href={`/runtimes/${other.slug}`}>
+            <span class="card-tag">{other.eyebrow}</span>
+            <h3>{other.name} <span class="arrow">→</span></h3>
+            <p>{other.lede}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

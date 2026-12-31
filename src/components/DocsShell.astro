@@ -9,6 +9,16 @@ interface Props {
 
 const { title, lede, crumb } = Astro.props;
 const current = Astro.url.pathname;
+const groups: { name: string; entries: typeof DOCS_NAV }[] = [];
+for (const entry of DOCS_NAV) {
+  const name = entry.group ?? 'Guides';
+  let group = groups.find((g) => g.name === name);
+  if (!group) {
+    group = { name, entries: [] };
+    groups.push(group);
+  }
+  group.entries.push(entry);
+}
 ---
 
 <section class="page-head">
@@ -22,17 +32,25 @@ const current = Astro.url.pathname;
 
 <div class="docs-layout">
   <nav class="docs-nav" aria-label="Docs">
-    <p class="docs-nav-label">Guides</p>
-    <ul>
-      {DOCS_NAV.map((entry) => (
-        <li> <a href={entry.href} aria-current={current === entry.href ? 'page' : undefined}>
-            {entry.label}
-          </a>
-        </li>
-      ))}
-    </ul>
+    {groups.map((group) => (
+      <>
+        <p class="docs-nav-label">{group.name}</p>
+        <ul>
+          {group.entries.map((entry) => (
+            <li> <a href={entry.href} aria-current={current === entry.href ? 'page' : undefined}>
+                {entry.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
     <p class="docs-nav-label">Reference</p>
     <ul>
+      <li><a href="/trust">Trust &amp; evidence</a></li>
+      <li><a href="/reports">Conformance reports</a></li>
+      <li><a href="/benchmarks">Benchmarks</a></li>
+      <li><a href="/playground">Playground</a></li>
       <li><a href="/changelog">Changelog</a></li>
       <li><a href="/about">About the mark</a></li>
     </ul>

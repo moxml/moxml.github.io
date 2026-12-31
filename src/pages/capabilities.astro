@@ -1,0 +1,69 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { CAPABILITY_GROUPS } from '~/data/ia';
+---
+
+<BaseLayout
+  title="Capabilities & standards — moxml"
+  description="The moxml standards stack: XML/HTML parsing, XSD 1.1, DTD, RELAX NG and Schematron validation, XPath, XSLT, C14N, XML Signature/Encryption/XAdES, XML Catalogs, XInclude and YAML/JSON/TOML formats."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Capabilities &amp; standards</p>
+      <h1 class="sec-title">A full <em>XML stack</em>, one model</h1>
+      <p class="sec-lede">
+        moxml covers parsing, validation, querying, transformation, canonicalization, signing
+        and data formats — with the same model across every runtime and a published capability
+        matrix for the exact faces each binding exposes.
+      </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/capabilities">Full cross-runtime matrix</a>
+        <a class="btn" href="/reports">Conformance reports</a>
+        <a class="btn" href="/runtimes">Runtime hubs</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="matrix-groups">
+        {CAPABILITY_GROUPS.map((group) => (
+          <div class="matrix-card">
+            <span class="card-tag">{group.eyebrow}</span>
+            <h3>{group.title}</h3>
+            <ul>
+              {group.items.map((item) => (
+                <li>
+                  <strong>{item.name}</strong> — {item.detail}
+                  <span class="rt">{item.runtimes}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <div class="hub-aside" style="margin-top:2rem">
+        <h3>Availability varies by runtime</h3>
+        <p>
+          Not every binding exposes every face yet. The <a href="/docs/capabilities">cross-runtime
+          capability matrix</a> is the authoritative per-runtime list, and the shared
+          <a href="/docs/conformance">identity corpus</a> records unsupported faces as capability
+          gaps rather than silent failures. External suites and per-release scores live in the
+          <a href="/reports">conformance reports</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-sage">
+    <div class="wrap">
+      <p class="sec-label">Standing on evidence</p>
+      <h2 class="sec-title">Verify every <em>capability claim</em></h2>
+      <div class="card-grid">
+        <a class="card" href="/reports"><span class="card-tag">External suites</span><h3>Conformance reports <span class="arrow">→</span></h3><p>Pinned W3C XMLTS, html5lib, W3C XSD 1.0, DTD, RELAX NG, C14N and format results per release.</p></a>
+        <a class="card" href="/docs/capabilities"><span class="card-tag">Per runtime</span><h3>Capability matrix <span class="arrow">→</span></h3><p>Exactly which API answers each face in moxml-rs, moxml-py, moxml-ruby and moxml-ts.</p></a>
+        <a class="card" href="/benchmarks"><span class="card-tag">Speed</span><h3>Benchmarks <span class="arrow">→</span></h3><p>Cross-language board and structural parity scoreboard against raw engines.</p></a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
