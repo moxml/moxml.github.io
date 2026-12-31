@@ -17,6 +17,11 @@ import { USE_CASES } from '~/data/ia';
         XML/HTML/YAML/JSON/TOML in one stack, giving agents deterministic XML tools, or
         validating regulated financial documents.
       </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/getting-started">Get started</a>
+        <a class="btn" href="/docs/canon">canon docs</a>
+        <a class="btn" href="/docs/canon#where-canon-fits">Where canon fits</a>
+      </div>
     </div>
   </section>
   <section class="sec">
@@ -29,6 +34,55 @@ import { USE_CASES } from '~/data/ia';
             <p>{useCase.lede}</p>
           </a>
         ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle" id="canon">
+    <div class="wrap">
+      <p class="sec-label">canon · the engine layer</p>
+      <h2 class="sec-title">Canonical forms, digests, comparison, <em>patch &amp; merge</em></h2>
+      <p class="sec-lede">
+        canon sits above the moxml model: one contract for canonical bytes, digests, semantic
+        diff, standard patches and structural merge across Ruby, Rust, Python, TypeScript and C.
+        The use-case entries above link into the canon guides that cover each workload.
+      </p>
+      <div class="card-grid">
+        <a class="card" href="/docs/canon/canonical-forms">
+          <span class="card-tag">Reference</span>
+          <h3>Canonical forms <span class="arrow">→</span></h3>
+          <p>C14N 1.1, Exclusive C14N and subset, HTML, RFC 8785 JCS, YAML, deterministic CBOR and RDFC-1.0 — per runtime.</p>
+        </a>
+        <a class="card" href="/docs/canon/compare-and-diff">
+          <span class="card-tag">Reference</span>
+          <h3>Compare and diff <span class="arrow">→</span></h3>
+          <p>The DOM comparator and the semantic tree diff — two separate pipelines, profiles, match options and output modes.</p>
+        </a>
+        <a class="card" href="/docs/canon/patch-and-merge">
+          <span class="card-tag">Reference</span>
+          <h3>Patch and merge <span class="arrow">→</span></h3>
+          <p>RFC 6902, RFC 7396 and RFC 5261 patches, structural three-way merge, the canon merge CLI and the git merge driver.</p>
+        </a>
+        <a class="card" href="/docs/canon/digests-and-streaming">
+          <span class="card-tag">Reference</span>
+          <h3>Digests and streaming <span class="arrow">→</span></h3>
+          <p>Canonical SHA-256 digests, streaming digest and canonical output, directory-tree digests and bounded memory.</p>
+        </a>
+        <a class="card" href="/docs/canon/signing-and-verification">
+          <span class="card-tag">Reference</span>
+          <h3>Signing and verification <span class="arrow">→</span></h3>
+          <p>Which canonicalization each signature standard demands, the preimage and pre-hash entry points, and the hazard limits.</p>
+        </a>
+        <a class="card" href="/docs/canon/runtimes">
+          <span class="card-tag">Runtimes</span>
+          <h3>Canon runtimes <span class="arrow">→</span></h3>
+          <p>Ruby, Rust, Python, TypeScript wasm and the C ABI — the parity matrix, including what is not wrapped yet.</p>
+        </a>
+      </div>
+      <div class="rel-list">
+        <a href="/docs/canon">canon guide →</a>
+        <a href="/docs/canon#where-canon-fits">Where canon fits →</a>
+        <a href="/roadmap">SOTA 2027 roadmap →</a>
       </div>
     </div>
   </section>

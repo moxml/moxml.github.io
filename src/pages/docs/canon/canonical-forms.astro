@@ -1,0 +1,268 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE } from '~/data/site';
+---
+
+<BaseLayout
+  title="Canonical forms — canon docs"
+  description="canon's canonical form per format: XML C14N 1.1, Exclusive C14N and subset, HTML whitespace law, RFC 8785 JCS, key-sorted YAML, RFC 8949 §4.2.1 deterministic CBOR and RDFC-1.0 canonical N-Quads — with per-runtime availability."
+>
+  <DocsShell
+    crumb="canon / Canonical forms"
+    title="Canonical forms — one deterministic byte form per format"
+    lede="The canonical form is the byte form under which canon's comparison pipeline deems two documents equivalent. The canonical digest is the OpenSSL hash of that form: equivalent documents hash identically, distinct documents hash distinctly."
+  >
+    <h2>The canonical forms</h2>
+    <p>
+      Every format has one specified canonical form. The comparison profiles, the digest
+      lane and the patch generator all rest on it — a canonical-form change moves a digest
+      and fails the stability suite, so it is never silent.
+    </p>
+    <table>
+      <thead><tr><th>Format</th><th>Canonical form</th><th>Rules</th><th>Availability</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>XML</strong></td>
+          <td>W3C C14N 1.1 (default), Exclusive C14N (REC xml-exc-c14n), C14N subset</td>
+          <td>W3C namespace and attribute ordering, UTF-8 normalization, <code>xml:base</code>/<code>xml:lang</code>/<code>xml:space</code>/<code>xml:id</code> handling; libxml2-parity blank-run whitespace rule (respects <code>xml:space</code>).</td>
+          <td>Ruby, Rust, Python, TypeScript, C ABI (inclusive C14N 1.1); Exclusive and subset on Ruby and Rust.</td>
+        </tr>
+        <tr>
+          <td><strong>HTML</strong></td>
+          <td>Whitespace-law form with sorted attributes</td>
+          <td>WHATWG fragment parse; whitespace-sensitive <code>pre</code>/<code>code</code>/<code>textarea</code>/<code>script</code>/<code>style</code> preserved; other text normalized; block spacing rules; attributes sorted.</td>
+          <td>Ruby, Rust, Python, TypeScript, C ABI.</td>
+        </tr>
+        <tr>
+          <td><strong>JSON</strong></td>
+          <td>RFC 8785 JCS</td>
+          <td>Object keys sorted by UTF-16 code units; ECMAScript <code>Number::toString</code>; strict I-JSON (duplicate keys, lone surrogates, non-finite numbers and integers beyond 2<sup>53</sup> refused); <code>-0.0</code> serializes as <code>0</code>.</td>
+          <td>Ruby, Rust, Python, TypeScript, C ABI.</td>
+        </tr>
+        <tr>
+          <td><strong>YAML</strong></td>
+          <td>Key-sorted canonical YAML</td>
+          <td>Every mapping's keys sort recursively under the total order <code>[key.class.name, key.to_s]</code>; Psych-byte-compatible dump; fixed point.</td>
+          <td>Ruby, Rust, Python, C ABI; TypeScript/wasm refuses YAML (no freestanding YAML wasm build yet).</td>
+        </tr>
+        <tr>
+          <td><strong>CBOR</strong></td>
+          <td>RFC 8949 §4.2.1 core deterministic encoding</td>
+          <td>Shortest argument encoding, definite lengths only, map keys sorted bytewise on their deterministic encodings, shortest float, canonical NaN <code>0xf9 7e00</code>; tags preserved; hazard limits <code>MAX_DEPTH</code> 128, <code>MAX_NODES</code> 1,000,000.</td>
+          <td>Rust 0.1.10, wasm, C ABI; Ruby in review (PR #474).</td>
+        </tr>
+        <tr>
+          <td><strong>RDF</strong></td>
+          <td>RDFC-1.0 — canonical N-Quads</td>
+          <td>Strict RDF 1.1 N-Quads parse; canonical issuer, first-degree hashes, N-degree refinement; canonical N-Quads serializer (sorted statements, Appendix A escaping, <code>xsd:string</code> omitted); hazard limits <code>MAX_QUADS</code> 1,000,000, depth 512, work-budget poison-graph guard.</td>
+          <td>Rust 0.1.11, wasm, C ABI; Ruby in review (PR #475).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>XML — C14N 1.1, Exclusive C14N and subset</h2>
+    <p>
+      <strong>Inclusive C14N 1.1</strong> (<code>Canon::Xml::C14n.canonicalize</code>) is the
+      comparison-and-digest canonical form. The default lane is libleptris' native C14N 1.1
+      (~23× the Ruby processor); <code>CANON_C14N_BACKEND=ruby</code> forces the Ruby
+      processor, which also serves <code>with_comments: true</code> and every subset request.
+      Both lanes apply the libxml2-parity blank-run rule for whitespace-only text nodes:
+      <code>xml:space="preserve"</code> suspends the blank-run drop for the element and its
+      descendants, <code>xml:space="default"</code> restores the heuristic, and any other value
+      inherits. Relative namespace URIs raise <code>Canon::Error</code> on both lanes. An
+      explicit <code>xmlns=""</code> declaration renders only as the REC §2.3 undeclaration,
+      following the XPath data model.
+    </p>
+    <p>
+      <strong>Subset canonicalization</strong>
+      (<code>Canon::Xml::C14n.canonicalize_subset(xml, xpath, with_comments:)</code>) evaluates
+      the focused XPath engine, marks the node-set and processes it with the C14N 1.1
+      processing model: an omitted element's <code>xml:lang</code>/<code>xml:space</code> are
+      inherited into orphan output elements with the <code>xml:base</code> fixup, and
+      in-node-set attributes or namespace nodes of omitted elements render bare.
+    </p>
+    <p>
+      <strong>Exclusive C14N</strong>
+      (<code>Canon::Xml::ExclusiveC14n.canonicalize(xml, with_comments:,
+      inclusive_ns_prefixes:, xpath:)</code>) is the XMLDSig workhorse (REC xml-exc-c14n 1.0).
+      A namespace node renders only when it is visibly utilized by an element in the node-set
+      or named in the InclusiveNamespaces PrefixList (<code>#default</code> included), and not
+      already rendered by an ancestor. The Ruby reference processor passes the W3C Exc-C14N
+      suite byte-identically (21 cases against libxml2's expected bytes). canon-rs ports the
+      same lanes as <code>canonicalize_exclusive</code> /
+      <code>canonicalize_exclusive_with</code> and <code>canonicalize_subset</code>.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/xml-canonical-form.adoc`}>docs/_references/xml-canonical-form.adoc</a>.
+    </p>
+
+    <h2>HTML — the whitespace law</h2>
+    <p>
+      The HTML canonical form parses through the engine HTML adapter (WHATWG fragment
+      parsing; whitespace text nodes survive the parse — significance is the comparison
+      profile's decision), canonicalizes the tree and serializes it. Whitespace-sensitive
+      elements — <code>pre</code>, <code>code</code>, <code>textarea</code>,
+      <code>script</code>, <code>style</code> — ride verbatim. Other text normalizes:
+      whitespace-only text between or inside block elements collapses to one space,
+      whitespace-only text elsewhere is removed, and runs inside content collapse to a single
+      space with body-boundary stripping. Attributes sort in the canonical order, and two
+      post-serialize rules normalize block spacing. The form is a fixed point.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/html-canonical-form.adoc`}>docs/_references/html-canonical-form.adoc</a>.
+    </p>
+
+    <h2>JSON — RFC 8785 JCS</h2>
+    <p>
+      <code>Canon::Json::JCS</code> implements the I-JSON Canonicalization Scheme: strings use
+      the JSON.stringify escaping set (DEL is not escaped); numbers use ECMAScript
+      <code>Number::toString</code> — the shortest round-tripping decimal, fixed notation
+      inside [1e-6, 1e21), exponential outside; object keys sort by UTF-16 code units, not
+      code points (a surrogate-pair key sorts before a BMP key before <code>"a"</code>);
+      containers carry no whitespace. Input must be I-JSON — duplicate object keys, lone
+      surrogates, non-finite numbers and integers outside the 2<sup>53</sup> range are
+      refused.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/jcs-rfc8785.adoc`}>docs/_references/jcs-rfc8785.adoc</a>.
+    </p>
+
+    <h2>YAML — canonical key sort</h2>
+    <p>
+      The YAML canonical form validates through the engine-resolved validator, parses to the
+      object graph, sorts every mapping's keys recursively and dumps through the
+      engine's emitter. Keys sort under the total order over
+      <code>[key.class.name, key.to_s]</code>: homogeneous string keys sort as strings;
+      heterogeneous keys order by class name, then string form, so the sort is deterministic
+      and total. Two documents differing only in mapping key order produce identical
+      canonical bytes.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/yaml-canonical-form.adoc`}>docs/_references/yaml-canonical-form.adoc</a>.
+    </p>
+
+    <h2>CBOR — RFC 8949 §4.2.1 core deterministic encoding</h2>
+    <p>
+      CBOR is binary and lives outside the string-based <code>Format</code> surface: a
+      dedicated module and byte-slice entry points. The deterministic encoder applies
+      preferred serialization (shortest argument encoding for integers, lengths and tags),
+      definite lengths only (indefinite input is normalized by
+      <code>canonical_form</code> and refused by <code>parse_strict</code>), map keys sorted
+      bytewise-lexicographically on their deterministic encodings, the shortest float that
+      preserves the value bit-for-bit (half-precision <code>±0.0</code> distinct, infinities
+      as half), canonical NaN <code>0xf9 7e00</code>, and reserved simple values refused.
+      Hazard limits raise <code>SizeLimitExceededError</code> with
+      <code>limit_type: :cbor_depth</code> / <code>:cbor_nodes</code>.
+    </p>
+    <p>
+      API: <code>canon_rs::cbor::&#123;canonical_form, canonical_digest, equivalent, diff, parse, parse_strict, encode_deterministic&#125;</code> and root exports
+      <code>cbor_canonical_form</code> / <code>cbor_canonical_digest</code> /
+      <code>cbor_equivalent</code> / <code>cbor_diff</code>; wasm face and C ABI
+      (<code>canon_cbor_*</code>). Ruby <code>Canon::Cbor</code> is in review (PR #474):
+      <code>Canon::Cbor.canonical_form</code>, <code>canonical_digest</code>,
+      <code>equivalent?</code>, <code>diff</code>, <code>parse</code>,
+      <code>parse_strict</code>, <code>encode_deterministic</code> and the RFC 8949 §8
+      diagnostic notation.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanon}/pull/474`}>docs/_references/cbor-canonical-form.adoc (PR #474)</a>.
+    </p>
+
+    <h2>RDF — RDFC-1.0 canonical N-Quads</h2>
+    <p>
+      RDFC-1.0 (W3C Recommendation, formerly URDNA2015) canonicalizes an RDF dataset by
+      deterministically relabeling blank nodes: canonical issuer, first-degree hashes with
+      <code>_:a</code>/<code>_:z</code> placeholders, unique-first issuance, and N-degree hash
+      refinement with permutation search. The output is canonical N-Quads — one statement per
+      line, Appendix A escaping, <code>xsd:string</code> omitted, statements sorted in code
+      point order. Literal lexical forms, IRIs and language tags are preserved exactly.
+      Hazard limits: <code>MAX_QUADS</code> 1,000,000, recursion depth 512, and a Hash
+      N-Degree Quads work budget (default: the cube of the non-unique blank-node count) that
+      refuses poisoned graphs such as the W3C suite's <code>test074</code> poison clique.
+    </p>
+    <p>
+      API: <code>canon_rs::rdfc::&#123;canonicalize, canonical_digest, equivalent, diff, canonicalize_with_identifiers&#125;</code> and root exports <code>rdfc_canonicalize</code> /
+      <code>rdfc_canonical_digest</code> / <code>rdfc_equivalent</code> /
+      <code>rdfc_diff</code>; wasm face and C ABI (<code>canon_rdfc_*</code>). The W3C
+      <code>rdf-canon</code> suite is vendored (63 SHA-256 eval vectors byte-for-byte, the
+      poison-clique refusal and the 20 issued-identifiers-map tests). Ruby
+      <code>Canon::Rdfc</code> is in review (PR #475): <code>Canon::Rdfc.canonicalize</code>,
+      <code>canonicalize_with_identifiers</code>, <code>canonical_digest</code>,
+      <code>equivalent?</code>, <code>diff</code>.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanon}/pull/475`}>docs/_references/rdfc-10.adoc (PR #475)</a>.
+    </p>
+
+    <h2>Ruby API</h2>
+    <CodeBlock lang="ruby" title="canonical-forms.rb" code={`require "canon"
+require "canon/xml/c14n"
+
+# XML — inclusive C14N 1.1, Exclusive C14N, C14N subset
+Canon::Xml::C14n.canonicalize('<r b="2" a="1"/>')
+Canon::Xml::ExclusiveC14n.canonicalize(xml, inclusive_ns_prefixes: ["#default"])
+Canon::Xml::C14n.canonicalize_subset(xml, "//b")
+
+# HTML, JSON and YAML canonical forms
+Canon.format("<p>hi</p>", :html)
+Canon.format('{ "b": 2, "a": 1 }', :json)     # RFC 8785 JCS
+Canon.format("z: 3\\na: 1\\n", :yaml)          # key-sorted
+
+# RFC 8785 alone
+Canon::Json::JCS.canonicalize('{ "b": 2, "a": 1 }')
+
+# Deterministic CBOR and RDFC-1.0 (Ruby in review: PR #474, PR #475)
+Canon::Cbor.canonical_form(cbor_bytes)        # RFC 8949 §4.2.1
+Canon::Rdfc.canonicalize(nquads)              # RDFC-1.0 canonical N-Quads`} />
+
+    <h2>Other runtimes</h2>
+    <ul>
+      <li>
+        <strong>canon-rs</strong>: <code>canonical_form(Format::Xml, content)</code>,
+        <code>canonical_form_with(…, &amp;CanonicalizeOptions::with_comments())</code>,
+        <code>canonicalize_exclusive</code> / <code>canonicalize_exclusive_with</code>,
+        <code>canonicalize_subset</code>, <code>jcs_canonicalize</code>,
+        <code>cbor::canonical_form</code>, <code>rdfc::canonicalize</code>;
+        <code>ruby_canonical_form</code> / <code>ruby_canonical_digest</code> expose exact
+        <code>Canon.format</code> / <code>Canon.digest</code> parity.
+      </li>
+      <li>
+        <strong>Python</strong>: <code>canon.canonical_form("xml"|"html"|"json"|"yaml",
+        content, with_comments=False)</code>, <code>canonical_bytes</code>,
+        <code>canonical_digest</code>, <code>jcs_canonicalize</code>.
+      </li>
+      <li>
+        <strong>TypeScript</strong>: <code>canonicalForm(format, content, &#123; withComments &#125;)</code>,
+        <code>canonicalBytes</code>, <code>canonicalDigest</code>,
+        <code>jcsCanonicalize</code>. YAML is refused in the wasm bundle.
+      </li>
+      <li>
+        <strong>C ABI</strong>: <code>canon_canonical_form</code>,
+        <code>canon_canonical_bytes</code>, <code>canon_canonical_digest</code>,
+        <code>canon_jcs_canonicalize</code>, plus the CBOR and RDFC entry points.
+      </li>
+    </ul>
+
+    <h2>Streaming and the canonical form</h2>
+    <p>
+      <code>Canon::Digest.digest_io</code> and <code>Canon.canonicalize_io</code> stream the
+      canonical form: XML through a SAX-fed <code>:c14n10_stream</code> writer (inclusive
+      C14N 1.0), JSON one container at a time (RFC 8785 JCS), YAML a top-level sequence item
+      by item. The streaming XML profile is the inclusive whole-document form — C14N 1.1's
+      subset-only rules do not apply — and its divergences from the in-memory lane are
+      ledgered per lane in the parity specs. HTML has no streaming lane and falls back to the
+      in-memory form.
+    </p>
+    <p>
+      <a href="/docs/canon/digests-and-streaming">Digests and streaming&nbsp;→</a>
+    </p>
+
+    <h2>Reference</h2>
+    <ul>
+      <li><a href={SITE.githubCanonRefs}>docs/_references/</a> — canonical-form specifications reviewed against the implementation (XML, HTML, YAML, JCS, digests).</li>
+      <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/compare-and-diff">Compare and diff</a> · <a href="/docs/canon/signing-and-verification">Signing and verification</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

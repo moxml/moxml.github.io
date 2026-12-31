@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { DOCS_NAV, NAV, SITE, VERSIONS } from '../src/data/site';
+import { DOCS_GROUP_HEADINGS, DOCS_NAV, NAV, SITE, VERSIONS } from '../src/data/site';
 import { INDUSTRY_CONTEXT, ROADMAP_TRACKS, USE_CASES } from '../src/data/ia';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -155,6 +155,60 @@ describe('SOTA 2027 roadmap data', () => {
           `${useCase.slug} proof href ${proof.href} should be internal or https`,
         ).toBe(true);
       }
+    }
+  });
+});
+
+describe('docs groups and canon pages', () => {
+  const pageExists = (href: string) => {
+    const rel = href === '/' ? 'index' : href.replace(/^\//, '');
+    return [`${rel}.astro`, `${rel}/index.astro`].some((candidate) =>
+      existsSync(join(root, 'src/pages', candidate)),
+    );
+  };
+
+  it('canon versions are semver', () => {
+    expect(VERSIONS.canonRs).toMatch(/^\d+(\.\d+){2,3}$/);
+    expect(VERSIONS.canonPy).toMatch(/^\d+(\.\d+){2,3}$/);
+  });
+
+  it('every docs entry declares a known product group', () => {
+    for (const entry of DOCS_NAV) {
+      expect(['moxml', 'canon'], `${entry.href} should have a group`).toContain(entry.group);
+      expect(DOCS_GROUP_HEADINGS[entry.group].length).toBeGreaterThan(10);
+    }
+    expect(DOCS_NAV.some((entry) => entry.group === 'moxml')).toBe(true);
+    expect(DOCS_NAV.some((entry) => entry.group === 'canon')).toBe(true);
+  });
+
+  it('the canon guide and its subpages are in the docs nav', () => {
+    for (const href of [
+      '/docs/canon',
+      '/docs/canon/canonical-forms',
+      '/docs/canon/compare-and-diff',
+      '/docs/canon/patch-and-merge',
+      '/docs/canon/digests-and-streaming',
+      '/docs/canon/signing-and-verification',
+      '/docs/canon/runtimes',
+    ]) {
+      const entry = DOCS_NAV.find((item) => item.href === href);
+      expect(entry, `${href} should be in DOCS_NAV`).toBeDefined();
+      expect(entry?.group).toBe('canon');
+      expect(pageExists(href), `${href} should have a page`).toBe(true);
+    }
+  });
+
+  it('use-case entries link into the canon docs', () => {
+    const hrefs = USE_CASES.flatMap((useCase) => useCase.proof.map((item) => item.href));
+    for (const href of [
+      '/docs/canon/canonical-forms',
+      '/docs/canon/compare-and-diff',
+      '/docs/canon/patch-and-merge',
+      '/docs/canon/digests-and-streaming',
+      '/docs/canon/signing-and-verification',
+      '/docs/canon/runtimes',
+    ]) {
+      expect(hrefs, `use cases should link ${href}`).toContain(href);
     }
   });
 });

@@ -1,5 +1,5 @@
 ---
-import { DOCS_NAV } from '~/data/site';
+import { DOCS_GROUP_HEADINGS, DOCS_NAV, type DocsGroup } from '~/data/site';
 
 interface Props {
   title: string;
@@ -9,15 +9,30 @@ interface Props {
 
 const { title, lede, crumb } = Astro.props;
 const current = Astro.url.pathname;
-const groups: { name: string; entries: typeof DOCS_NAV }[] = [];
+
+interface Section {
+  name?: string;
+  entries: typeof DOCS_NAV;
+}
+interface Group {
+  id: DocsGroup;
+  heading: string;
+  sections: Section[];
+}
+
+const groups: Group[] = [];
 for (const entry of DOCS_NAV) {
-  const name = entry.group ?? 'Guides';
-  let group = groups.find((g) => g.name === name);
+  let group = groups.find((g) => g.id === entry.group);
   if (!group) {
-    group = { name, entries: [] };
+    group = { id: entry.group, heading: DOCS_GROUP_HEADINGS[entry.group], sections: [] };
     groups.push(group);
   }
-  group.entries.push(entry);
+  let section = group.sections.find((s) => s.name === entry.section);
+  if (!section) {
+    section = { name: entry.section, entries: [] };
+    group.sections.push(section);
+  }
+  section.entries.push(entry);
 }
 ---
 
@@ -34,15 +49,20 @@ for (const entry of DOCS_NAV) {
   <nav class="docs-nav" aria-label="Docs">
     {groups.map((group) => (
       <>
-        <p class="docs-nav-label">{group.name}</p>
-        <ul>
-          {group.entries.map((entry) => (
-            <li> <a href={entry.href} aria-current={current === entry.href ? 'page' : undefined}>
-                {entry.label}
-              </a>
-            </li>
-          ))}
-        </ul>
+        <p class="docs-nav-label docs-nav-group">{group.heading}</p>
+        {group.sections.map((section) => (
+          <>
+            {section.name && <p class="docs-nav-sub">{section.name}</p>}
+            <ul>
+              {section.entries.map((entry) => (
+                <li> <a href={entry.href} aria-current={current === entry.href ? 'page' : undefined}>
+                    {entry.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </>
+        ))}
       </>
     ))}
     <p class="docs-nav-label">Reference</p>

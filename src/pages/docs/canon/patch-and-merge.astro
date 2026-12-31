@@ -1,0 +1,267 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Patch and merge — canon docs"
+  description="canon patch and merge: RFC 6902 JSON Patch, RFC 7396 JSON Merge Patch and RFC 5261 XML Patch, structural three-way merge for JSON and YAML, the canon merge CLI and the git merge driver recipe."
+>
+  <DocsShell
+    crumb="canon / Patch and merge"
+    title="Patch and merge — standard edit scripts and structural three-way merge"
+    lede="Comparison answers what differs; patch answers how to turn one document into the other in the standard IETF and W3C formats; structural merge combines two divergent edits at the data model, where reformatting and key reordering are never conflicts."
+  >
+    <h2>Three patch standards</h2>
+    <table>
+      <thead><tr><th>Standard</th><th>Formats</th><th>Ruby API</th><th>CLI</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>RFC 6902 JSON Patch</strong> over RFC 6901 JSON Pointers</td>
+          <td>JSON, YAML</td>
+          <td><code>Canon.patch(a, b, format:)</code>, <code>Canon.apply_patch(doc, ops)</code>; <code>Canon::Patch.generate</code> / <code>.apply</code></td>
+          <td><code>canon patch a.json b.json</code> · <code>canon apply a.json patch.json</code></td>
+        </tr>
+        <tr>
+          <td><strong>RFC 7396 JSON Merge Patch</strong></td>
+          <td>JSON, YAML</td>
+          <td><code>Canon.merge_patch(target, patch)</code>, <code>Canon::Patch.merge_generate(from, to)</code></td>
+          <td><code>canon patch a.json b.json --merge</code></td>
+        </tr>
+        <tr>
+          <td><strong>RFC 5261 XML Patch</strong></td>
+          <td>XML</td>
+          <td><code>Canon.patch(a, b, format: :xml)</code>, <code>Canon.apply_patch(doc, diff, format: :xml)</code></td>
+          <td><code>canon patch a.xml b.xml</code> · <code>canon apply a.xml patch.xml</code></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Every generated patch satisfies the round-trip guarantee:
+      <code>apply(a, generate(a, b))</code> is canon-equivalent to <code>b</code>, and
+      <code>generate(a, a)</code> is an empty patch. Patches are computed over canon's
+      canonical data model: a value that canonicalizes identically is never patched.
+    </p>
+
+    <h3>RFC 6902 — JSON Patch</h3>
+    <p>
+      Objects patch by key add, remove and replace. Arrays align position-anchored: the
+      generator simulates RFC 6902's sequential application on a working copy, so every index
+      is valid at the moment its operation runs and a re-ordered element is one
+      <code>move</code> (not a remove plus an add). Values are carried as data, so the YAML
+      lane never round-trips through JSON and <code>1</code> versus <code>1.0</code> stays a
+      difference. <code>copy</code> and <code>test</code> are accepted on application.
+      <code>apply</code> raises <code>Canon::PatchError</code> naming the first operation
+      whose pointer does not resolve, whose index is out of range, or whose <code>test</code>
+      fails.
+    </p>
+
+    <h3>RFC 7396 — JSON Merge Patch</h3>
+    <p>
+      Objects merge recursively, <code>null</code> deletes, and arrays replace wholesale. A
+      target carrying a <code>null</code> member — which no merge patch can express, since
+      <code>null</code> is the delete operator — raises
+      <code>Canon::PatchUnrepresentableError</code>.
+    </p>
+
+    <h3>RFC 5261 — XML Patch</h3>
+    <p>
+      <code>Canon::Patch.generate(from, to, format: :xml)</code> emits a
+      <code>&lt;diff&gt;</code> document of <code>&lt;add&gt;</code>,
+      <code>&lt;replace&gt;</code> and <code>&lt;remove&gt;</code> operations located by
+      XPath selectors rooted at the document root (the leading <code>/</code> is omitted, per
+      RFC 5261 §4.1). Selectors cover element steps with positional predicates,
+      <code>@attr</code>, <code>text()[n]</code>, <code>comment()[n]</code> and
+      <code>processing-instruction('target')</code>; namespace prefixes are declared on the
+      <code>&lt;diff&gt;</code> element and matched by namespace URI, so the prefix spelling
+      of the target document does not matter. Added and replaced content is copied
+      self-contained with its inherited namespace declarations, neighbouring text nodes are
+      combined (RFC 5261 §4.3.5), and <code>apply</code> parses a private copy — the input
+      string is never mutated — returning canon's canonical XML form.
+    </p>
+
+    <h2>Ruby API</h2>
+    <CodeBlock lang="ruby" title="patch-and-merge.rb" code={`require "canon"
+
+# RFC 6902 JSON Patch over RFC 6901 pointers (JSON and YAML)
+ops = Canon.patch('{"a":1,"b":2}', '{"a":3}', format: :json)
+# => [{"op"=>"replace", "path"=>"/a", "value"=>3}, {"op"=>"remove", "path"=>"/b"}]
+Canon.apply_patch('{"a":1,"b":2}', ops)
+
+# RFC 7396 JSON Merge Patch
+Canon.merge_patch('{"a":1,"b":2}', '{"b":null}')
+Canon::Patch.merge_generate('{"a":1,"b":2}', '{"a":1,"c":3}')
+
+# RFC 5261 XML Patch: a <diff> document with XPath selectors
+diff = Canon.patch('<doc><a>1</a></doc>', '<doc><a>2</a></doc>', format: :xml)
+# => "<diff>\\n  <replace sel=\\"doc/a/text()[1]\\">2</replace>\\n</diff>"
+Canon.apply_patch('<doc><a>1</a></doc>', diff, format: :xml)
+
+# Structural three-way merge (JSON and YAML)
+result = Canon.merge(base, ours, theirs, format: :json)
+result.clean?        # => true when no conflicts
+result.merged        # => canonical merged document (String)
+result.conflicts     # => [{path:, base:, ours:, theirs:, reason:}, ...]
+result.render(:markers) # or :report / :json`} />
+
+    <h2>Structural three-way merge</h2>
+    <p>
+      Two people edit the same JSON or YAML file on different branches. Line-based git merge
+      sees text; canon sees the data model. <code>Canon.merge</code> combines two divergent
+      edits of a common base document at the RFC 6901 JSON Pointer level — so reformatting,
+      key reordering and other canonical-equivalent differences are never conflicts, and
+      conflicting edits are reported structurally by pointer and reason.
+    </p>
+    <p>
+      Semantics, per pointer, using the format's canonical equality:
+    </p>
+    <ul>
+      <li>ours and theirs agree — the value is taken once (identical edits, including identical deletions, merge cleanly);</li>
+      <li>only one side changed the value — the changed side wins (this covers a deletion accepted from one side);</li>
+      <li>both sides changed the value differently — a conflict is reported with a reason below.</li>
+    </ul>
+    <p>
+      Mappings recurse key by key. Sequences align by longest common subsequence against the
+      base; each side's edits are expressed as hunks over base positions: non-overlapping
+      hunks compose; overlapping hunks whose results agree merge cleanly; an overlap whose
+      base region, ours result and theirs result all have the same length recurses
+      element-wise (two sides editing different fields of the same record merge cleanly); any
+      other overlap is a <code>sequence_overlap</code> conflict on the sequence pointer; past
+      the array <code>base × side</code> cell budget (4,000,000 cells, measured per side) the
+      whole array is one region.
+    </p>
+
+    <h3>Conflict reasons</h3>
+    <table>
+      <thead><tr><th>Reason</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td><code>:value</code></td><td>Both sides changed the value at the pointer to different values.</td></tr>
+        <tr><td><code>:add_add</code></td><td>Both sides added the same mapping key with different values (<code>base</code> is <code>nil</code>).</td></tr>
+        <tr><td><code>:modify_delete</code></td><td>One side modified the value at the pointer while the other deleted it (the deleting side is <code>nil</code>).</td></tr>
+        <tr><td><code>:sequence_overlap</code></td><td>Both sides changed overlapping regions of the same sequence.</td></tr>
+      </tbody>
+    </table>
+    <p>
+      Each conflict is a Symbol-keyed hash <code>&#123;path:, base:, ours:, theirs:, reason:&#125;</code>:
+      <code>path</code> is the RFC 6901 pointer (<code>""</code> for the document root),
+      conflicts are reported in ascending pointer order, and detection is symmetric — swapping
+      <code>ours</code> and <code>theirs</code> yields the same paths and reasons with the
+      values swapped.
+    </p>
+    <p>
+      <strong>Resolution policy (best-effort output):</strong> a conflicted merge still emits
+      a deterministic, valid document — at every conflict the <em>ours</em> value (including
+      an ours deletion) is kept, and every non-conflicting <em>theirs</em> change is applied.
+      The merged document is always rendered in the format's canonical form: RFC 8785 JCS for
+      JSON, canonical key-sorted YAML for YAML.
+    </p>
+    <p>
+      The engine is canon-rs's Rust merge core behind the magnus extension
+      (<code>Canon::Native.merge</code>) when it is loaded and all three inputs are Strings;
+      the pure-Ruby implementation mirrors it exactly and serves when the extension is absent
+      (<code>native: false</code> forces the pure-Ruby lane, <code>native: true</code> forces
+      the native lane; differential parity is pinned in specs).
+    </p>
+
+    <h3>Conflict styles</h3>
+    <table>
+      <thead><tr><th>Style</th><th>Rendering</th></tr></thead>
+      <tbody>
+        <tr><td><code>:report</code> (default)</td><td>The canonical merged document.</td></tr>
+        <tr><td><code>:markers</code></td><td>The canonical merged document followed, when conflicted, by one git conflict-marker block per conflict: <code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; ours "&lt;pointer&gt;" (&lt;reason&gt;)</code>, <code>||||||| base</code>, <code>=======</code>, <code>&gt;&gt;&gt;&gt;&gt;&gt;&gt; theirs</code>; marker width is configurable (default 7). Identical to the merged document when clean.</td></tr>
+        <tr><td><code>:json</code></td><td>A pretty-printed JSON report <code>&#123; "merged", "clean", "conflicts" &#125;</code> for tooling.</td></tr>
+      </tbody>
+    </table>
+
+    <h2>Command line</h2>
+    <CodeBlock lang="bash" code={`# Generate and apply patches
+canon patch a.json b.json            # RFC 6902 JSON Patch
+canon patch a.json b.json --merge    # RFC 7396 merge patch
+canon patch a.xml b.xml              # RFC 5261 XML diff document
+canon apply a.json patch.json
+canon apply a.xml patch.xml
+
+# Structural three-way merge (JSON or YAML)
+canon merge --base base.json --ours ours.json --theirs theirs.json --output merged.json
+canon merge --base b.yml --ours a.yml --theirs t.yml --conflict-style markers
+canon merge --base b.json --ours a.json --theirs t.json --conflict-style json`} />
+    <table>
+      <thead><tr><th><code>canon merge</code> option</th><th>Behavior</th></tr></thead>
+      <tbody>
+        <tr><td><code>--base FILE</code></td><td>Common ancestor document (required).</td></tr>
+        <tr><td><code>--ours FILE</code></td><td>Our document (required).</td></tr>
+        <tr><td><code>--theirs FILE</code></td><td>Their document (required).</td></tr>
+        <tr><td><code>--format json|yaml</code></td><td>Overrides format auto-detection (from <code>--path</code> or file extensions).</td></tr>
+        <tr><td><code>--output FILE</code></td><td>Writes the rendered result to FILE instead of stdout.</td></tr>
+        <tr><td><code>--conflict-style report|markers|json</code></td><td>Output style (default <code>report</code>).</td></tr>
+        <tr><td><code>--marker-size N</code></td><td>Conflict-marker width for <code>markers</code> (default 7; git's <code>%L</code>).</td></tr>
+        <tr><td><code>--path PATH</code></td><td>Repository pathname hint for format detection (git's <code>%P</code>).</td></tr>
+      </tbody>
+    </table>
+    <p>
+      <strong>Exit codes:</strong> <code>0</code> — clean merge; <code>1</code> — conflicts
+      remain or an error occurred. With conflicts the best-effort merged document (or marker
+      text / JSON report, per style) is still written to stdout or <code>--output</code>;
+      <code>report</code> and <code>markers</code> also list each conflict on stderr as
+      <code>Conflict at &lt;pointer&gt; (&lt;reason&gt;)</code>.
+    </p>
+
+    <h2>Git integration</h2>
+    <p>
+      Register canon as a custom merge driver and select it in <code>.gitattributes</code>.
+      The driver placeholders are git's <code>%O</code> (base), <code>%A</code> (our version —
+      also the file the driver overwrites), <code>%B</code> (their version), <code>%L</code>
+      (conflict-marker size) and <code>%P</code> (repository pathname). Keep the placeholders
+      double-quoted so paths with spaces survive.
+    </p>
+    <CodeBlock lang="bash" title="git-canon-merge.sh" code={`git config merge.canon.name "canon structural merge"
+git config merge.canon.driver 'canon merge --base "%O" --ours "%A" --theirs "%B" --marker-size "%L" --path "%P" --output "%A" --conflict-style markers'`} />
+    <CodeBlock lang="text" title=".gitattributes" code={`*.json merge=canon
+*.yaml merge=canon
+*.yml  merge=canon`} />
+    <p>
+      On a clean merge, <code>canon merge</code> writes the canonical merged document to
+      <code>%A</code> and exits 0, and git stages it. On conflicts it writes the merged
+      document plus the conflict-marker blocks to <code>%A</code> and exits 1, so git leaves
+      the path unmerged; resolve the listed pointers, delete the marker blocks and stage the
+      result.
+    </p>
+    <p>
+      <strong>Diff textconv:</strong> point git's diff driver at <code>canon format</code> so
+      JSON/YAML diffs are shown in canon's key-sorted pretty form — key reordering and
+      whitespace-only edits disappear from <code>git diff</code> output. A textconv is a
+      display transformation only: it never changes <code>git diff</code> exit status,
+      <code>git patch</code> output, or what is committed.
+    </p>
+    <CodeBlock lang="bash" code={`git config diff.canon.textconv "canon format"
+git config diff.canon.cachetextconv true`} />
+    <CodeBlock lang="text" title=".gitattributes" code={`*.json diff=canon
+*.yaml diff=canon
+*.yml  diff=canon`} />
+
+    <h2>Scope and roadmap</h2>
+    <ul>
+      <li>
+        <strong>Shipped:</strong> JSON and YAML structural merge in Ruby (v{VERSIONS.canon}, with the
+        <code>Canon::Native</code> fast path), Rust (canon-rs 0.1.6, wasm), Python
+        (moxml-canon v{VERSIONS.canonPy}), TypeScript (canon-ts) and the C ABI; RFC 6902 / 7396 / 5261
+        patches across the runtimes (see <a href="/docs/canon/runtimes">Canon runtimes</a>).
+      </li>
+      <li>
+        <strong>Planned:</strong> XML and HTML structural merge is a documented follow-up on
+        the RFC 5261 patch model — requesting them today raises
+        <code>Unsupported merge format</code>. Track the follow-up under
+        <a href="https://github.com/moxml/canon/issues/442">moxml/canon#442</a>.
+      </li>
+    </ul>
+
+    <h2>Reference</h2>
+    <ul>
+      <li><a href={`${SITE.githubCanon}/blob/main/docs/features/patch.adoc`}>docs/features/patch.adoc</a> — per-format operation mapping and selector rules.</li>
+      <li><a href={`${SITE.githubCanon}/blob/main/docs/features/merge.adoc`}>docs/features/merge.adoc</a> — merge semantics, conflict reasons, styles, CLI and git recipes.</li>
+      <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/compare-and-diff">Compare and diff</a> · <a href="/docs/canon/digests-and-streaming">Digests and streaming</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

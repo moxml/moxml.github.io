@@ -1,0 +1,257 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Canon runtimes — canon docs"
+  description="canon runtime and API parity: the Ruby gem canon, the Rust crate canon-rs, the Python package moxml-canon, the TypeScript canon-ts wasm bindings and the canon-c C ABI — which operations each exposes, and the gaps."
+>
+  <DocsShell
+    crumb="canon / Runtimes"
+    title="Canon runtimes — one contract, five bindings"
+    lede="The Ruby gem is the contract; canon-rs is the one Rust implementation the other runtimes bind to; all of them are pinned to a shared conformance corpus re-derived by the cross-runtime identity gate. This page lists each runtime's surface — including what is not wrapped yet."
+  >
+    <h2>Packages</h2>
+    <table>
+      <thead><tr><th>Runtime</th><th>Distribution</th><th>Install</th><th>Version</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Ruby</strong></td>
+          <td>gem <code>canon</code></td>
+          <td><code>gem install canon</code></td>
+          <td><strong>v{VERSIONS.canon}</strong> · <span class="pill periwinkle">{VERSIONS.canonDate}</span> · <a href={SITE.rubygemsCanon}>RubyGems</a></td>
+        </tr>
+        <tr>
+          <td><strong>Rust</strong></td>
+          <td>crate <code>canon-rs</code></td>
+          <td><code>cargo add canon-rs</code></td>
+          <td><strong>v{VERSIONS.canonRs}</strong> · <a href={SITE.cratesCanon}>crates.io</a></td>
+        </tr>
+        <tr>
+          <td><strong>Python</strong></td>
+          <td>PyPI <code>moxml-canon</code> (import <code>canon</code>)</td>
+          <td><code>pip install moxml-canon</code></td>
+          <td><strong>v{VERSIONS.canonPy}</strong> · <a href={SITE.pypiCanon}>PyPI</a></td>
+        </tr>
+        <tr>
+          <td><strong>TypeScript</strong></td>
+          <td><code>canon-ts</code> over the canon-rs wasm bundle</td>
+          <td><code>canon-wasm-&lt;version&gt;.tgz</code> from <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
+          <td>npm publish pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>)</td>
+        </tr>
+        <tr>
+          <td><strong>C ABI</strong></td>
+          <td><code>canon-c</code> — <code>canon.h</code>, shared and static libraries</td>
+          <td>per-platform archives on <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
+          <td>ABI version 1 (<code>CANON_ABI_VERSION</code>)</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Source: <a href={SITE.githubCanon}>moxml/canon</a> (Ruby) ·
+      <a href={SITE.githubCanonRs}>moxml/canon-rs</a> (Rust, wasm, C ABI) ·
+      <a href={SITE.githubCanonPy}>moxml/canon-py</a> (Python) ·
+      <a href={SITE.githubCanonTs}>moxml/canon-ts</a> (TypeScript).
+    </p>
+
+    <h2>Operation parity</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Operation</th>
+          <th>Ruby (canon)</th>
+          <th>Rust (canon-rs)</th>
+          <th>Python (moxml-canon)</th>
+          <th>TypeScript (canon-ts)</th>
+          <th>C ABI (canon-c)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Canonical XML — C14N 1.1</strong></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Exclusive C14N / subset</strong></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Not wrapped (inclusive only)</td>
+          <td>Not wrapped (inclusive only)</td>
+          <td>Not exposed (inclusive only)</td>
+        </tr>
+        <tr>
+          <td><strong>Canonical HTML</strong></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Canonical JSON — RFC 8785 JCS</strong></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Canonical YAML</strong></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Refused (no YAML in wasm)</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Deterministic CBOR — RFC 8949 §4.2.1</strong></td>
+          <td>In review (PR #474), current release cycle</td>
+          <td>Yes (0.1.10)</td>
+          <td>Planned — not wrapped</td>
+          <td>Planned — not wrapped (wasm exports exist)</td>
+          <td>Yes (0.1.10)</td>
+        </tr>
+        <tr>
+          <td><strong>RDFC-1.0 canonical N-Quads</strong></td>
+          <td>In review (PR #475), current release cycle</td>
+          <td>Yes (0.1.11)</td>
+          <td>Planned — not wrapped</td>
+          <td>Planned — not wrapped (wasm exports exist)</td>
+          <td>Yes (0.1.11)</td>
+        </tr>
+        <tr>
+          <td><strong>Equivalence + DOM diff</strong></td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Semantic tree diff</strong></td>
+          <td>Yes — pure-Ruby lane (experimental) and <code>Canon::Native.semantic_diff</code></td>
+          <td>Yes (0.1.9 — near-linear matcher)</td>
+          <td>Yes (0.1.3)</td>
+          <td>Yes</td>
+          <td>Not exposed yet — planned</td>
+        </tr>
+        <tr>
+          <td><strong>Patches — RFC 6902 / 7396 / 5261</strong></td>
+          <td>Yes</td>
+          <td>Yes (0.1.5)</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Structural 3-way merge (JSON/YAML)</strong></td>
+          <td>Yes (v{VERSIONS.canon}, native fast path)</td>
+          <td>Yes (0.1.6)</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Yes</td>
+        </tr>
+        <tr>
+          <td><strong>Streaming digest + canonical writer</strong></td>
+          <td>Yes (0.3.152)</td>
+          <td>Yes (0.1.8)</td>
+          <td>Yes</td>
+          <td>Yes</td>
+          <td>Not exposed yet — planned</td>
+        </tr>
+        <tr>
+          <td><strong>Directory-tree digest</strong></td>
+          <td>Yes — <code>digest_tree</code>, <code>canon digest --tree</code></td>
+          <td>Planned</td>
+          <td>Planned</td>
+          <td>Planned</td>
+          <td>Planned</td>
+        </tr>
+        <tr>
+          <td><strong>Native Rust engine (<code>Canon::Native</code>)</strong></td>
+          <td>Yes (0.3.152, magnus over canon-rs)</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>CLI — <code>canon format|diff|patch|apply|digest|merge</code></strong></td>
+          <td>Yes</td>
+          <td>Planned (CLI 2.0, <a href="https://github.com/moxml/canon/issues/453">moxml/canon#453</a>)</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+        <tr>
+          <td><strong>RSpec matchers</strong></td>
+          <td>Yes</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+          <td>—</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>Notes and gaps</h2>
+    <ul>
+      <li>
+        <strong>Ruby v{VERSIONS.canon}</strong> shipped structural merge, streaming (digest, canonical
+        output, equivalence, tree digest) and the <code>Canon::Native</code> magnus engine.
+        Ruby CBOR and RDFC-1.0 are in review (PRs #474 and #475) and land in the current
+        release cycle — they are not in v{VERSIONS.canon}.
+      </li>
+      <li>
+        <strong>canon-rs 0.1.11</strong> carries the full Rust surface: canonical forms
+        (including exclusive and subset C14N after 0.1.5), digest, equivalence and DOM diff,
+        patches (0.1.5), merge (0.1.6), streaming (0.1.8), semantic tree diff (0.1.9),
+        deterministic CBOR (0.1.10) and RDFC-1.0 (0.1.11), plus the wasm face and C ABI.
+      </li>
+      <li>
+        <strong>Python 0.1.3</strong> has canonicalization, comparison, patches, merge,
+        streaming and semantic diff; CBOR and RDFC-1.0 are not wrapped yet, and the
+        exclusive/subset C14N lanes are not bound.
+      </li>
+      <li>
+        <strong>TypeScript (canon-ts)</strong> has canonicalization, comparison, patches,
+        merge, streaming and semantic diff; CBOR and RDFC-1.0 wrappers are not written yet,
+        YAML is refused in the wasm bundle, and npm publish is pending (canon-ts#3). The
+        canon-rs wasm bundle itself is attached to every canon-rs release as
+        <code>canon-wasm-&lt;version&gt;.tgz</code>.
+      </li>
+      <li>
+        <strong>C ABI (canon-c)</strong> exposes canonical form/bytes/digest, JCS,
+        equivalence, diff, merge, patches, CBOR and RDFC-1.0 through a stable ABI
+        (<code>CANON_ABI_VERSION 1</code>), with thread-local last error,
+        <code>canon_string_free</code> and <code>catch_unwind</code> on every fallible entry
+        point. Semantic diff and streaming are not exposed yet.
+      </li>
+    </ul>
+
+    <h2>Cross-runtime identity</h2>
+    <div class="hub-aside">
+      <h3>The gate that keeps them one contract</h3>
+      <p>
+        The shared conformance corpus (<code>conformance.json</code> and
+        <code>html_conformance.json</code>) is re-derived by the released Ruby gem on canon-rs
+        CI, and canon-rs main reproduces it from the gem's main. The cross-runtime identity
+        workflow runs the Ruby (released gem), Rust, Python and TypeScript wasm legs against
+        the same corpus; a canonical-form change on either side lands as a red run in both
+        repositories, never as a silent divergence.
+      </p>
+    </div>
+
+    <h2>Reference</h2>
+    <ul>
+      <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon/signing-and-verification">Signing and verification</a>.</li>
+      <li><a href={SITE.githubCanonRefs}>docs/_references/</a> — canonical-form specifications and the SOTA board.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

@@ -22,6 +22,9 @@ export const SITE = {
   crates: 'https://crates.io/crates/moxml',
   npm: 'https://www.npmjs.com/package/@moxml/moxml',
   pypi: 'https://pypi.org/project/moxml/',
+  pypiCanon: 'https://pypi.org/project/moxml-canon/',
+  githubCanonRefs: 'https://github.com/moxml/canon/tree/main/docs/_references',
+  canonSotaBoard: 'https://github.com/moxml/canon/blob/main/docs/_references/sota-board.adoc',
 } as const;
 
 export const VERSIONS = {
@@ -33,8 +36,10 @@ export const VERSIONS = {
   tsDate: '2026-12-31',
   py: '0.1.9',
   pyDate: '2026-12-31',
-  canon: '0.3.146',
-  canonDate: '2026-12-28',
+  canon: '0.3.152',
+  canonDate: '2026-12-31',
+  canonRs: '0.1.11',
+  canonPy: '0.1.3',
 } as const;
 
 export interface NavEntry {
@@ -54,11 +59,21 @@ export const NAV: NavEntry[] = [
   { href: '/changelog', label: 'Changelog', extra: true },
 ];
 
+export type DocsGroup = 'moxml' | 'canon';
+
+export const DOCS_GROUP_HEADINGS: Record<DocsGroup, string> = {
+  moxml: 'moxml — the serializer engine',
+  canon: 'canon — canonicalization, comparison, patch & merge',
+};
+
 export interface DocsEntry {
   href: string;
   label: string;
   blurb: string;
-  group?: string;
+  /** Product the guide belongs to; docs render one heading per group. */
+  group: DocsGroup;
+  /** Optional sub-heading inside a group (the moxml guide sections). */
+  section?: string;
 }
 
 export const DOCS_NAV: DocsEntry[] = [
@@ -66,72 +81,126 @@ export const DOCS_NAV: DocsEntry[] = [
     href: '/docs/getting-started',
     label: 'Getting started',
     blurb: 'Install a runtime and serialize your first document.',
-    group: 'Start here',
+    group: 'moxml',
+    section: 'Start here',
   },
   {
     href: '/docs/formats',
     label: 'Formats',
     blurb: 'XML, HTML, JSON, TOML and YAML — one model, five syntaxes, three engines.',
-    group: 'Formats & standards',
+    group: 'moxml',
+    section: 'Formats & standards',
   },
   {
     href: '/docs/conformance',
     label: 'Conformance',
     blurb: 'The moxml processing model and the shared conformance suite.',
-    group: 'Formats & standards',
+    group: 'moxml',
+    section: 'Formats & standards',
   },
   {
     href: '/docs/capabilities',
     label: 'Capabilities',
     blurb: 'The cross-runtime capability matrix and the identity-corpus verdicts.',
-    group: 'Formats & standards',
+    group: 'moxml',
+    section: 'Formats & standards',
   },
   {
     href: '/docs/ruby',
     label: 'Ruby',
     blurb: 'The moxml gem — the XML/HTML processing model for Ruby.',
-    group: 'Runtimes',
+    group: 'moxml',
+    section: 'Runtimes',
   },
   {
     href: '/docs/rust',
     label: 'Rust',
     blurb: 'The moxml crate — the model, C14N and the document layer in Rust.',
-    group: 'Runtimes',
+    group: 'moxml',
+    section: 'Runtimes',
   },
   {
     href: '/docs/python',
     label: 'Python',
     blurb: 'The Python runtime over PyO3 — the same model, from Python.',
-    group: 'Runtimes',
+    group: 'moxml',
+    section: 'Runtimes',
   },
   {
     href: '/docs/typescript',
     label: 'TypeScript',
     blurb: 'The moxml package over the WebAssembly runtime.',
-    group: 'Runtimes',
+    group: 'moxml',
+    section: 'Runtimes',
   },
   {
     href: '/docs/c',
     label: 'C',
     blurb: 'The C library — one ABI over the engine.',
-    group: 'Runtimes',
+    group: 'moxml',
+    section: 'Runtimes',
   },
   {
     href: '/docs/architecture',
     label: 'Architecture',
     blurb: 'The leptris/yeptris/teptris engines, the shared model, and the runtimes that bind them.',
-    group: 'Architecture & tools',
+    group: 'moxml',
+    section: 'Architecture & tools',
   },
   {
     href: '/docs/engines',
     label: 'Engines',
     blurb: 'The leptris engine family — leptris (XML/HTML), yeptris (YAML and JSON), teptris (TOML).',
-    group: 'Architecture & tools',
+    group: 'moxml',
+    section: 'Architecture & tools',
   },
   {
     href: '/docs/canon',
     label: 'canon',
-    blurb: 'Canonical forms, canonical digests and semantic comparison — one contract, runtimes for Ruby, Rust, Python and TypeScript.',
-    group: 'Architecture & tools',
+    blurb:
+      'Canonical forms, canonical digests, comparison, patches and merge — one contract across Ruby, Rust, Python, TypeScript and C.',
+    group: 'canon',
+  },
+  {
+    href: '/docs/canon/canonical-forms',
+    label: 'Canonical forms',
+    blurb:
+      'The deterministic byte form per format: C14N 1.1, Exclusive C14N and subset, HTML, RFC 8785 JCS, YAML, deterministic CBOR and RDFC-1.0.',
+    group: 'canon',
+  },
+  {
+    href: '/docs/canon/compare-and-diff',
+    label: 'Compare and diff',
+    blurb:
+      'The DOM comparator and the semantic tree diff — two separate pipelines, profiles, match options and diff output modes.',
+    group: 'canon',
+  },
+  {
+    href: '/docs/canon/patch-and-merge',
+    label: 'Patch and merge',
+    blurb:
+      'RFC 6902 JSON Patch, RFC 7396 merge patch, RFC 5261 XML patch and structural three-way merge with a git merge driver.',
+    group: 'canon',
+  },
+  {
+    href: '/docs/canon/digests-and-streaming',
+    label: 'Digests and streaming',
+    blurb:
+      'Canonical SHA-256 digests, streaming digests and canonical output, directory-tree digests and the canon digest CLI.',
+    group: 'canon',
+  },
+  {
+    href: '/docs/canon/signing-and-verification',
+    label: 'Signing and verification',
+    blurb:
+      'Which canonicalization each signature standard demands, the preimage and pre-hash entry points, and the hazard limits.',
+    group: 'canon',
+  },
+  {
+    href: '/docs/canon/runtimes',
+    label: 'Canon runtimes',
+    blurb:
+      'Runtime and API parity: the Ruby gem, Rust crate, Python package, TypeScript wasm bindings and C ABI — including the gaps.',
+    group: 'canon',
   },
 ];

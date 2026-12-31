@@ -1,0 +1,188 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import DocsShell from '~/components/DocsShell.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="Signing and verification — canon docs"
+  description="Which canonicalization each signature standard demands: C14N 1.1 and Exclusive C14N for XMLDSig/XAdES, RFC 8785 JCS for JWS and A2A Agent Cards, deterministic CBOR for COSE/C2PA, RDFC-1.0 for JSON-LD Data Integrity — with API entry points per runtime, pre-hash digests and hazard limits."
+>
+  <DocsShell
+    crumb="canon / Signing and verification"
+    title="Signing and verification — the canonical preimage, per standard"
+    lede="A signature verifies only if the verifier rebuilds exactly the bytes the signer signed. canon implements each standard's canonicalization once, pins the vectors across runtimes, and supplies the canonical digest for pre-hashing; cryptographic signing stays with your crypto library."
+  >
+    <h2>Which canonicalization each standard demands</h2>
+    <table>
+      <thead><tr><th>Standard family</th><th>Canonicalization</th><th>canon entry point</th><th>Availability</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>XMLDSig / XAdES / eIDAS 2.0 QERDS</strong></td>
+          <td>Inclusive C14N 1.1, Exclusive C14N (REC xml-exc-c14n), C14N subset; ETSI TS 119 312 V2.2.1 (Dec 2026) pins C14N 1.0 (should) / Exclusive (may) for XAdES alongside XML Signature 1.1, with ML-DSA and SLH-DSA post-quantum algorithms.</td>
+          <td>Ruby: <code>Canon::Xml::C14n.canonicalize</code>, <code>Canon::Xml::ExclusiveC14n.canonicalize</code>, <code>Canon::Xml::C14n.canonicalize_subset</code>. Rust: <code>canonical_form(Format::Xml)</code>, <code>canonicalize_exclusive</code>, <code>canonicalize_exclusive_with</code>, <code>canonicalize_subset</code>.</td>
+          <td>Ruby (all three) · Rust (all three) · Python, TypeScript, C ABI (inclusive C14N 1.1 through the canonical form).</td>
+        </tr>
+        <tr>
+          <td><strong>JWS / Verifiable Credentials / A2A Agent Cards</strong></td>
+          <td>RFC 8785 JCS — UTF-16 code-unit key sort, ECMAScript number serialization, <code>-0</code> to <code>0</code>.</td>
+          <td>Ruby: <code>Canon::Json::JCS.canonicalize</code>, <code>Canon::Native.jcs_canonicalize</code>. Rust: <code>jcs_canonicalize</code>. Python: <code>jcs_canonicalize</code>. TypeScript: <code>jcsCanonicalize</code>.</td>
+          <td>Ruby · Rust · Python · TypeScript · C ABI.</td>
+        </tr>
+        <tr>
+          <td><strong>COSE / C2PA / WebAuthn / CTAP2</strong></td>
+          <td>Deterministic CBOR, RFC 8949 §4.2.1 (C2PA 2.2 §10.1 mandates core deterministic encoding for claims; draft-ietf-cbor-serialization-08 CDE + COSE Appendix).</td>
+          <td>Rust: <code>canon_rs::cbor::canonical_form</code> (root <code>cbor_canonical_form</code>). Ruby: <code>Canon::Cbor.canonical_form</code> (in review, PR #474).</td>
+          <td>Rust 0.1.10 · wasm · C ABI; Ruby in review (PR #474).</td>
+        </tr>
+        <tr>
+          <td><strong>JSON-LD Data Integrity / RDF / NGSI-LD</strong></td>
+          <td>RDFC-1.0 — canonical N-Quads (W3C Recommendation; ETSI TS 104 179 NGSI-LD mandates RDFC-1.0).</td>
+          <td>Rust: <code>canon_rs::rdfc::canonicalize</code> (root <code>rdfc_canonicalize</code>). Ruby: <code>Canon::Rdfc.canonicalize</code> (in review, PR #475).</td>
+          <td>Rust 0.1.11 · wasm · C ABI; Ruby in review (PR #475).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>API entry points</h2>
+    <CodeBlock lang="ruby" title="signing-preimage.rb" code={`require "canon/xml/c14n"
+
+# XMLDSig / XAdES — Exclusive C14N with the SignedInfo form
+Canon::Xml::ExclusiveC14n.canonicalize(
+  signed_info_xml, inclusive_ns_prefixes: ["#default"]
+)
+
+# Inclusive C14N 1.1 and subset canonicalization
+Canon::Xml::C14n.canonicalize(doc_xml, with_comments: false)
+Canon::Xml::C14n.canonicalize_subset(
+  doc_xml, "//ds:SignedInfo", with_comments: false
+)
+
+# JWS / Verifiable Credentials / A2A Agent Cards — RFC 8785 JCS
+Canon::Json::JCS.canonicalize(card_json)
+Canon::Native.jcs_canonicalize(card_json) if Canon::Native.available?
+
+# Canonical digests for pre-hashing (SHA-256 of the canonical form)
+Canon.digest_json(card_json)
+Canon.digest_xml(doc_xml)
+
+# Deterministic CBOR and RDFC-1.0 (Ruby in review: PR #474, PR #475)
+Canon::Cbor.canonical_form(cbor_bytes)
+Canon::Rdfc.canonicalize(nquads)`} />
+    <ul>
+      <li>
+        <strong>Rust (canon-rs v{VERSIONS.canonRs})</strong>: <code>canonical_form(Format::Xml, content)</code>,
+        <code>canonical_form_with</code>, <code>canonicalize_exclusive</code>,
+        <code>canonicalize_exclusive_with</code> (InclusiveNamespaces PrefixList + XPath
+        node-set selection via <code>ExclusiveC14nOptions</code>), <code>canonicalize_subset</code>,
+        <code>jcs_canonicalize</code>, <code>cbor::canonical_form</code>,
+        <code>rdfc::canonicalize</code> — all exported from the wasm face; CBOR and RDFC also
+        from the C ABI.
+      </li>
+      <li>
+        <strong>wasm / TypeScript</strong>: <code>canonicalForm</code>,
+        <code>jcs_canonicalize</code> (wasm face); the canon-ts wrapper exports
+        <code>canonicalForm</code>, <code>jcsCanonicalize</code>. CBOR and RDFC wrappers are
+        not yet exposed by canon-ts.
+      </li>
+      <li>
+        <strong>Python</strong>: <code>canon.canonical_form("xml", …)</code>,
+        <code>canon.jcs_canonicalize(…)</code>; CBOR and RDFC wrappers are not yet bound.
+      </li>
+      <li>
+        <strong>C ABI</strong>: <code>canon_canonical_form</code>,
+        <code>canon_jcs_canonicalize</code>, <code>canon_cbor_canonical_form</code>,
+        <code>canon_rdfc_canonicalize</code> and their digest/equivalence/diff siblings.
+      </li>
+    </ul>
+    <p>
+      The Ruby <code>Canon::Xml::ExclusiveC14n</code> processor is the reference and passes
+      the W3C Exc-C14N suite byte-identically (21 cases against libxml2's expected bytes),
+      including the XMLDSig <code>ds:SignedInfo</code> form. canon-rs ports the same lanes and
+      pins every row of the <code>xml_excl_c14n</code> and <code>xml_c14n_subset</code>
+      corpus sections against the Ruby gem.
+    </p>
+
+    <h2>Canonical digests for pre-hash</h2>
+    <p>
+      Reference digests and pre-hash values are the canonical digest — the SHA-256 of the
+      canonical form (any OpenSSL digest name is accepted; SHA-256 is the default). Because
+      the digest is taken over the canonical bytes, a signer that canonicalizes through canon
+      and a verifier that canonicalizes through any other canon runtime agree. If you already
+      hold a signed payload, <code>Canon::Comparison.equivalent?</code> (or a digest
+      comparison) is the cheap check that the preimages match.
+    </p>
+    <p>
+      <strong>Scope:</strong> canon provides the canonical preimage and the canonical digest.
+      Signature generation and verification — ML-DSA, SLH-DSA, Ed25519, RSA-PSS, ECDSA — stay
+      with your crypto library. The XMLDSig helpers that compute <code>ds:Reference</code>
+      digests over transforms and the <code>ds:SignedInfo</code> canonical form are planned
+      under <a href="https://github.com/moxml/canon/issues/448">moxml/canon#448</a>.
+    </p>
+
+    <h2>Hazard limits</h2>
+    <p>
+      Untrusted signing payloads are attacker-controlled input. canon bounds the work on every
+      lane:
+    </p>
+    <table>
+      <thead><tr><th>Lane</th><th>Limits and refusals</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>XML</strong></td>
+          <td>Relative namespace URIs raise <code>Canon::Error</code>; <code>xml:space</code> and the libxml2-parity blank-run rule are applied consistently across the tree and streaming canonicalizers.</td>
+        </tr>
+        <tr>
+          <td><strong>JSON / JCS</strong></td>
+          <td>Duplicate object keys, lone surrogates, non-finite numbers and integers outside 2<sup>53</sup> are refused; the streaming JSON lane enforces the 1000-deep nesting guard.</td>
+        </tr>
+        <tr>
+          <td><strong>CBOR</strong></td>
+          <td><code>MAX_DEPTH</code> 128 and <code>MAX_NODES</code> 1,000,000 raise <code>SizeLimitExceededError</code> (<code>limit_type: :cbor_depth</code> / <code>:cbor_nodes</code>); duplicate keys and non-deterministic input are refused by <code>parse_strict</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>RDFC-1.0</strong></td>
+          <td><code>MAX_QUADS</code> 1,000,000, recursion depth 512, and a Hash N-Degree Quads work budget (default: cube of the non-unique blank-node count) that refuses poison-graph inputs such as <code>test074</code> — the 2026 arXiv security analysis of RDFC pipelines is directly addressed.</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Planned: <code>Canon.audit</code> — a machine-readable hazard report for canonicalization
+      dependencies (DTD ATTLIST defaults, entity references, <code>xml:base</code>,
+      <code>xml:lang</code>, <code>xml:space</code>, <code>xmlns=""</code>, duplicate JSON
+      keys, extreme numbers, anchors/aliases) under
+      <a href="https://github.com/moxml/canon/issues/449">moxml/canon#449</a>.
+    </p>
+
+    <h2>Roadmap — planned</h2>
+    <ul>
+      <li>
+        <strong>XMLDSig canonicalization toolkit and signing helpers</strong> —
+        <a href="https://github.com/moxml/canon/issues/448">moxml/canon#448</a>: canonicalize a
+        <code>ds:SignedInfo</code> element including inherited namespaces, resolve Reference
+        URIs (same-document <code>#id</code>, <code>xml:id</code>, empty URI), apply the
+        standard transforms (<code>enveloped-signature</code>, <code>c14n</code>,
+        <code>c14n11</code>, <code>exc-c14n</code>), compute reference digests and offer
+        <code>reference_matches?</code> / <code>signed_info_digest</code> verification helpers
+        — plus JSON signing-input helpers and RFC 7638 JWK thumbprints on JCS.
+      </li>
+      <li>
+        <strong>Published conformance vectors for agent payload profiles</strong> — planned
+        (see <a href="/use-cases/ai-agent-pipelines">AI &amp; agent pipelines</a>).
+      </li>
+      <li>
+        <strong>Shipped foundations:</strong> CBOR deterministic encoding (Rust 0.1.10, W3C
+        RDFC-1.0 in Rust 0.1.11), Ruby runtimes in review (PRs #474, #475).
+      </li>
+    </ul>
+
+    <h2>Reference</h2>
+    <ul>
+      <li><a href={`${SITE.githubCanonRefs}/xml-canonical-form.adoc`}>docs/_references/xml-canonical-form.adoc</a> — C14N 1.1, Exclusive C14N and subset rules.</li>
+      <li><a href={`${SITE.githubCanonRefs}/jcs-rfc8785.adoc`}>docs/_references/jcs-rfc8785.adoc</a> — the JCS canonical profile.</li>
+      <li><a href={SITE.canonSotaBoard}>docs/_references/sota-board.adoc</a> — canon against the field.</li>
+      <li><a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon">canon guide</a> · <a href="/use-cases/signed-documents">Signed documents use case</a>.</li>
+    </ul>
+  </DocsShell>
+</BaseLayout>

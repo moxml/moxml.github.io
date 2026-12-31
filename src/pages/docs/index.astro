@@ -1,14 +1,18 @@
 ---
 import BaseLayout from '~/components/BaseLayout.astro';
-import { DOCS_NAV, SITE, VERSIONS } from '~/data/site';
+import { DOCS_GROUP_HEADINGS, DOCS_NAV, SITE, VERSIONS, type DocsGroup } from '~/data/site';
 import { RUNTIMES } from '~/data/ia';
 
-const groups: { name: string; entries: typeof DOCS_NAV }[] = [];
+interface Group {
+  id: DocsGroup;
+  heading: string;
+  entries: typeof DOCS_NAV;
+}
+const groups: Group[] = [];
 for (const entry of DOCS_NAV) {
-  const name = entry.group ?? 'Guides';
-  let group = groups.find((g) => g.name === name);
+  let group = groups.find((g) => g.id === entry.group);
   if (!group) {
-    group = { name, entries: [] };
+    group = { id: entry.group, heading: DOCS_GROUP_HEADINGS[entry.group], entries: [] };
     groups.push(group);
   }
   group.entries.push(entry);
@@ -26,9 +30,9 @@ for (const entry of DOCS_NAV) {
       <p class="sec-lede">
         One shared model over the engine family leptris (XML/HTML), yeptris (YAML/JSON) and
         teptris (TOML) — Ruby gem v{VERSIONS.gem}, Rust crate v{VERSIONS.rs}, Python package
-        v{VERSIONS.py}, TypeScript package v{VERSIONS.ts}, plus the early C ABI and canon
-        v{VERSIONS.canon} for canonicalization and semantic comparison. These guides are
-        curated; the repositories are canonical.
+        v{VERSIONS.py}, TypeScript package v{VERSIONS.ts}, plus the early C ABI. The second
+        section is <strong>canon</strong> v{VERSIONS.canon}: canonicalization, comparison,
+        patch, merge and digests. These guides are curated; the repositories are canonical.
       </p>
       <div class="page-actions">
         <a class="btn solid" href="/docs/getting-started">Getting started</a>
@@ -55,11 +59,11 @@ for (const entry of DOCS_NAV) {
 
       {groups.map((group) => (
         <>
-          <p class="sec-label" style="margin-top:3rem">{group.name}</p>
+          <p class="sec-label" style="margin-top:3rem">{group.heading}</p>
           <div class="card-grid">
             {group.entries.map((entry) => (
               <a class="card" href={entry.href}>
-                <span class="card-tag">{group.name}</span>
+                <span class="card-tag">{entry.section ?? group.id}</span>
                 <h3>{entry.label} <span class="arrow">→</span></h3>
                 <p>{entry.blurb}</p>
               </a>
