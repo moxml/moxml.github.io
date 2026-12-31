@@ -25,13 +25,13 @@ export const SITE = {
 } as const;
 
 export const VERSIONS = {
-  gem: '0.6.93',
-  gemDate: '2026-12-30',
-  rs: '0.1.22',
+  gem: '0.6.94',
+  gemDate: '2026-12-31',
+  rs: '0.1.23',
   rsDate: '2026-12-31',
-  ts: '0.1.17',
+  ts: '0.1.18',
   tsDate: '2026-12-31',
-  py: '0.1.8',
+  py: '0.1.9',
   pyDate: '2026-12-31',
   canon: '0.3.146',
   canonDate: '2026-12-28',
