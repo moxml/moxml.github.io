@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DOCS_NAV, NAV, SITE, VERSIONS } from '../src/data/site';
+import { INDUSTRY_CONTEXT, ROADMAP_TRACKS, USE_CASES } from '../src/data/ia';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -51,7 +52,7 @@ describe('IA refactor pages', () => {
   };
 
   it('every runtime, use-case and comparison hub has a page', () => {
-    for (const href of ['/why', '/trust', '/capabilities', '/runtimes', '/use-cases', '/compare']) {
+    for (const href of ['/why', '/trust', '/capabilities', '/runtimes', '/use-cases', '/compare', '/roadmap']) {
       expect(pageExists(href), `${href} should have a page`).toBe(true);
     }
     for (const dynamic of [
@@ -60,6 +61,100 @@ describe('IA refactor pages', () => {
       'compare/[slug].astro',
     ]) {
       expect(existsSync(join(root, 'src/pages', dynamic)), `${dynamic} should exist`).toBe(true);
+    }
+  });
+
+  it('footer links to the roadmap', () => {
+    const footer = readFileSync(join(root, 'src/components/Footer.astro'), 'utf8');
+    expect(footer).toContain('href="/roadmap"');
+  });
+
+  it('home page links to the roadmap and new use cases', () => {
+    const home = readFileSync(join(root, 'src/pages/index.astro'), 'utf8');
+    expect(home).toContain('href="/roadmap"');
+    expect(home).toContain('USE_CASES.map');
+  });
+});
+
+describe('SOTA 2027 roadmap data', () => {
+  it('covers every tracked issue with valid status and unique ids', () => {
+    const expected = [
+      'moxml-ruby/issues/968',
+      'moxml-ruby/issues/961',
+      'moxml-ruby/issues/962',
+      'moxml-testsuite/issues/20',
+      'moxml-ruby/issues/963',
+      'moxml-rs/issues/87',
+      'moxml-ruby/issues/964',
+      'moxml-ruby/issues/965',
+      'moxml-ruby/issues/966',
+      'moxml-rs/issues/88',
+      'moxml-ruby/issues/967',
+      'moxml.github.io/issues/56',
+    ];
+    const hrefs = ROADMAP_TRACKS.map((track) => track.issue.href);
+    for (const suffix of expected) {
+      expect(hrefs.some((href) => href.endsWith(suffix)), `roadmap should link ${suffix}`).toBe(true);
+    }
+    expect(new Set(ROADMAP_TRACKS.map((track) => track.id)).size).toBe(ROADMAP_TRACKS.length);
+    for (const track of ROADMAP_TRACKS) {
+      expect(['Shipped', 'In progress', 'Planned']).toContain(track.status);
+      expect(track.title.length).toBeGreaterThan(8);
+      expect(track.baseline.length).toBeGreaterThan(15);
+      expect(track.issue.href).toMatch(/^https:\/\/github\.com\/moxml\//);
+    }
+  });
+
+  it('sources the 2027 industry context with dates and links', () => {
+    const sources = INDUSTRY_CONTEXT.flatMap((item) => item.sources.map((source) => source.href));
+    for (const href of [
+      'https://github.com/web-platform-tests/wpt/tree/master/html/syntax/parsing',
+      'https://developer.chrome.com/docs/web-platform/deprecating-xslt',
+      'https://datatracker.ietf.org/doc/draft-eastlake-rfc9231bis-xmlsec-uris/',
+      'https://www.ferd-net.de/fileadmin/user_upload/FeRD/Downloads/ZUGFeRD_2.6/ZUGFeRD_2-6_Factur-X_1-10_Press_Release_EN.pdf',
+      'https://www.vatcalc.com/germany/france-german-e-invoicing-standard-update/',
+    ]) {
+      expect(sources).toContain(href);
+    }
+    for (const item of INDUSTRY_CONTEXT) {
+      expect(item.date.length).toBeGreaterThan(3);
+      expect(item.body.length).toBeGreaterThan(30);
+      expect(item.sources.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('adds the AI/agent and financial-documents use cases with roadmap labeling', () => {
+    const ai = USE_CASES.find((useCase) => useCase.slug === 'ai-agent-pipelines');
+    const finance = USE_CASES.find((useCase) => useCase.slug === 'financial-documents');
+    expect(ai).toBeDefined();
+    expect(finance).toBeDefined();
+
+    const aiText = [...ai!.approach, ai!.problem].join(' ');
+    expect(aiText).toMatch(/Roadmap:/);
+    expect(aiText).toMatch(/moxml-rs#88/);
+    expect(aiText).toMatch(/not shipped yet/i);
+    expect(ai!.proof.some((item) => item.href === `${SITE.githubRs}/issues/88`)).toBe(true);
+
+    const financeText = [...finance!.approach, finance!.problem].join(' ');
+    expect(financeText).toMatch(/EN 16931/);
+    expect(financeText).toMatch(/Factur-X 1\.10/);
+    expect(financeText).toMatch(/Roadmap:/);
+    expect(financeText).toMatch(/moxml-ruby#966/);
+    expect(finance!.proof.some((item) => item.href === `${SITE.githubRuby}/issues/966`)).toBe(true);
+
+    for (const useCase of USE_CASES) {
+      for (const related of useCase.related) {
+        expect(
+          USE_CASES.some((candidate) => candidate.slug === related),
+          `${useCase.slug} related slug ${related} should exist`,
+        ).toBe(true);
+      }
+      for (const proof of useCase.proof) {
+        expect(
+          proof.href.startsWith('/') || proof.href.startsWith('https://'),
+          `${useCase.slug} proof href ${proof.href} should be internal or https`,
+        ).toBe(true);
+      }
     }
   });
 });
