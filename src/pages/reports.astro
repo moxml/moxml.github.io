@@ -88,7 +88,7 @@ const SUITE_NOTES: Record<string, string> = {
   xmlts:
     'Well-formedness agreement: valid/error tests must be accepted, not-wf must be rejected. invalid tests are well-formed but DTD-invalid — DTD validity is not evaluated and they are not scored.',
   'html5lib-tree-construction':
-    'Exact tree match against the html5lib tree-dump in each .dat file; parser errors are not compared. #script-on tests and fragment contexts not exposed by the fragment API are reported as unsupported, not scored.',
+    'Exact tree match against the html5lib tree-dump in each .dat file; parser errors are not compared. #script-on tests parse with the scripting flag, all fragment contexts (including foreign svg/math) are scored, and template children serialize under the content pseudo-node.',
   xsd:
     'A schemaTest passes when compilation accepts a valid schema or rejects an invalid one; an instanceTest passes when validation matches the catalog verdict. XSD 1.0 contributor sets; XSD 1.1-only groups are skipped.',
 };
