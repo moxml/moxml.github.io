@@ -148,32 +148,32 @@ import { SITE } from '~/data/site';
         <a class="card" href="/roadmap#rust-assurance">
           <span class="card-tag">Memory safety</span>
           <h3>A memory-safe Rust alternative <span class="arrow">→</span></h3>
-          <p>libxml2 is volunteer-maintained after its lead maintainer stepped back in 2025 and carries a CVE backlog, while safe Rust parsers set a 99.9–100% XMLTS bar. moxml ships a Rust core with safe defaults, fuzz and sanitizer gates and SBOMs today; formal assurance, external benchmarks and a libxml2 C ABI lane are on the roadmap.</p>
+          <p>libxml2 is volunteer-maintained after its lead maintainer stepped back in 2025 and carries a CVE backlog, while safe Rust parsers set a 99.9–100% XMLTS bar. moxml ships a Rust core with safe defaults, fuzz/sanitizer/coverage workflows, an assurance model with 8/8 invariant tests, compare-bench lanes and a merged C ABI v1 + libxml2-compatible subset; publishable benchmark records and C ABI CI verification remain.</p>
         </a>
         <a class="card" href="/roadmap#server-side-xslt">
           <span class="card-tag">XSLT migration</span>
           <h3>Server-side XSLT after browser removal <span class="arrow">→</span></h3>
-          <p>Chrome 158 disables XSLT for Stable users outside exceptions (Nov 17 2026) and Chrome 176 ends those exceptions (Aug 17 2027); Microsoft’s server-side XslCompiledTransform is XSLT 1.0-only. The XSLT 2.0/3.0 lane ships on Ruby, Rust and Python; streaming and migration recipes are planned.</p>
+          <p>Chrome 158 disables XSLT for Stable users outside exceptions (Nov 17 2026) and Chrome 176 ends those exceptions (Aug 17 2027); Microsoft’s server-side XslCompiledTransform is XSLT 1.0-only. The XSLT 2.0/3.0 lane ships on Ruby, Rust and Python; a bounded-memory record-window streaming API, browser-XSLT migration examples and a construct matrix are merged. True XSLT 3.0 xsl:stream/accumulators/iterate remain gaps.</p>
         </a>
         <a class="card" href="/roadmap#pqc-xml-security">
           <span class="card-tag">Post-quantum</span>
           <h3>Signed documents that survive 2027 <span class="arrow">→</span></h3>
-          <p>ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA for XAdES, and the IETF XMLDSig URI draft defines ML-DSA, SLH-DSA, ML-KEM and SignatureContext. Classical XMLDSig/XAdES ships on Ruby, Rust and Python; PQ algorithms and archive renewal are planned.</p>
+          <p>ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA for XAdES, and the IETF XMLDSig URI draft defines ML-DSA, SLH-DSA, ML-KEM and SignatureContext. Merged on main: ML-DSA/SLH-DSA + SignatureContext verified on OR13 30/30 in Ruby and Rust, direct ML-KEM 6/6 and XAdES RenewedDigestsV2 in Ruby; Python/TypeScript expose no PQ implementation yet.</p>
         </a>
         <a class="card" href="/roadmap#regulated-documents">
           <span class="card-tag">Regulated XML</span>
           <h3>E-invoicing deadlines are 2027 <span class="arrow">→</span></h3>
-          <p>Germany phases in e-invoice issuance from Jan 1 2027 and France requires SMEs from Sep 1 2027; Factur-X 1.10 / ZUGFeRD 2.6 takes effect Jan 4 2027. EN 16931 needs UBL/CII XSD plus Schematron business rules. XSD and Schematron engines ship with per-runtime availability; packaged vertical recipes are on the roadmap.</p>
+          <p>Germany phases in e-invoice issuance from Jan 1 2027 and France requires SMEs from Sep 1 2027; Factur-X 1.10 / ZUGFeRD 2.6 takes effect Jan 4 2027. EN 16931 needs UBL/CII XSD plus Schematron business rules. Native ISO Schematron, a JSON/SARIF validation CLI and CI-tested EN 16931/Factur-X/XRechnung/XBRL/JATS/TEI/NISO STS/OOXML/ODF/EPUB recipes are merged and ship with moxml-ruby 0.6.97.</p>
         </a>
         <a class="card" href="/roadmap#agent-mcp">
           <span class="card-tag">Agents</span>
           <h3>Deterministic XML for agent loops <span class="arrow">→</span></h3>
-          <p>Agents need exact namespaces, schema validation and structured errors rather than text edits. moxml ships schema-aware LSP, formatter, CLI, validation and canonicalization today; a first-party MCP server and schema oracle for allowed children, attributes and types are planned.</p>
+          <p>Agents need exact namespaces, schema validation and structured errors rather than text edits. moxml ships schema-aware LSP, formatter, CLI, validation and canonicalization today, and the merged moxml mcp --stdio server + XSD schema oracle provide 12 deterministic tools (6 integration + 7 unit tests). Published as moxml-rs v0.1.24 GitHub release; crates.io publish pending; stdio-only and DTD/XAdES/merge unsupported.</p>
         </a>
         <a class="card" href="/reports">
           <span class="card-tag">Conformance transparency</span>
           <h3>Published baseline, honest targets <span class="arrow">→</span></h3>
-          <p>Current published reports: HTML5 html5lib tree construction 96.37% Ruby / 96.09% Rust, XSD 1.0 97.72% / 97.59%, XMLTS 82.66% / 59.29%. The legacy html5lib suite is frozen at 1.1; adopting WPT and closing XMLTS/XSD gaps are P0 roadmap items.</p>
+          <p>Current published reports: WPT HTML5 tree construction 91.81% Ruby / 91.56% Rust and legacy html5lib 96.93% / 96.65%, XSD 1.0 97.72% / 97.59%, XMLTS applicable 99.90% Ruby / 66.44% Rust. Merged engine PR #2622 measured 98.52% WPT Ruby (29 remaining), and C14N/XPath fixes measured 73/76 Ruby on main; the capability matrix records 16 gaps across four runtimes.</p>
         </a>
       </div>
       <p class="sec-lede" style="margin-top:1.8rem; margin-bottom:0">

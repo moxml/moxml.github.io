@@ -6,39 +6,44 @@ import { SITE } from '~/data/site';
 
 <BaseLayout
   title="C — moxml docs"
-  description="The moxml C library: a stable C ABI over the same leptris, yeptris and teptris engines and model. On the roadmap."
+  description="The moxml C library: a stable C ABI over the Rust engine and moxml processing model, with a documented libxml2-compatible migration subset."
 >
   <DocsShell
     crumb="C"
     title="C — the C library"
-    lede="A C library exposes the same engines and the same model over a stable C ABI. It is on the roadmap."
+    lede="A stable C ABI exposes the moxml processing model and Rust engine to C and C++ code, with a documented libxml2-compatible migration subset."
   >
     <h2>Status</h2>
-    <p> <span class="pill periwinkle">roadmap</span> The C library will bind
-      the engines through a stable <strong>C ABI</strong>, giving C programs
-      the same processing model and the same committed answers as the
-      language runtimes. No header or package is published yet.
+    <p> <span class="pill periwinkle">ABI v1</span> <code>moxml-c</code> ABI v1 is
+      implemented: parse/serialize, canonicalization and digest, XPath 1.0, XSD
+      validation and XSLT over the Rust <code>moxml</code> engine. A
+      <strong>libxml2-compatible subset</strong> (parse/tree, XPath 1.0, XSD) ships
+      behind the same library with a published compatibility matrix and migration
+      guide. It is a documented subset, not a claim of full libxml2 replacement.
     </p>
 
-    <h2>What it will be</h2>
+    <h2>What it provides</h2>
     <ul>
-      <li>One stable ABI over the leptris, yeptris and teptris engines.</li>
-      <li>The same processing model — not a C-specific dialect.</li>
-      <li>XML, JSON, TOML and YAML over one document model.</li>
-      <li>The natural substrate for other language runtimes.</li>
+      <li>Opaque handles and a stable ABI v1 with options-struct size fields, panic-safe FFI, typed error codes and explicit free functions.</li>
+      <li>Safe defaults matching the untrusted-document profile: DOCTYPE rejected unless opted in, external entities never resolved, entity-expansion and depth caps.</li>
+      <li>Core <code>moxml_*</code> API plus forwarding <code>libxml/*.h</code> headers for the supported migration subset.</li>
+      <li>A pkg-config template and C, C++ and libxml2-compat test suites; sanitized C/C++ boundary tests are wired into CI.</li>
     </ul>
 
-    <h2>Why a C library</h2>
+    <h2>Migration scope</h2>
     <p>
-      A C ABI is the widest interoperation boundary available: every language
-      that speaks C can bind it, and systems code can embed it without a
-      runtime. The C library makes the engine reachable from the whole of
-      that surface.
+      The libxml2 compatibility layer covers common parse/tree, XPath 1.0 and XSD
+      entry points. Streaming SAX, libxslt C API, catalog/XInclude APIs, error
+      callbacks and mutation-to-XPath/XSD sync are explicitly listed as unsupported
+      in the migration guide; use the core <code>moxml_*</code> API for those cases.
+      The ABI v1 adoption decision is documented in the same guide.
     </p>
 
-    <h2>Follow along</h2>
+    <h2>Read and build</h2>
     <ul>
       <li>Source: <a href={SITE.githubC}>moxml/moxml-c</a></li>
+      <li><a href={`${SITE.githubC}/blob/main/docs/libxml2-migration.md`}>libxml2 compatibility matrix and migration guide</a> — supported subset, safe-default differences and adoption path.</li>
+      <li><a href={`${SITE.githubC}/blob/main/include/moxml.h`}>Public C header</a> and <a href={`${SITE.githubC}/blob/main/README.md`}>README</a>.</li>
       <li><a href="/docs/architecture">Architecture</a> — the engines, the model, and the runtimes.</li>
       <li><a href="/docs/conformance">Conformance</a> — the shared executable contract.</li>
       <li><a href="/changelog">Changelog</a> — releases as they ship.</li>

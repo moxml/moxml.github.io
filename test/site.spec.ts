@@ -74,6 +74,21 @@ describe('IA refactor pages', () => {
     expect(home).toContain('href="/roadmap"');
     expect(home).toContain('USE_CASES.map');
   });
+
+  it('C docs reflect ABI v1 and the libxml2 migration subset', () => {
+    const cPage = readFileSync(join(root, 'src/pages/docs/c.astro'), 'utf8');
+    expect(cPage).toContain('ABI v1');
+    expect(cPage).toContain('libxml2');
+    expect(cPage).not.toContain('On the roadmap');
+    expect(cPage).not.toContain('No header or package is published yet');
+  });
+
+  it('capability docs include Ruby Schematron and link the generated matrix', () => {
+    const caps = readFileSync(join(root, 'src/pages/docs/capabilities.astro'), 'utf8');
+    expect(caps).toContain('Moxml::Schematron::Schema');
+    expect(caps).toContain('capability-matrix.json');
+    expect(caps).toContain('16 documented gaps');
+  });
 });
 
 describe('SOTA 2027 roadmap data', () => {
@@ -126,22 +141,24 @@ describe('SOTA 2027 roadmap data', () => {
     }
   });
 
-  it('adds the AI/agent and financial-documents use cases with roadmap labeling', () => {
+  it('describes the merged AI/agent and financial-documents capabilities with honest release state', () => {
     const ai = USE_CASES.find((useCase) => useCase.slug === 'ai-agent-pipelines');
     const finance = USE_CASES.find((useCase) => useCase.slug === 'financial-documents');
     expect(ai).toBeDefined();
     expect(finance).toBeDefined();
 
     const aiText = [...ai!.approach, ai!.problem].join(' ');
-    expect(aiText).toMatch(/Roadmap:/);
+    expect(aiText).toMatch(/MCP server/);
     expect(aiText).toMatch(/moxml-rs#88/);
-    expect(aiText).toMatch(/not shipped yet/i);
+    expect(aiText).toMatch(/Ships in moxml-rs 0\.1\.24/);
+    expect(aiText).toMatch(/crates\.io publish pending/);
     expect(ai!.proof.some((item) => item.href === `${SITE.githubRs}/issues/88`)).toBe(true);
 
     const financeText = [...finance!.approach, finance!.problem].join(' ');
     expect(financeText).toMatch(/EN 16931/);
     expect(financeText).toMatch(/Factur-X 1\.10/);
-    expect(financeText).toMatch(/Roadmap:/);
+    expect(financeText).toMatch(/native ISO Schematron/i);
+    expect(financeText).toMatch(/moxml-ruby 0\.6\.97/);
     expect(financeText).toMatch(/moxml-ruby#966/);
     expect(finance!.proof.some((item) => item.href === `${SITE.githubRuby}/issues/966`)).toBe(true);
 
