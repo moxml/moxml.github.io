@@ -3,7 +3,7 @@ import { codeToHtml } from 'shiki';
 import BaseLayout from '~/components/BaseLayout.astro';
 import Logo from '~/components/Logo.astro';
 import CodeTabs from '~/components/CodeTabs.vue';
-import { SITE, VERSIONS } from '~/data/site';
+import { VERSIONS } from '~/data/site';
 import { RUNTIMES, USE_CASES, COMPARISONS, CAPABILITY_GROUPS } from '~/data/ia';
 import { REPORTS } from '~/data/reports';
 
@@ -69,9 +69,7 @@ const reportImpls = (
   REPORTS as unknown as { implementations: Record<string, ReportImpl>; generated_at: string }
 ).implementations;
 const rubyReport = reportImpls['moxml-ruby'];
-const rsReport = reportImpls['moxml-rs'];
 const html5Ruby = rubyReport?.suites['html5lib-tree-construction']?.metrics;
-const html5Rs = rsReport?.suites['html5lib-tree-construction']?.metrics;
 const xsdRuby = rubyReport?.suites['xsd']?.metrics;
 const fmtRate = (rate?: number) => (rate === undefined ? '—' : `${(rate * 100).toFixed(2)}%`);
 const reportDate = (
