@@ -8,12 +8,12 @@ import { SITE } from '~/data/site';
 
 <BaseLayout
   title="Compare and diff — canon docs"
-  description="canon comparison: the DOM positional comparator and the semantic signature-based tree diff — two separate pipelines, their profiles, match options, difference classification and output modes."
+  description="canon comparison: the DOM positional comparator and the semantic signature-based tree diff — two separate pipelines, their profiles, match options, depth rules, difference classification, output modes, the redline HTML report, change explanations, e-invoicing profiles and hazard limits."
 >
   <DocsShell
     crumb="canon / Compare and diff"
     title="Compare and diff — two algorithms, two questions"
-    lede="canon answers semantic equivalence with two deliberately separate engines: the DOM comparator (the default, positional, O(n)) and the semantic tree diff (signature matching, operations). They accept different options, produce different intermediate representations and solve different problems."
+    lede="canon answers semantic equivalence with two deliberately separate engines: the DOM comparator (the default, positional, O(n)) and the semantic tree diff (signature matching, operations). They accept different options, produce different intermediate representations and solve different problems — and the same diff data feeds the redline report, change explanations and e-invoicing profiles."
   >
     <Callout kind="warn">
       <p>
@@ -134,6 +134,73 @@ result.preprocessed_strings`} />
       dimension set.
     </p>
 
+    <h3>Depth options — Unicode, numeric tolerance, semantic types</h3>
+    <p>
+      Three opt-in options refine value comparison beyond the dimension behaviors. They are
+      <strong>comparison-only</strong>: they never alter canonical forms, digests or
+      serialization, and all three resolve to inert defaults in every shipped profile and for
+      every format, so existing comparisons are unchanged unless an option is explicitly enabled.
+    </p>
+    <table>
+      <thead><tr><th>Option</th><th>Default</th><th>Values</th><th>Applies to</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><code>unicode_normalization</code></td>
+          <td><code>:none</code></td>
+          <td><code>:none</code>, <code>:nfc</code>, <code>:nfd</code>, <code>:nfkc</code>, <code>:nfkd</code></td>
+          <td>XML/HTML text content; JSON/YAML string values</td>
+        </tr>
+        <tr>
+          <td><code>numeric_tolerance</code></td>
+          <td><code>0</code></td>
+          <td>non-negative Numeric (absolute), or <code>&#123; absolute:, relative: &#125;</code></td>
+          <td>XML/HTML text content and attribute values; JSON/YAML numbers</td>
+        </tr>
+        <tr>
+          <td><code>semantic_types</code></td>
+          <td><code>false</code></td>
+          <td><code>true</code>, <code>false</code></td>
+          <td>XML/HTML numeric-looking text; JSON/YAML numbers</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      They resolve by the same precedence as dimensions (explicit <code>match:</code> &gt; profile
+      &gt; global options &gt; format defaults) and compose. <code>unicode_normalization</code>
+      normalizes compared text before whitespace collapsing (never attribute values or mapping
+      keys). <code>numeric_tolerance</code> compares numbers numerically with the symmetric
+      formula <code>|a − b| ≤ absolute + relative × max(|a|, |b|)</code> using exact Rational
+      arithmetic (so <code>9007199254740993</code> and <code>9007199254740992</code> differ by
+      1, not 0); JSON/YAML strings are never coerced into numbers. <code>semantic_types</code>
+      treats canonically equivalent scalar representations as equal exactly — JSON/YAML
+      <code>1</code>, <code>1.0</code> and <code>1e0</code> compare equal, while numbers vs
+      strings and booleans stay distinct, and <code>NaN</code> is never equal to
+      <code>NaN</code>. Differences that vanish under an option are classified as
+      formatting-only (XML/HTML) or omitted (JSON/YAML), and the semantic algorithm emits no
+      operation for values within tolerance.
+    </p>
+    <CodeBlock lang="ruby" title="depth-options.rb" code={`Canon::Comparison.equivalent?(
+  "<r><a>caf\\u00E9</a><b>1.0000000001</b></r>",
+  "<r><a>cafe\\u0301</a><b>1.0</b></r>",
+  match: {
+    unicode_normalization: :nfc,
+    numeric_tolerance: 1e-9,
+    semantic_types: true,
+  },
+) # => true
+
+Canon::Comparison.equivalent?('{"n":1.0}', '{"n":1.0000000001}',
+  format: :json, match: { numeric_tolerance: 1e-9 })   # => true
+Canon::Comparison.equivalent?('{"s":"1.0"}', '{"s":"1.0000000001"}',
+  format: :json, match: { numeric_tolerance: 1e-9 })   # => false`} />
+    <p>
+      The depth options are a Ruby 0.3.156 feature. The Python (0.1.4) binding exposes
+      per-dimension match options and custom <code>ProfileDefinition</code>s, the TypeScript
+      (0.1.0) wrapper exposes per-dimension match options, and canon-rs 0.1.12 exposes profiles
+      and per-dimension overrides to wasm as <code>diff_options</code> /
+      <code>equivalent_options</code>.
+    </p>
+
     <h2>Semantic tree diff</h2>
     <p>
       The semantic algorithm computes node signatures and matches nodes across the two trees
@@ -217,16 +284,195 @@ result.matching       # => matched node pairs`} />
         <code>tree_diff_matching</code>.
       </li>
       <li>
-        <strong>CLI:</strong> <code>canon diff a.xml b.xml --verbose</code>,
+        <strong>CLI (2.0):</strong> <code>canon diff a.xml b.xml --verbose</code>,
         <code>--show-diffs normative</code>, <code>--diff-algorithm semantic</code>,
-        <code>--match-profile spec_friendly</code>.
+        <code>--match-profile spec_friendly</code>. <code>--output-format text|json|unified|sarif</code>
+        selects the report: the versioned <code>diff-v1</code> JSON document
+        (<a href={`${SITE.githubCanon}/blob/main/docs/schemas/diff-v1.schema.json`}>diff-v1.schema.json</a>),
+        a standard unified diff of the pretty-printed documents, or a SARIF 2.1.0 log for GitHub
+        code scanning (<code>ruleId</code> <code>canon/&lt;dimension&gt;</code>; severity
+        <code>normative</code> → error, <code>informative</code> → warning, <code>formatting</code>
+        → note). <code>--recursive DIR1 DIR2</code> compares two trees file by file with
+        <code>--ignore</code> globs and reports each side's tree digest. Exit codes:
+        <code>0</code> equivalent, <code>1</code> different (<code>--no-exit-code</code> turns
+        that into <code>0</code>), <code>2</code> error.
       </li>
     </ul>
+
+    <h2>Redline HTML report</h2>
+    <p>
+      <code>Canon::Redline</code> renders change-marked diffs: inline word-level
+      <code>&lt;ins&gt;</code> and <code>&lt;del&gt;</code> marks around changed text, and a
+      self-contained HTML report with a summary header, a structured change list, moved-block
+      annotations and a unified or side-by-side document redline. The renderer is pure Ruby
+      (no new gem dependencies), produces byte-for-byte deterministic output (no timestamps, no
+      random identifiers) and escapes every document-derived string, so untrusted input is safe
+      to render.
+    </p>
+    <ul>
+      <li>
+        <strong>Word-level marking:</strong> text is tokenized losslessly into word runs,
+        whitespace runs and punctuation (one character per token for scripts without word
+        separators), aligned with a deterministic longest-common-subsequence diff and coalesced
+        into <code>&#123;equal, delete, insert&#125;</code> segments. <code>Canon::Redline.mark(diff_node)</code>
+        attaches the <code>MarkSet</code> to a <code>DiffNode</code>;
+        <code>Canon::Redline.mark_all</code> marks a whole differences array.
+      </li>
+      <li>
+        <strong>Report:</strong> <code>Canon::Redline::Report</code> combines change entries (one
+        per difference, with path, kind, dimension, reason, normative/informative/formatting
+        flags and before/after text), moved blocks from semantic <code>MOVE</code> operations,
+        and the aligned line-level document redline. XML/HTML paths are element paths; JSON/YAML
+        paths are RFC 6901 JSON Pointers. Views: <code>:unified</code> (default),
+        <code>:side_by_side</code>, <code>:both</code>; <code>show_diffs:</code> accepts
+        <code>:all</code>, <code>:normative</code> or <code>:informative</code> and a CSS-only
+        checkbox hides non-normative entries.
+      </li>
+      <li>
+        <strong>CLI:</strong> <code>canon diff old.xml new.xml --report redline|html --output report.html</code>
+        (also <code>--side-by-side</code>); exit <code>0</code> equivalent, <code>1</code>
+        different, matching <code>canon diff</code>.
+      </li>
+      <li>
+        <strong>Bounded work:</strong> alignment budgets (<code>SequenceDiff::DEFAULT_MAX_CELLS</code>
+        2,000,000 word cells; <code>LineDiff::MAX_DP_CELLS</code> 4,000,000 line cells) fall back to
+        a coarse but still lossless delete-all-then-insert-all script past the budget.
+      </li>
+    </ul>
+    <CodeBlock lang="ruby" title="redline.rb" code={`html = Canon::Redline.report(xml1, xml2, format: :xml)
+html = Canon::Redline.report(xml1, xml2, format: :xml, view: :side_by_side)
+html = Canon::Redline.report(json1, json2, format: :json, show_diffs: :normative)
+File.write("report.html", html)`} />
+    <p>
+      Reference: <a href={`${SITE.githubCanon}/blob/main/docs/features/diff-formatting/redline-report.adoc`}>docs/features/diff-formatting/redline-report.adoc</a>.
+    </p>
+
+    <h2>Change explanations</h2>
+    <p>
+      <code>canon explain</code> (and <code>Canon::Explain</code>) answers the follow-up
+      question — “what changed, in plain language?” — as an optional explanation layer built
+      strictly on top of canon's deterministic diff. The deterministic summary is generated
+      locally and offline from the diff result alone; an optional provider adapter (an LLM
+      endpoint or any callable) can rewrite the structured summary as a narrative, disabled by
+      default. The layer never changes equivalence, canonical form or digest results, and it never
+      sends the documents themselves — only the structured change summary.
+    </p>
+    <ul>
+      <li>
+        <strong>Ruby API:</strong> <code>Canon::Explain.summary(first, second, format:, profile:)</code>
+        returns a <code>Canon::Explain::Summary</code> with <code>equivalent?</code>,
+        <code>counts</code> (<code>total</code>, <code>normative</code>, <code>informative</code>,
+        <code>formatting</code>, <code>added</code>, <code>removed</code>, <code>changed</code>,
+        <code>reordered</code>) and <code>changes</code> (each a <code>Canon::Explain::Change</code>
+        with <code>path</code>, <code>kind</code> <code>:added|:removed|:changed|:reordered|:formatting</code>,
+        <code>dimension</code>, <code>normative</code>, <code>before</code>/<code>after</code>,
+        <code>reason</code> and deterministic <code>description</code>). <code>summary.text</code>
+        is the offline narrative, <code>summary.to_json</code> the compact structured form.
+      </li>
+      <li>
+        <strong>CLI:</strong> <code>canon explain FILE1 FILE2 [--format] [--profile] [--json]
+        [--redact VALUE] [--provider-endpoint URL]</code>. <code>--redact</code> masks every
+        occurrence of a value as <code>[REDACTED]</code> before anything is sent or printed; the
+        provider adapter is opt-in (also <code>CANON_EXPLAIN_ENDPOINT</code>,
+        <code>CANON_EXPLAIN_MODEL</code>, <code>CANON_EXPLAIN_API_KEY</code>). Exit <code>0</code>
+        equivalent, <code>1</code> different (and on errors).
+      </li>
+    </ul>
+    <CodeBlock lang="bash" code={`canon explain old.json new.json
+# The two json documents differ: 1 change (1 changed).
+# - Changed value at b: 2 → 3.
+
+canon explain a.xml b.xml --profile spec_friendly
+canon explain old.json new.json --json --redact "secret-token"`} />
+    <p>
+      Reference: <a href={`${SITE.githubCanon}/blob/main/docs/features/explain.adoc`}>docs/features/explain.adoc</a>.
+    </p>
+
+    <h2>E-invoicing profiles — EN 16931</h2>
+    <p>
+      <code>Canon::Profiles::Einvoice</code> supplies deterministic canonical form and digest for
+      UBL 2.1 Invoice/CreditNote and UN/CEFACT CII XML (including the XML part of Factur-X),
+      line-ID keyed faceted invoice comparison with exact decimal tolerance, and validation hooks.
+      It is an engineering contract for canonical bytes, comparison reports and validation-result
+      ingestion — it does not bundle XSD or Schematron rule files and does not implement EN 16931
+      business rules itself.
+    </p>
+    <ul>
+      <li>
+        <strong>Profiles:</strong> <code>:ubl_invoice</code>, <code>:ubl_credit_note</code>,
+        <code>:cii</code> (with <code>:facturx</code> as an alias for <code>:cii</code>);
+        <code>detect_profile</code> resolves the profile from the root element's namespace URI
+        and local name; <code>facturx?</code> / <code>facturx_level</code> read the Factur-X
+        guideline URN. Selectors are case-insensitive and accept hyphens
+        (<code>ubl-invoice</code>).
+      </li>
+      <li>
+        <strong>Canonical digest:</strong> <code>E.digest(xml, profile: :ubl_invoice)</code> —
+        byte-deterministic canonical XML and its OpenSSL hex digest, stable across formatting,
+        namespace-prefix, attribute-order and unused-namespace-declaration edits. A recursive
+        batch digest (<code>digest_tree</code>) covers invoice directories with a manifest.
+      </li>
+      <li>
+        <strong>Faceted compare:</strong> line items align by line ID, supplier/customer parties
+        by role and identity, monetary totals compare with exact decimal arithmetic and an
+        optional tolerance (<code>E.compare(old_xml, new_xml, tolerance: "0.01")</code>), reported
+        as structured differences.
+      </li>
+      <li>
+        <strong>Validation hooks:</strong> <code>E.validate(xml)</code> ingests Schematron SVRL
+        results (<code>schematron_result:</code>), XSD results (<code>xsd_result:</code>), pluggable
+        validator callables (<code>validators:</code>) and an optional external validator command.
+      </li>
+      <li>
+        <strong>CLI:</strong> <code>canon digest --format xml --profile ubl-invoice invoice.xml</code>,
+        <code>canon diff --format xml --profile cii old.xml new.xml --tolerance 0.01 --json</code>.
+        <code>canon digest</code> accepts <code>--schematron-result FILE</code>,
+        <code>--xsd-result FILE</code> and <code>--validator-command CMD</code>;
+        <code>canon diff</code> accepts <code>--validator-command CMD</code> (run against each
+        input document, with the validation results reported alongside the diff). Exit
+        <code>0</code> equivalent and valid, <code>1</code> different, invalid validation or error.
+      </li>
+    </ul>
+    <CodeBlock lang="ruby" title="einvoice.rb" code={`E = Canon::Profiles::Einvoice
+
+E.digest(xml, profile: :ubl_invoice)             # canonical digest
+E.compare(old_xml, new_xml, tolerance: "0.01")   # faceted, line-ID keyed diff
+E.validate(xml, schematron_result: svrl)         # validation report`} />
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/e-invoicing.adoc`}>docs/_references/e-invoicing.adoc</a>.
+    </p>
+
+    <h2>Hazard limits</h2>
+    <p>
+      Untrusted documents are attacker-controlled input. canon bounds the work on every lane with
+      one error taxonomy: a limit breach raises <code>Canon::SizeLimitExceededError</code>
+      carrying <code>limit_type</code> and <code>actual</code>/<code>limit</code> — the per-format
+      knobs live on <code>Canon::Config.instance.&lt;format&gt;.diff</code> and are readable from
+      <code>CANON_&lt;KEY&gt;</code> / <code>CANON_&lt;FORMAT&gt;_DIFF_&lt;KEY&gt;</code> environment
+      variables. Defaults: <code>max_file_size</code> 5 MB, <code>max_node_count</code> 10,000,
+      <code>max_depth</code> 1,000 (clamped to the engine caps: XML 256, JSON 999, YAML 1,000, HTML
+      unbounded with a source-nesting scanner), <code>max_diff_lines</code> 10,000 (a truncation,
+      not an exception). <code>Canon::Limits</code> is the single home for the constants and the
+      effective-limit logic; external entities are never resolved, DTD ATTLIST defaults are off by
+      default, YAML alias expansion is counted, and XML entity expansion is capped by
+      <code>MAX_ENTITY_AMPLIFICATION</code> 10.
+    </p>
+    <p>
+      The full per-lane matrix, including CBOR (<code>:cbor_depth</code>/<code>:cbor_nodes</code>),
+      RDFC-1.0 (<code>:rdfc_quads</code>/<code>:rdfc_depth</code> and the poison-graph work
+      budget), streaming lanes and recommended production settings, is
+      <a href={`${SITE.githubCanonRefs}/hazard-limits.adoc`}>docs/_references/hazard-limits.adoc</a>;
+      see also <a href="/docs/canon/signing-and-verification#hazard-limits">Signing and verification</a>.
+    </p>
 
     <h2>Reference</h2>
     <ul>
       <li><a href={`${SITE.githubCanonRefs}/comparison-theory.adoc`}>docs/_references/comparison-theory.adoc</a> — the dimension registry and profile semantics, reviewed against the implementation.</li>
-      <li><a href={`${SITE.githubCanon}/tree/main/docs`}>docs/advanced/</a> — diff pipeline, classification and semantic report notes.</li>
+      <li><a href={`${SITE.githubCanon}/blob/main/docs/features/match-options/index.adoc`}>docs/features/match-options/</a> — match dimensions, profiles and the depth options.</li>
+      <li><a href={`${SITE.githubCanonRefs}/hazard-limits.adoc`}>docs/_references/hazard-limits.adoc</a> — parse-hardening limits, error taxonomy and production settings.</li>
+      <li><a href={`${SITE.githubCanon}/blob/main/docs/features/diff-formatting/redline-report.adoc`}>docs/features/diff-formatting/redline-report.adoc</a> — the redline HTML report.</li>
+      <li><a href={`${SITE.githubCanon}/blob/main/docs/features/explain.adoc`}>docs/features/explain.adoc</a> — change explanations and data handling.</li>
+      <li><a href={`${SITE.githubCanonRefs}/e-invoicing.adoc`}>docs/_references/e-invoicing.adoc</a> — EN 16931 profiles and CLI recipes.</li>
       <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon/patch-and-merge">Patch and merge</a>.</li>
     </ul>
   </DocsShell>

@@ -7,7 +7,7 @@ import { SITE } from '~/data/site';
 
 <BaseLayout
   title="Canonical forms — canon docs"
-  description="canon's canonical form per format: XML C14N 1.1, Exclusive C14N and subset, HTML whitespace law, RFC 8785 JCS, key-sorted YAML, RFC 8949 §4.2.1 deterministic CBOR and RDFC-1.0 canonical N-Quads — with per-runtime availability."
+  description="canon's canonical form per format: XML C14N 1.1, Exclusive C14N and subset, HTML whitespace law, RFC 8785 JCS, key-sorted YAML, TOML 1.1, multi-document streams, RFC 8949 §4.2.1 deterministic CBOR, RDFC-1.0 canonical N-Quads and JSON-LD — with per-runtime availability."
 >
   <DocsShell
     crumb="canon / Canonical forms"
@@ -48,16 +48,34 @@ import { SITE } from '~/data/site';
           <td>Ruby, Rust, Python, C ABI; TypeScript/wasm refuses YAML (no freestanding YAML wasm build yet).</td>
         </tr>
         <tr>
+          <td><strong>TOML</strong></td>
+          <td>TOML 1.1 canonical form</td>
+          <td>Keys sorted in Unicode code point order at every level; inline tables normalized to <code>[section]</code>s, arrays of inline tables to <code>[[array-of-tables]]</code>; canonical basic-string escapes; decimal integers; ECMAScript shortest floats (<code>-0.0</code> → <code>0.0</code>); canonical RFC 3339 date-times; one blank line between sections; output is valid TOML 1.0. Hazard limits <code>MAX_DEPTH</code> 512, <code>MAX_NODES</code> 1,000,000.</td>
+          <td>Ruby 0.3.156 (teptris engine; lazily loaded), Rust 0.1.12 (<code>Format::Toml</code>), C ABI (format <code>toml</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>YAML multi-document / JSON Lines</strong></td>
+          <td>Deterministic framing of single-document canonical forms</td>
+          <td>YAML <code>---</code> streams: each document canonicalized by the key-sorted YAML form, concatenated; JSON Lines / NDJSON: one RFC 8785 JCS record per line, with a sorted-set (<code>sorted: true</code>) mode. Document-count-aware equivalence; hazard limits <code>MAX_DOCUMENTS</code> / <code>MAX_RECORDS</code> 1,000,000, <code>MAX_RECORD_BYTES</code> 64 MiB.</td>
+          <td>Ruby 0.3.156; Rust 0.1.12; wasm JSON Lines only (YAML multi-document refused in wasm); Python and TypeScript not wrapped yet.</td>
+        </tr>
+        <tr>
           <td><strong>CBOR</strong></td>
           <td>RFC 8949 §4.2.1 core deterministic encoding</td>
           <td>Shortest argument encoding, definite lengths only, map keys sorted bytewise on their deterministic encodings, shortest float, canonical NaN <code>0xf9 7e00</code>; tags preserved; hazard limits <code>MAX_DEPTH</code> 128, <code>MAX_NODES</code> 1,000,000.</td>
-          <td>Rust 0.1.10, wasm, C ABI; Ruby in review (PR #474).</td>
+          <td>Ruby 0.3.156, Rust 0.1.10, wasm, C ABI; Python 0.1.4 and TypeScript 0.1.0 wrappers.</td>
         </tr>
         <tr>
           <td><strong>RDF</strong></td>
           <td>RDFC-1.0 — canonical N-Quads</td>
           <td>Strict RDF 1.1 N-Quads parse; canonical issuer, first-degree hashes, N-degree refinement; canonical N-Quads serializer (sorted statements, Appendix A escaping, <code>xsd:string</code> omitted); hazard limits <code>MAX_QUADS</code> 1,000,000, depth 512, work-budget poison-graph guard.</td>
-          <td>Rust 0.1.11, wasm, C ABI; Ruby in review (PR #475).</td>
+          <td>Ruby 0.3.156, Rust 0.1.11, wasm, C ABI; Python 0.1.4 and TypeScript 0.1.0 wrappers.</td>
+        </tr>
+        <tr>
+          <td><strong>JSON-LD</strong></td>
+          <td>JSON-LD 1.1 expansion to RDF, then RDFC-1.0 canonical N-Quads</td>
+          <td>W3C JSON-LD 1.1 Expansion and Deserialize-to-RDF algorithms; native numbers in canonical XSD lexical form; <code>@json</code> literals canonicalized with JCS; <code>@direction</code> as <code>i18n-datatype</code> or <code>compound-literal</code>; static offline context loader (remote contexts refused); hazard limits <code>MAX_DEPTH</code> 128, <code>MAX_NODES</code> / <code>MAX_QUADS</code> 1,000,000, <code>MAX_CONTEXT_DEPTH</code> 16.</td>
+          <td>Ruby 0.3.156, Rust 0.1.12, wasm, C ABI (<code>canon_jsonld_*</code>).</td>
         </tr>
       </tbody>
     </table>
@@ -143,6 +161,63 @@ import { SITE } from '~/data/site';
       Reference: <a href={`${SITE.githubCanonRefs}/yaml-canonical-form.adoc`}>docs/_references/yaml-canonical-form.adoc</a>.
     </p>
 
+    <h2>TOML — TOML 1.1 canonical form</h2>
+    <p>
+      TOML has many surface spellings for one data model — dotted keys vs <code>[table]</code>
+      headers, inline tables vs sections, literal vs basic strings, hex/octal/binary integers,
+      <code>3e5</code> vs <code>300000.0</code>. <code>Canon::Toml</code> parses TOML 1.1 on the
+      <code>teptris</code> engine (loaded lazily on first use; <code>Canon::Toml.available?</code>
+      reports presence, and engine-backed calls raise <code>Canon::TomlUnavailableError</code> when
+      the gem is not installed) and emits one canonical TOML form: every table's keys sorted in
+      Unicode code point order at every level, inline tables at member position normalized to
+      <code>[section]</code>s (arrays of inline tables to <code>[[array-of-tables]]</code>),
+      canonical basic-string escapes, decimal integers (<code>-0</code> normalizes to
+      <code>0</code>), ECMAScript shortest floats with <code>-0.0</code> normalizing to
+      <code>0.0</code>, canonical RFC 3339 date-times (uppercase <code>T</code>/<code>Z</code>,
+      always-present seconds, trimmed fractional zeros), one blank line between sections and
+      exactly one trailing newline. The canonical output is valid TOML 1.0, so it parses back to
+      the same data model in any TOML 1.0 parser.
+    </p>
+    <p>
+      Entry points: <code>Canon::Toml.canonical_form</code>, <code>canonical_digest</code>,
+      <code>equivalent?</code>, <code>diff</code> (<code>strict_key_order:</code>),
+      <code>parse</code>, <code>format</code> and <code>value_text</code>, with the top-level
+      wrappers <code>Canon.toml_canonical_form</code> / <code>toml_canonical_digest</code> /
+      <code>toml_equivalent?</code> / <code>toml_diff</code>. <code>Canon::Patch</code> accepts
+      <code>format: :toml</code>. Equivalence is defined over the TOML data model: integer and
+      float are different types (<code>1</code> is not <code>1.0</code>), all NaNs are equal,
+      <code>-0.0</code> equals <code>0.0</code>, and date-times compare by kind and fields. Hazard
+      limits raise <code>Canon::SizeLimitExceededError</code> with
+      <code>limit_type: :toml_depth</code> (<code>MAX_DEPTH</code> 512) or <code>:toml_nodes</code>
+      (<code>MAX_NODES</code> 1,000,000). canon-rs 0.1.12 defines the same bytes as
+      <code>Format::Toml</code>.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/toml-canonical-form.adoc`}>docs/_references/toml-canonical-form.adoc</a>.
+    </p>
+
+    <h2>Multi-document streams — YAML multi-document and JSON Lines</h2>
+    <p>
+      Neither stream is a new format: every document (or record) is canonicalized by its existing
+      single-document canonicalizer — key-sorted canonical YAML for <code>---</code>-separated
+      YAML streams, RFC 8785 JCS for JSON Lines / NDJSON records — and the stream canonical form
+      is the deterministic framing of those canonical documents.
+      <code>Canon::Multidoc::Yaml</code> exposes <code>canonical_form</code>,
+      <code>canonical_digest</code>, <code>digests</code> (one per document) and
+      <code>equivalent?</code>, which is document-count-aware (a trailing <code>---</code> opens
+      one more null document). <code>Canon::Multidoc::Jsonl</code> adds the sorted-set
+      <code>sorted: true</code> mode (a sorted multiset: duplicates are preserved and hash twice)
+      and the streaming <code>canonicalize_io</code> / <code>digest_io</code> lanes bounded by the
+      longest record. Top-level wrappers: <code>Canon.yaml_multidoc_*</code> and
+      <code>Canon.jsonl_*</code>. Malformed YAML raises <code>Canon::ValidationError</code>;
+      malformed JSON Lines raises <code>Canon::JsonlParseError</code> carrying the 1-based line.
+      Hazard limits <code>MAX_DOCUMENTS</code> / <code>MAX_RECORDS</code> 1,000,000 and
+      <code>MAX_RECORD_BYTES</code> 64 MiB.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/multidoc-streams.adoc`}>docs/_references/multidoc-streams.adoc</a>.
+    </p>
+
     <h2>CBOR — RFC 8949 §4.2.1 core deterministic encoding</h2>
     <p>
       CBOR is binary and lives outside the string-based <code>Format</code> surface: a
@@ -160,14 +235,18 @@ import { SITE } from '~/data/site';
       API: <code>canon_rs::cbor::&#123;canonical_form, canonical_digest, equivalent, diff, parse, parse_strict, encode_deterministic&#125;</code> and root exports
       <code>cbor_canonical_form</code> / <code>cbor_canonical_digest</code> /
       <code>cbor_equivalent</code> / <code>cbor_diff</code>; wasm face and C ABI
-      (<code>canon_cbor_*</code>). Ruby <code>Canon::Cbor</code> is in review (PR #474):
+      (<code>canon_cbor_*</code>). Ruby <code>Canon::Cbor</code> (shipped in 0.3.156):
       <code>Canon::Cbor.canonical_form</code>, <code>canonical_digest</code>,
       <code>equivalent?</code>, <code>diff</code>, <code>parse</code>,
       <code>parse_strict</code>, <code>encode_deterministic</code> and the RFC 8949 §8
-      diagnostic notation.
+      diagnostic notation, plus the <code>Canon.cbor_canonical_form</code> /
+      <code>cbor_canonical_digest</code> / <code>cbor_equivalent?</code> / <code>cbor_diff</code>
+      wrappers. The Python (<code>canon.cbor_canonical_form</code> and friends) and
+      TypeScript (<code>cborCanonicalForm</code> and friends) wrappers ship in canon-py 0.1.4
+      and canon-ts 0.1.0.
     </p>
     <p>
-      Reference: <a href={`${SITE.githubCanon}/pull/474`}>docs/_references/cbor-canonical-form.adoc (PR #474)</a>.
+      Reference: <a href={`${SITE.githubCanonRefs}/cbor-canonical-form.adoc`}>docs/_references/cbor-canonical-form.adoc</a>.
     </p>
 
     <h2>RDF — RDFC-1.0 canonical N-Quads</h2>
@@ -188,12 +267,44 @@ import { SITE } from '~/data/site';
       <code>rdfc_diff</code>; wasm face and C ABI (<code>canon_rdfc_*</code>). The W3C
       <code>rdf-canon</code> suite is vendored (63 SHA-256 eval vectors byte-for-byte, the
       poison-clique refusal and the 20 issued-identifiers-map tests). Ruby
-      <code>Canon::Rdfc</code> is in review (PR #475): <code>Canon::Rdfc.canonicalize</code>,
+      <code>Canon::Rdfc</code> (shipped in 0.3.156): <code>Canon::Rdfc.canonicalize</code>,
       <code>canonicalize_with_identifiers</code>, <code>canonical_digest</code>,
-      <code>equivalent?</code>, <code>diff</code>.
+      <code>equivalent?</code>, <code>diff</code>; the Python (<code>canon.rdfc_canonicalize</code>
+      and friends) and TypeScript (<code>rdfcCanonicalize</code> and friends) wrappers ship in
+      canon-py 0.1.4 and canon-ts 0.1.0.
     </p>
     <p>
-      Reference: <a href={`${SITE.githubCanon}/pull/475`}>docs/_references/rdfc-10.adoc (PR #475)</a>.
+      Reference: <a href={`${SITE.githubCanonRefs}/rdfc-10.adoc`}>docs/_references/rdfc-10.adoc</a>.
+    </p>
+
+    <h2>JSON-LD — expansion to RDF and RDFC-1.0</h2>
+    <p>
+      JSON-LD 1.1 documents are expanded to an RDF dataset and canonicalized under RDFC-1.0, so
+      blank node labels, JSON property order and compaction never change the canonical bytes.
+      <code>Canon::Jsonld.expand</code>, <code>canonical_rdf</code>, <code>canonical_digest</code>
+      and <code>equivalent?</code> (top-level <code>Canon.jsonld_canonical_rdf</code> /
+      <code>jsonld_canonical_digest</code> / <code>jsonld_equivalent?</code>) follow the JSON-LD
+      1.1 Expansion Algorithm and the Deserialize JSON-LD to RDF algorithm: contexts including
+      <code>@base</code>, <code>@vocab</code>, <code>@language</code>, <code>@direction</code>,
+      <code>@version</code> (1.1), scoped contexts and container mappings; lists, reverse
+      properties and named graphs; native numbers in canonical XSD lexical form;
+      <code>@json</code> literals canonicalized with RFC 8785 JCS; and <code>@direction</code>
+      rendered as <code>i18n-datatype</code> or <code>compound-literal</code>.
+    </p>
+    <p>
+      Remote contexts are never fetched: they resolve against the caller's static offline
+      <code>contexts:</code> map or an explicit <code>resolver:</code>, and an unknown remote
+      context raises <code>Canon::JsonLdRemoteContextError</code> (no network access, no SSRF).
+      Hazard limits: <code>MAX_DEPTH</code> 128, <code>MAX_NODES</code> 1,000,000,
+      <code>MAX_QUADS</code> 1,000,000 and <code>MAX_CONTEXT_DEPTH</code> 16. CBOR-LD 1.0 (expected
+      Q1 2027) is a tracking hook only — <code>Canon::Jsonld.cbor_ld_available?</code> is false and
+      <code>cbor_ld_decode</code> / <code>cbor_ld_encode</code> refuse rather than invent encoding
+      rules. canon-rs 0.1.12 exposes the same surface as <code>canon_rs::jsonld</code> with the
+      root functions <code>jsonld_canonical_rdf</code> / <code>jsonld_canonical_digest</code> /
+      <code>jsonld_equivalent</code>, wasm exports and the C ABI <code>canon_jsonld_*</code>.
+    </p>
+    <p>
+      Reference: <a href={`${SITE.githubCanonRefs}/jsonld-and-cborld.adoc`}>docs/_references/jsonld-and-cborld.adoc</a>.
     </p>
 
     <h2>Ruby API</h2>
@@ -213,9 +324,15 @@ Canon.format("z: 3\\na: 1\\n", :yaml)          # key-sorted
 # RFC 8785 alone
 Canon::Json::JCS.canonicalize('{ "b": 2, "a": 1 }')
 
-# Deterministic CBOR and RDFC-1.0 (Ruby in review: PR #474, PR #475)
+# Deterministic CBOR and RDFC-1.0
 Canon::Cbor.canonical_form(cbor_bytes)        # RFC 8949 §4.2.1
-Canon::Rdfc.canonicalize(nquads)              # RDFC-1.0 canonical N-Quads`} />
+Canon::Rdfc.canonicalize(nquads)              # RDFC-1.0 canonical N-Quads
+
+# TOML 1.1, multi-document streams and JSON-LD (teptris engine for TOML)
+Canon::Toml.canonical_form("b = 2\\na = 1\\n")
+Canon::Multidoc::Yaml.canonical_form("b: 2\\n---\\na: 1\\n")
+Canon::Multidoc::Jsonl.canonical_form("{\\"b\\":2,\\"a\\":1}\\n", sorted: true)
+Canon::Jsonld.canonical_digest(jsonld_doc)`} />
 
     <h2>Other runtimes</h2>
     <ul>
@@ -224,6 +341,8 @@ Canon::Rdfc.canonicalize(nquads)              # RDFC-1.0 canonical N-Quads`} />
         <code>canonical_form_with(…, &amp;CanonicalizeOptions::with_comments())</code>,
         <code>canonicalize_exclusive</code> / <code>canonicalize_exclusive_with</code>,
         <code>canonicalize_subset</code>, <code>jcs_canonicalize</code>,
+        <code>Format::Toml</code> canonical form (via teptris), <code>multidoc</code>
+        (<code>yaml_multidoc_*</code> / <code>jsonl_*</code>), <code>jsonld</code>,
         <code>cbor::canonical_form</code>, <code>rdfc::canonicalize</code>;
         <code>ruby_canonical_form</code> / <code>ruby_canonical_digest</code> expose exact
         <code>Canon.format</code> / <code>Canon.digest</code> parity.
@@ -231,17 +350,20 @@ Canon::Rdfc.canonicalize(nquads)              # RDFC-1.0 canonical N-Quads`} />
       <li>
         <strong>Python</strong>: <code>canon.canonical_form("xml"|"html"|"json"|"yaml",
         content, with_comments=False)</code>, <code>canonical_bytes</code>,
-        <code>canonical_digest</code>, <code>jcs_canonicalize</code>.
+        <code>canonical_digest</code>, <code>jcs_canonicalize</code>; the CBOR and RDFC-1.0
+        wrappers (<code>canon.cbor_canonical_form</code>, <code>canon.rdfc_canonicalize</code>)
+        ship in 0.1.4.
       </li>
       <li>
         <strong>TypeScript</strong>: <code>canonicalForm(format, content, &#123; withComments &#125;)</code>,
         <code>canonicalBytes</code>, <code>canonicalDigest</code>,
-        <code>jcsCanonicalize</code>. YAML is refused in the wasm bundle.
+        <code>jcsCanonicalize</code>, <code>cborCanonicalForm</code>,
+        <code>rdfcCanonicalize</code> (canon-ts 0.1.0). YAML is refused in the wasm bundle.
       </li>
       <li>
         <strong>C ABI</strong>: <code>canon_canonical_form</code>,
         <code>canon_canonical_bytes</code>, <code>canon_canonical_digest</code>,
-        <code>canon_jcs_canonicalize</code>, plus the CBOR and RDFC entry points.
+        <code>canon_jcs_canonicalize</code>, plus the CBOR, RDFC and JSON-LD entry points.
       </li>
     </ul>
 
@@ -261,7 +383,7 @@ Canon::Rdfc.canonicalize(nquads)              # RDFC-1.0 canonical N-Quads`} />
 
     <h2>Reference</h2>
     <ul>
-      <li><a href={SITE.githubCanonRefs}>docs/_references/</a> — canonical-form specifications reviewed against the implementation (XML, HTML, YAML, JCS, digests).</li>
+      <li><a href={SITE.githubCanonRefs}>docs/_references/</a> — canonical-form specifications reviewed against the implementation (XML, HTML, YAML, TOML, JCS, CBOR, RDFC-1.0, multi-document streams, JSON-LD, digests).</li>
       <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/compare-and-diff">Compare and diff</a> · <a href="/docs/canon/signing-and-verification">Signing and verification</a>.</li>
     </ul>
   </DocsShell>
