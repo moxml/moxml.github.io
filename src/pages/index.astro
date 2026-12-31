@@ -298,32 +298,32 @@ const standards = CAPABILITY_GROUPS.map((group) => ({
         <a class="card reveal" href="/roadmap#rust-assurance">
           <span class="card-tag">Memory safety</span>
           <h3>A memory-safe Rust core <span class="arrow">→</span></h3>
-          <p>libxml2 is volunteer-maintained with a CVE backlog while safe Rust parsers raise the bar. moxml’s Rust core ships fuzz and sanitizer gates today; formal assurance, external benchmarks and a libxml2 C ABI lane are on the roadmap.</p>
+          <p>libxml2 is volunteer-maintained with a CVE backlog while safe Rust parsers raise the bar. moxml’s Rust core ships fuzz/sanitizer gates, an assurance model with 8/8 invariant tests, compare-bench lanes and a merged C ABI v1 + libxml2-compatible subset; publishable benchmark records and C ABI CI verification remain.</p>
         </a>
         <a class="card reveal" data-d="1" href="/roadmap#server-side-xslt">
           <span class="card-tag">XSLT migration</span>
           <h3>Server-side XSLT after browser removal <span class="arrow">→</span></h3>
-          <p>Chrome 158 disables XSLT (Nov 17 2026) and Chrome 176 ends the escape hatches (Aug 17 2027). The XSLT 2.0/3.0 lane ships on Ruby, Rust and Python; streaming and migration recipes are planned.</p>
+          <p>Chrome 158 disables XSLT (Nov 17 2026) and Chrome 176 ends the escape hatches (Aug 17 2027). The XSLT 2.0/3.0 lane ships on Ruby, Rust and Python; bounded-memory record-window streaming and browser-XSLT migration recipes are merged, while true XSLT 3.0 streaming constructs remain gaps.</p>
         </a>
         <a class="card reveal" data-d="2" href="/roadmap#pqc-xml-security">
           <span class="card-tag">Post-quantum</span>
           <h3>Post-quantum signed documents <span class="arrow">→</span></h3>
-          <p>ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA for XAdES. Classical XMLDSig/XAdES ships today; PQ URIs, SignatureContext, ML-KEM and XAdES renewal are planned.</p>
+          <p>ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA for XAdES. ML-DSA/SLH-DSA + SignatureContext (OR13 30/30 Ruby and Rust), direct ML-KEM 6/6 and XAdES RenewedDigestsV2 (Ruby) are merged for the next releases; Python/TypeScript PQ remains pending.</p>
         </a>
         <a class="card reveal" data-d="3" href="/roadmap#regulated-documents">
           <span class="card-tag">Regulated XML</span>
           <h3>E-invoicing deadlines, validated <span class="arrow">→</span></h3>
-          <p>Germany issues e-invoices from Jan 1 2027 and France SMEs from Sep 1 2027; Factur-X 1.10 / ZUGFeRD 2.6 takes effect Jan 4 2027. XSD and Schematron engines ship; packaged EN 16931/UBL/CII recipes are planned.</p>
+          <p>Germany issues e-invoices from Jan 1 2027 and France SMEs from Sep 1 2027; Factur-X 1.10 / ZUGFeRD 2.6 takes effect Jan 4 2027. Native ISO Schematron, a JSON/SARIF validation CLI and CI-tested EN 16931/UBL/CII, Factur-X, XRechnung, XBRL, JATS, TEI, NISO STS and OOXML/ODF/EPUB recipes are merged for moxml-ruby 0.6.97.</p>
         </a>
         <a class="card reveal" href="/roadmap#agent-mcp">
           <span class="card-tag">Agents</span>
           <h3>Deterministic tools for agent loops <span class="arrow">→</span></h3>
-          <p>Schema-aware LSP, formatter, CLI and validation ship today. A first-party MCP server and schema oracle (allowed children, attributes and types at a path) are on the roadmap.</p>
+          <p>Schema-aware LSP, formatter, CLI and validation ship today, and an MCP server + XSD schema oracle (12 deterministic tools) are merged in moxml-rs. Published as v0.1.24 GitHub release; crates.io publish pending; stdio-only with DTD/XAdES/merge unsupported.</p>
         </a>
         <a class="card reveal" data-d="1" href="/roadmap#html5">
           <span class="card-tag">Conformance targets</span>
           <h3>WPT HTML5 and XML conformance <span class="arrow">→</span></h3>
-          <p>Published today: html5lib tree construction {fmtRate(html5Ruby?.pass_rate)} and W3C XSD 1.0 {fmtRate(xsdRuby?.pass_rate)}. Moving HTML5 to WPT and closing XMLTS/XSD gaps are P0 roadmap items.</p>
+          <p>Published today: WPT HTML5 tree construction 91.81% Ruby / 91.56% Rust, legacy html5lib {fmtRate(html5Ruby?.pass_rate)} Ruby, W3C XSD 1.0 {fmtRate(xsdRuby?.pass_rate)}. Merged engine PR #2622 measured 98.52% WPT Ruby (29 remaining); C14N fixes measured 73/76 on main.</p>
         </a>
       </div>
       <p class="reveal" data-d="2" style="margin-top:1.8rem"> <a href="/roadmap">Read the full SOTA 2027 roadmap, sources and issue links&nbsp;→</a>

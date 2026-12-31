@@ -22,6 +22,8 @@ const ruby = report.implementations['moxml-ruby'];
 const rs = report.implementations['moxml-rs'];
 const html5Ruby = ruby?.suites['html5lib-tree-construction']?.metrics;
 const html5Rs = rs?.suites['html5lib-tree-construction']?.metrics;
+const wptRuby = ruby?.suites['wpt-html-parsing']?.metrics;
+const wptRs = rs?.suites['wpt-html-parsing']?.metrics;
 const xsdRuby = ruby?.suites['xsd']?.metrics;
 const xsdRs = rs?.suites['xsd']?.metrics;
 const xmltsRuby = ruby?.suites['xmlts']?.metrics;
@@ -112,38 +114,38 @@ const reportDate = report.generated_at.slice(0, 10);
   <section class="sec-alt sec-tint-rose">
     <div class="wrap">
       <p class="sec-label" data-num="03">2027 readiness</p>
-      <h2 class="sec-title">Published baseline today, <em>labelled roadmap</em> for 2027</h2>
+      <h2 class="sec-title">Published baseline and <em>merged 2027 work</em></h2>
       <p class="sec-lede">
         The XML stack is being re-platformed: libxml2 is volunteer-maintained with a CVE
         backlog while memory-safe Rust parsers set a 99.9–100% XMLTS bar; Chrome disables
         XSLT in Chrome 158 (Nov 17 2026) and ends exceptions in Chrome 176 (Aug 17 2027);
         ETSI TS 119 312 V2.2.1 (Dec 2026) requires ML-DSA/SLH-DSA for XAdES; and e-invoicing
-        mandates arrive in Germany and France in 2027. Here is what we publish today versus
-        what is planned; roadmap items are not claims about current support.
+        mandates arrive in Germany and France in 2027. Below is the published baseline,
+        the 2027 work merged for the next releases, and the remaining roadmap gaps.
       </p>
       <div class="hub-grid">
         <div class="compare-col">
-          <h3>Published baseline today</h3>
+          <h3>Published baseline and merged work</h3>
           <ul class="check-list" style="margin-top:0.6rem">
-            <li><strong>HTML5:</strong> {fmtRate(html5Ruby)} Ruby ({fmtCount(html5Ruby)}) · {fmtRate(html5Rs)} Rust ({fmtCount(html5Rs)}) on the legacy html5lib 1,792-test suite, which is frozen at 1.1.</li>
-            <li><strong>W3C XSD 1.0:</strong> {fmtRate(xsdRuby)} Ruby ({fmtCount(xsdRuby)}) · {fmtRate(xsdRs)} Rust ({fmtCount(xsdRs)}).</li>
-            <li><strong>W3C XMLTS:</strong> {fmtRate(xmltsRuby)} Ruby ({fmtCount(xmltsRuby)}) · {fmtRate(xmltsRs)} Rust ({fmtCount(xmltsRs)}).</li>
-            <li><strong>Cross-runtime identity:</strong> 215 rows across 13 families certified on Ruby, Rust, Python and TypeScript.</li>
-            <li><strong>Security baseline:</strong> untrusted-document profile, fuzz and sanitizer gates, CycloneDX SBOMs on releases.</li>
+            <li><strong>HTML5:</strong> WPT tree construction {fmtRate(wptRuby)} Ruby ({fmtCount(wptRuby)}) · {fmtRate(wptRs)} Rust ({fmtCount(wptRs)}); legacy html5lib {fmtRate(html5Ruby)} Ruby / {fmtRate(html5Rs)} Rust. Merged libleptris PR #2622 measured 98.52% WPT Ruby (1,938/1,967; 29 remaining).</li>
+            <li><strong>W3C XSD 1.0 &amp; XMLTS:</strong> XSD {fmtRate(xsdRuby)} Ruby ({fmtCount(xsdRuby)}) · {fmtRate(xsdRs)} Rust ({fmtCount(xsdRs)}); XMLTS applicable {fmtRate(xmltsRuby)} Ruby ({fmtCount(xmltsRuby)}; 100% with opt-in entity WFC merged) · {fmtRate(xmltsRs)} Rust ({fmtCount(xmltsRs)}; pin update pending). DTD suite 229/238; C14N fixes merged (#980) measured 73/76 Ruby on main.</li>
+            <li><strong>Security:</strong> PQ ML-DSA/SLH-DSA + SignatureContext verified OR13 30/30 on Ruby and Rust; direct ML-KEM 6/6 and XAdES RenewedDigestsV2 on Ruby; classical 24/24 + 3/3 controls and duplicate-ID wrapping mitigation merged.</li>
+            <li><strong>Agents &amp; standards:</strong> MCP server (12 tools) + XSD schema oracle merged in moxml-rs; native ISO Schematron, JSON/SARIF validation CLI and CI-tested EN 16931/Factur-X/XRechnung/XBRL/JATS/TEI recipes merged in moxml-ruby.</li>
+            <li><strong>Platform &amp; assurance:</strong> C ABI v1 + libxml2-compatible subset merged; assurance model, 8/8 invariant tests, coverage and compare-bench lanes merged; formula-heavy XPath position-index rebuilds 20→0 and 47.9s→25.5s; generated 4×24 capability matrix (16 gaps); 215 identity rows across 13 families.</li>
           </ul>
-          <p style="font-size:0.84rem; color:var(--color-ink-muted)">Evidence: <a href="/reports">conformance reports</a> · <a href="/docs/capabilities">capability matrix</a> · <a href="/benchmarks">benchmarks</a>.</p>
+          <p style="font-size:0.84rem; color:var(--color-ink-muted)">Evidence: <a href="/reports">conformance reports</a> · <a href="/docs/capabilities">capability matrix</a> · <a href="/benchmarks">benchmarks</a> · <a href={`${SITE.githubRuby}/blob/main/docs/_pages/evidence.adoc`}>evidence index</a>.</p>
         </div>
         <div class="compare-col">
-          <h3>On the 2027 roadmap</h3>
+          <h3>Remaining 2027 roadmap</h3>
           <ul class="check-list" style="margin-top:0.6rem">
-            <li><a href="/roadmap#html5">HTML5 WPT suites and the gap to 100%</a> — moving from the frozen html5lib corpus to web-platform-tests html/syntax/parsing.</li>
-            <li><a href="/roadmap#xml-conformance">XML conformance completeness</a> — per-category XMLTS, DTD, RELAX NG, Schematron, XSD 1.1 and QT3/XSLT 3.0 suites.</li>
-            <li><a href="/roadmap#pqc-xml-security">Post-quantum XML security</a> — ML-DSA/SLH-DSA XMLDSig, SignatureContext, ML-KEM/hybrid encryption and XAdES renewal.</li>
-            <li><a href="/roadmap#server-side-xslt">Server-side XSLT 3.0 and streaming</a> — browser-XSLT migration recipes and bounded-memory transforms.</li>
-            <li><a href="/roadmap#rust-assurance">Rust assurance and benchmarks</a> — formal verification, external Rust/libxml2 comparisons and a libxml2 C ABI lane.</li>
-            <li><a href="/roadmap#agent-mcp">Agent-ready MCP server and schema oracle</a>, <a href="/roadmap#regulated-documents">EN 16931/Factur-X/XBRL recipes</a> and a <a href="/roadmap#runtime-parity">test-backed parity matrix</a>.</li>
+            <li><a href="/roadmap#html5">HTML5 WPT</a> — remaining 29 tree-construction cases and tokenizer/serializer vector APIs; packages/releases for merged engine fixes.</li>
+            <li><a href="/roadmap#xml-conformance">XML conformance</a> — Rust XMLTS pin/release update, RELAX NG and XSD engine gaps, Schematron/QT3/XSLT 3.0/XSD 1.1 suite wiring.</li>
+            <li><a href="/roadmap#pqc-xml-security">Post-quantum security</a> — Python/TypeScript exposure and Rust ML-KEM/XAdES renewal; crates.io/next gem releases for merged work.</li>
+            <li><a href="/roadmap#server-side-xslt">Server-side XSLT</a> — true XSLT 3.0 xsl:stream/accumulators/xsl:iterate; record-window streaming and migration recipes are merged.</li>
+            <li><a href="/roadmap#rust-assurance">Assurance &amp; C ABI</a> — publishable comparative benchmark results, C ABI CI verification and libxml2 migration adoption.</li>
+            <li><a href="/roadmap#agent-mcp">MCP/Python/TS exposure</a>, remaining <a href="/roadmap#runtime-parity">runtime parity gaps</a>, and post-release validation of <a href="/roadmap#regulated-documents">vertical recipes</a>.</li>
           </ul>
-          <p style="font-size:0.84rem; color:var(--color-ink-muted)">Every item links to its GitHub issue from the <a href="/roadmap">SOTA 2027 roadmap</a>.</p>
+          <p style="font-size:0.84rem; color:var(--color-ink-muted)">Every remaining item links to its GitHub issue from the <a href="/roadmap">SOTA 2027 roadmap</a>.</p>
         </div>
       </div>
     </div>

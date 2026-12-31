@@ -71,7 +71,7 @@ import { SITE } from '~/data/site';
         <td>ISO Schematron</td>
         <td><code>schematron::SchematronSchema</code></td>
         <td><code>SchematronSchema</code> / <code>schematron_validate</code></td>
-        <td>gap</td>
+        <td><code>Moxml::Schematron::Schema</code> / <code>Context#schematron</code></td>
         <td>gap</td>
       </tr>
       <tr>
@@ -162,7 +162,7 @@ import { SITE } from '~/data/site';
         <td>Data plane rows</td>
         <td><code>Document::element_rows</code></td>
         <td><code>Document.element_rows()</code></td>
-        <td>row contract / <code>lazy_bulk_rows</code></td>
+        <td>gap (element-rows batch contract; lazy bulk XPath rows exist)</td>
         <td><code>Document.elementRows()</code></td>
       </tr>
     </table>
@@ -187,9 +187,19 @@ import { SITE } from '~/data/site';
       <tr><td><code>toml</code></td><td>pass</td><td>pass</td><td>pass</td><td>pass</td></tr>
     </table>
 
+    <p>
+      The generated matrix currently records <strong>16 documented gaps</strong>
+      across the four runtimes. Each gap carries a rationale and issue link in
+      the committed JSON; <code>tools/validate_capability_matrix.rb</code> fails
+      closed if cells, notes or evidence drift. Beyond the 24 capability keys,
+      post-quantum XMLDSig ML-DSA/SLH-DSA + SignatureContext are merged for Ruby
+      and Rust, direct ML-KEM and XAdES RenewedDigestsV2 for Ruby, and C ABI v1
+      ships in <code>moxml-c</code>; Python/TypeScript PQ exposure remains pending.
+    </p>
+
     <h2>Where the matrix lives</h2>
     <ul>
-      <li>The canonical matrix and its notes: <a href={`${SITE.githubTestsuite}/blob/main/README.md`}>moxml-testsuite README</a>.</li>
+      <li>The canonical generated matrix and rationale notes: <a href={`${SITE.githubTestsuite}/blob/main/tests/capability-matrix.json`}>tests/capability-matrix.json</a> and <a href={`${SITE.githubTestsuite}/blob/main/README.md`}>moxml-testsuite README</a>.</li>
       <li>The identity corpus and certifier: <a href={`${SITE.githubTestsuite}/tree/main/tests`}>moxml-testsuite tests</a> and <code>tools/certify.rb</code>.</li>
       <li>External suite results by runtime and release: <a href="/reports">implementation reports</a>.</li>
       <li>The processing model and shared dataset: <a href="/docs/conformance">Conformance</a>.</li>
