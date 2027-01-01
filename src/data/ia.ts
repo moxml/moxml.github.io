@@ -434,7 +434,7 @@ puts Moxml::Formats.capabilities.inspect
       'Run the same checks in CI and at the agent boundary under safe defaults: DOCTYPE rejected, entity-expansion and depth caps.',
       'Use canon for the signing and verification layer of the agentic web: A2A Agent Cards are JWS over JCS-canonicalized cards; IETF 2026 drafts (VERNOT signed MCP/A2A messages, agenttrust trace verification) build JCS preimages with ML-DSA/Ed25519; x402 payment receipts and SCITT signed statements register jcs; C2PA claims are deterministic CBOR; verifiable credentials use RDFC-1.0 or JCS cryptosuites including quantum-resistant ML-DSA/SLH-DSA suites.',
       'canon gives byte-exact RFC 8785 JCS / OSTER TS 1000 across Ruby, Rust, Python, TypeScript (@moxml/canon) and the C ABI, deterministic CBOR (RFC 8949 §4.2.1), RDFC-1.0 with poison-graph hazard limits, and one contract across signer and verifier languages; Ruby CBOR/RDFC, JSON-LD 1.1 expansion and the agent-payload helpers ship in canon 0.3.157. Signed tool receipts and Data Integrity/COSE envelopes are the next wave (canon#517, canon-rs#61).',
-      'Use the first-party MCP server (moxml mcp --stdio) and XSD schema oracle merged in moxml-rs (moxml-rs#88): 12 deterministic tools (parse/format, validate, XPath/XSLT, C14N, diff, sign/verify, capabilities) and allowed-children/attributes/types at a path; 6 integration + 7 unit tests pass. Ships in moxml-rs 0.1.24 (GitHub release; crates.io publish pending); stdio-only, with DTD/XAdES/merge explicitly unsupported.',
+      'Use the first-party MCP server (moxml mcp --stdio) and XSD schema oracle merged in moxml-rs (moxml-rs#88): 12 deterministic tools (parse/format, validate, XPath/XSLT, C14N, diff, sign/verify, capabilities) and allowed-children/attributes/types at a path; 6 integration + 7 unit tests pass. Ships in moxml-rs 0.1.28 (crates.io and GitHub release, with wasm tarball, SBOM and SLSA provenance); stdio-only, with DTD/XAdES/merge explicitly unsupported.',
       'Shipped in canon 0.3.157: RFC 7638 JWK thumbprints and RFC 7515 JWS signing input (#448), Canon::AgentPayload, published conformance vectors for the agent payload profiles (RFC 8785, RFC 7638, A2A, VERNOT, x402, SCITT and C2PA-style payloads), and the @moxml/canon 0.1.0 TypeScript package on npm.',
     ],
     example: {
@@ -1034,7 +1034,7 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     summary:
       'Add ML-DSA/SLH-DSA XMLDSig URIs, SignatureContext handling, ML-KEM/hybrid XML Encryption key transport and XAdES archive digest renewal, validated against OR13 test vectors and interop fixtures.',
     baseline:
-      'Merged on main (#975/#93): Ruby ML-DSA 3 + SLH-DSA 12 + SignatureContext (OR13 30/30 extended fixtures), direct ML-KEM 6/6 decrypt vectors, XAdES RenewedDigestsV2; Rust ML-DSA/SLH-DSA + SignatureContext (OR13 30/30 fixtures). Ships with next moxml-ruby 0.6.97 and moxml-rs 0.1.24 (crates.io publish pending); Python/TypeScript remain not yet implemented.',
+      'Merged on main (#975/#93): Ruby ML-DSA 3 + SLH-DSA 12 + SignatureContext (OR13 30/30 extended fixtures), direct ML-KEM 6/6 decrypt vectors, XAdES RenewedDigestsV2; Rust ML-DSA/SLH-DSA + SignatureContext (OR13 30/30 fixtures). Ships in moxml-ruby 0.6.97+ and moxml-rs 0.1.24+ (current releases 0.6.98 and 0.1.28); Python/TypeScript remain not yet implemented.',
     issue: { repo: 'moxml-ruby', number: 963, href: `${SITE.githubRuby}/issues/963` },
   },
   {
@@ -1118,7 +1118,7 @@ export const ROADMAP_TRACKS: RoadmapTrack[] = [
     summary:
       'Ship an MCP server exposing deterministic parse, format, validate, XPath/XSLT, canonicalization and signing tools, plus a schema oracle for allowed children, attributes and types at a path.',
     baseline:
-      'Merged (#92): moxml mcp --stdio with 12 deterministic tools and an XSD schema oracle; 6 integration tests + 7 unit tests pass. Published as moxml-rs v0.1.24 GitHub release; crates.io publish and Python/TS exposure pending. Limits: stdio only; DTD/XAdES/merge unsupported.',
+      'Merged (#92): moxml mcp --stdio with 12 deterministic tools and an XSD schema oracle; 6 integration tests + 7 unit tests pass. Published in moxml-rs releases through 0.1.28 (crates.io and GitHub, with wasm tarball, SBOM and SLSA provenance); Python/TS exposure pending. Limits: stdio only; DTD/XAdES/merge unsupported.',
     issue: { repo: 'moxml-rs', number: 88, href: `${SITE.githubRs}/issues/88` },
   },
   {
