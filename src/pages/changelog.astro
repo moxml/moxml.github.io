@@ -98,7 +98,10 @@ import { SITE, VERSIONS } from '~/data/site';
         <code>Canon::AgentPayload</code> helpers, the word-level redline HTML report and
         <code>canon explain</code> change summaries, match-option depth rules, hazard limits,
         and CLI 2.0 (exit codes, JSON/SARIF/unified diff output, recursive modes, <code>canon
-        serve</code>, GitHub Action and pre-commit hooks).
+        serve</code>, GitHub Action and pre-commit hooks). The 0.3.157 patch adds identity-keyed
+        matching (<code>match_by</code>) for XML/HTML elements and JSON/YAML array items,
+        near-linear semantic tree diff with opt-in move/rename detection and word-level spans, and
+        a refreshed SOTA board with the conformance matrix and performance gate.
         Published on <a href={SITE.rubygemsCanon}>RubyGems</a>; canonical
         source at <a href={SITE.githubCanon}>moxml/canon</a>.
       </p>
@@ -107,8 +110,8 @@ import { SITE, VERSIONS } from '~/data/site';
         <a href={SITE.githubCanonRs}>canon-rs</a> (Rust, v{VERSIONS.canonRs}: GitHub release with
         wasm, C ABI and WASI assets; crates.io publish pending),
         <a href={SITE.githubCanonPy}>canon-py</a> (Python wheels over canon-rs, v{VERSIONS.canonPy}:
-        CBOR/RDFC-1.0 wrappers, parity-surface gate and per-dimension diff options; PyPI publish
-        pending) and <a href={SITE.githubCanonTs}>canon-ts</a> (TypeScript over the bundle,
+        published on <a href={SITE.pypiCanon}>PyPI</a> as sdist + 14 wheels; CBOR/RDFC-1.0 wrappers,
+        parity-surface gate and per-dimension diff options) and <a href={SITE.githubCanonTs}>canon-ts</a> (TypeScript over the bundle,
         v{VERSIONS.canonTs}: CBOR/RDFC-1.0 wrappers, parity-surface gate and per-dimension match
         options; npm publish pending). The gem, the crate and the corpus are pinned to each other:
         the released gem re-derives the corpus on every canon-rs CI run, canon-rs main reproduces

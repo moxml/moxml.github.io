@@ -33,7 +33,7 @@ import { SITE, VERSIONS } from '~/data/site';
           <td><strong>Python</strong></td>
           <td>PyPI <code>moxml-canon</code> (import <code>canon</code>)</td>
           <td><code>pip install moxml-canon</code></td>
-          <td><strong>v{VERSIONS.canonPy}</strong> · PyPI publish pending (<a href={SITE.pypiCanon}>PyPI</a> 0.1.3)</td>
+          <td><strong>v{VERSIONS.canonPy}</strong> · <a href={SITE.pypiCanon}>PyPI</a> (sdist + 14 wheels)</td>
         </tr>
         <tr>
           <td><strong>TypeScript</strong></td>
@@ -319,7 +319,7 @@ import { SITE, VERSIONS } from '~/data/site';
         patches (0.1.5; TOML patch in 0.1.12), merge (0.1.6) plus XML/HTML merge (0.1.12,
         <code>MergeOptions</code>) and TOML merge over the data model, streaming (0.1.8), semantic tree diff (0.1.9), deterministic
         CBOR (0.1.10), RDFC-1.0 (0.1.11), TOML on teptris, multi-document streams, JSON-LD and
-        agent-payload helpers (0.1.12), the wasm face (with <code>diff_options</code> /
+        agent-payload helpers (0.1.13), the wasm face (with <code>diff_options</code> /
         <code>equivalent_options</code> / <code>merge_options</code>), the C ABI and the
         <code>canon-wasi</code> command. The GitHub release v{VERSIONS.canonRs} is out with the
         wasm, C ABI and WASI assets; crates.io publish is pending (0.1.11 is the latest crate).
@@ -328,8 +328,8 @@ import { SITE, VERSIONS } from '~/data/site';
         <strong>moxml-canon v{VERSIONS.canonPy}</strong> adds the CBOR and RDFC-1.0 wrappers, a
         parity-surface contract test against the cross-runtime manifest, and per-dimension diff
         options with custom <code>ProfileDefinition</code>s. Exclusive/subset C14N is not bound;
-        JSON-LD, TOML, multi-document streams and XML/HTML merge are not wrapped yet. PyPI
-        publish is pending (0.1.3 is the latest wheel).
+        JSON-LD, TOML, multi-document streams and XML/HTML merge are not wrapped yet. Published on
+        PyPI as <code>moxml-canon</code> (sdist + 14 wheels).
       </li>
       <li>
         <strong>canon-ts v{VERSIONS.canonTs}</strong> adds CBOR and RDFC-1.0 wrappers, a

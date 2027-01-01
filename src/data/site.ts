@@ -35,9 +35,9 @@ export const VERSIONS = {
   tsDate: '2026-12-31',
   py: '0.1.9',
   pyDate: '2026-12-31',
-  canon: '0.3.156',
+  canon: '0.3.157',
   canonDate: '2026-12-31',
-  canonRs: '0.1.12',
+  canonRs: '0.1.13',
   canonPy: '0.1.4',
   canonTs: '0.1.0',
 } as const;
