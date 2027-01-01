@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '~/components/BaseLayout.astro';
+import { SITE } from '~/data/site';
 
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
@@ -17,11 +18,45 @@ const dateStr = post.data.pubDate.toLocaleDateString('en-US', {
   month: 'long',
   day: 'numeric',
 });
+const canonical = new URL(Astro.url.pathname, SITE.url).href;
+const publishedAt = post.data.pubDate.toISOString();
+const authorUrl = new URL('/about/', SITE.url).href;
+const imageUrl = new URL('/logo-moxml_icon-light.png', SITE.url).href;
+const blogUrl = new URL('/blog/', SITE.url).href;
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: publishedAt,
+  dateModified: publishedAt,
+  author: { '@type': 'Organization', name: post.data.author, url: authorUrl },
+  publisher: {
+    '@type': 'Organization',
+    name: SITE.name,
+    url: SITE.url,
+    logo: { '@type': 'ImageObject', url: imageUrl },
+  },
+  image: [imageUrl],
+  mainEntityOfPage: { '@type': 'WebPage', '@id': canonical },
+  url: canonical,
+  isPartOf: { '@type': 'Blog', name: 'moxml blog', url: blogUrl },
+};
+const breadcrumbJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', SITE.url).href },
+    { '@type': 'ListItem', position: 2, name: 'Blog', item: blogUrl },
+    { '@type': 'ListItem', position: 3, name: post.data.title, item: canonical },
+  ],
+};
 ---
 
 <BaseLayout
   title={`${post.data.title} — moxml blog`}
   description={post.data.description}
+  jsonLd={[articleJsonLd, breadcrumbJsonLd]}
 >
   <section class="page-head">
     <div class="wrap">

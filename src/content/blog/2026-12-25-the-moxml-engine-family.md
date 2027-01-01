@@ -16,6 +16,8 @@ One model, four runtimes, one week. Between 19 and 25 December the Rust
 crate, the TypeScript package, the Python package and the Ruby gem each
 shipped the part of the moxml program they were missing, and across the four
 it is a single story: the model stopped being something only Ruby implements.
+If you work across more than one runtime, you can now pin the same engine
+family and expect the same model on each side.
 
 | runtime | span | what the window added |
 | --- | --- | --- |

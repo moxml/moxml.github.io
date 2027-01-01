@@ -16,7 +16,8 @@ The model answers what a document is. The question a program asks next is
 whether two documents are the same, and the question after that is how to turn
 one into the other. **canon** is the layer that answers both, and in the last
 week of December it changed address, split into four runtimes, and grew the
-patch formats. This is the one note that tells that story.
+patch formats. If you are adopting canon, you can now use one contract across
+Ruby, Rust, Python and TypeScript. This is the one note that tells that story.
 
 | release | what it did |
 | --- | --- |
