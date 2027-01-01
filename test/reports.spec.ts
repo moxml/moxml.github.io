@@ -14,7 +14,7 @@ describe('implementation reports data', () => {
   it('exports generated suite metadata and result rows', () => {
     const data = REPORTS as unknown as {
       generated_at: string;
-      suites: Record<string, { title: string; source_url: string; sha256: string; total: number }>;
+      suites: Record<string, { title: string; source_url: string; version: string; sha256: string | null; total: number }>;
       implementations: Record<
         string,
         { version: string; suites: Record<string, { metrics: { passed: number; scored: number; total: number; pass_rate: number } }> }
@@ -28,7 +28,12 @@ describe('implementation reports data', () => {
     for (const suite of Object.values(data.suites)) {
       expect(suite.title.length).toBeGreaterThan(5);
       expect(suite.source_url).toMatch(/^https:\/\//);
-      expect(suite.sha256).toMatch(/^[0-9a-f]{64}$/);
+      if (suite.sha256) {
+        expect(suite.sha256).toMatch(/^[0-9a-f]{64}$/);
+      } else {
+        // git-pinned suites without an archive hash carry the commit in version
+        expect(suite.version).toMatch(/@[0-9a-f]{40}$/);
+      }
       expect(suite.total).toBeGreaterThan(0);
     }
     for (const impl of Object.values(data.implementations)) {

@@ -5,13 +5,13 @@
 // Source: https://github.com/moxml/moxml-testsuite/tree/main/reports
 
 export const REPORTS = {
-  "generated_at": "2026-12-31T14:11:15Z",
-  "commit": "0bdcbfbd9379f6df35694f9ee2fa007812bbe2ba",
+  "generated_at": "2027-01-01T05:33:23Z",
+  "commit": "dca5ee4",
   "environment": {
-    "ruby": "4.1.0",
-    "cargo": "cargo 1.101.0 (6b5fa4792 2026-12-16)",
-    "rustc": "rustc 1.101.0 (4fe83d837 2026-12-22)",
-    "platform": "linux"
+    "ruby": "4.0.7",
+    "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05) (Homebrew)",
+    "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+    "platform": "darwin23"
   },
   "suites": {
     "xmlts": {
@@ -76,6 +76,18 @@ export const REPORTS = {
       "schema_tests": 14342,
       "instance_tests": 25045,
       "skipped_groups": 1
+    },
+    "xsd-1.1": {
+      "title": "W3C XML Schema Test Suite (XSD 1.1 test sets)",
+      "version": "xsdtests@7bc3365c652a322f3d762021b3879eb92dae7e30",
+      "source_url": "https://github.com/w3c/xsdtests/archive/7bc3365c652a322f3d762021b3879eb92dae7e30.tar.gz",
+      "sha256": "2aeff935632a3a13967fbe3d9a99a874de4bad7d9dde2987ac7adcc517b603ab",
+      "status": "wired",
+      "total": 2320,
+      "groups": 1028,
+      "schema_tests": 1028,
+      "instance_tests": 1292,
+      "skipped_groups": 7
     },
     "toml": {
       "title": "TOML 1.0 conformance test suite (toml-test)",
@@ -179,26 +191,134 @@ export const REPORTS = {
         "invalid": 238
       },
       "missing": 0
+    },
+    "schematron": {
+      "title": "ISO Schematron conformance fixtures (Schematron/schematron-test XSpec expectations)",
+      "version": "schematron-test@efde643458073aa681b2dc4c3836b323af1da2ae",
+      "source_url": "https://github.com/Schematron/schematron-test/archive/efde643458073aa681b2dc4c3836b323af1da2ae.tar.gz",
+      "sha256": "e58d887de8505a0875144b1c0b6ed7bd87ad2f2ba77c51a5bee99b0994c09945",
+      "status": "wired",
+      "total": 20,
+      "categories": {
+        "universalTests-xslt2": 10,
+        "universalTests": 10
+      },
+      "missing": 0
+    },
+    "xpath-qt3": {
+      "title": "W3C QT3 XPath 3.1 test suite (function-library subset)",
+      "version": "qt3tests@201a6e466940cdfc727f4babfedcde5332b9f578",
+      "source_url": "https://github.com/w3c/qt3tests/archive/201a6e466940cdfc727f4babfedcde5332b9f578.tar.gz",
+      "sha256": "1b65f66069224fec92445f9d68f85df1f6cde3b75452f26bd4797d9006bd7b65",
+      "status": "wired",
+      "total": 280,
+      "categories": {
+        "abs": 1,
+        "boolean": 20,
+        "concat": 20,
+        "contains": 20,
+        "count": 20,
+        "false": 20,
+        "lower-case": 20,
+        "normalize-space": 19,
+        "not": 20,
+        "round": 20,
+        "string-join": 20,
+        "string-length": 20,
+        "sum": 20,
+        "true": 20,
+        "upper-case": 20
+      }
+    },
+    "xslt": {
+      "title": "W3C XSLT 3.0 test suite (insn choose/element assert-xml subset)",
+      "version": "xslt30-test@fddf1cf920087e791f13315d68dfbe874d97dc56",
+      "source_url": "https://github.com/w3c/xslt30-test",
+      "status": "wired",
+      "total": 64,
+      "categories": {
+        "choose": 43,
+        "element": 21
+      }
+    },
+    "html5lib-encoding": {
+      "title": "html5lib HTML encoding-sniffing suite (encoding/*.dat)",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "source_url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "status": "wired",
+      "role": "primary",
+      "note": "Pinned html5lib-tests encoding vectors, wired against moxml-ruby's byte-oriented Moxml::HtmlEncoding.sniff and moxml-rs's moxml::html_encoding::sniff (BOM > transport > 1024-byte meta prescan > windows-1252 default). Seven legacy vectors expect detection of a meta tag past the 1024-byte prescan limit; WHATWG and html5lib 1.1 return the default there and are recorded as known failures.",
+      "total": 82,
+      "categories": {
+        "encoding-sniff": 82
+      },
+      "files": 3
+    },
+    "html5lib-serializer": {
+      "title": "html5lib HTML token-stream serializer suite (serializer/*.test)",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "source_url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "status": "wired",
+      "role": "primary",
+      "note": "Pinned html5lib-tests serializer vectors (core, options, whitespace, injectmeta, optionaltags) wired against moxml-ruby's Moxml::HtmlSerializer and moxml-rs's moxml::html_serializer token-stream APIs. The secondary xhtml expected variants in the vectors are not scored.",
+      "total": 230,
+      "categories": {
+        "core": 23,
+        "injectmeta": 9,
+        "optionaltags": 181,
+        "options": 9,
+        "whitespace": 8
+      },
+      "files": 5
+    },
+    "html5lib-tokenizer": {
+      "title": "html5lib HTML tokenizer suite (tokenizer/*.test)",
+      "version": "html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9",
+      "source_url": "https://github.com/html5lib/html5lib-tests/archive/9329e64694e7835d0dcff9811e22856ef6ad16f9.tar.gz",
+      "sha256": "37d2a0619856234e0631cfb08cf77f32420cba07ad4f3b3871ea991126cc5b57",
+      "status": "wired",
+      "role": "primary",
+      "note": "Pinned html5lib-tests tokenizer vectors (contentModelFlags, domjs, entities, escapeFlag, namedEntities, numericEntities, pendingSpecChanges, test1-4, unicodeChars, unicodeCharsProblematic, xmlViolation) wired against moxml-ruby's Moxml::HtmlTokenizer and moxml-rs's moxml::html_tokenizer event APIs; xmlViolation vectors run with the spec's optional XML infoset coercion option.",
+      "total": 7036,
+      "categories": {
+        "contentModelFlags": 24,
+        "domjs": 59,
+        "entities": 80,
+        "escapeFlag": 9,
+        "namedEntities": 4210,
+        "numericEntities": 336,
+        "pendingSpecChanges": 1,
+        "test1": 69,
+        "test2": 45,
+        "test3": 1786,
+        "test4": 85,
+        "unicodeChars": 323,
+        "unicodeCharsProblematic": 5,
+        "xmlViolation": 4
+      },
+      "files": 14
     }
   },
   "implementations": {
     "moxml-ruby": {
-      "version": "0.6.95",
-      "pin": "0.6.95",
+      "version": "0.6.98",
+      "pin": "0.6.98",
       "pin_match": true,
       "language": "ruby",
       "runtime": {
-        "ruby": "4.1.0",
+        "ruby": "4.0.7",
         "adapter": "leptris",
         "engines": {
-          "leptris": "1.10.31.0",
+          "leptris": "1.10.33.0",
           "yeptris": "0.6.124.0",
           "teptris": "0.3.42.0",
           "canon": "0.3.146"
         }
       },
       "engine_pins": {
-        "leptris": "1.10.31.0",
+        "leptris": "1.10.33.0",
         "yeptris": "0.6.124.0",
         "teptris": "0.3.42.0",
         "canon": "0.3.146"
@@ -214,13 +334,13 @@ export const REPORTS = {
           "metrics": {
             "total": 2585,
             "scored": 1904,
-            "passed": 1902,
-            "failed": 2,
+            "passed": 1904,
+            "failed": 0,
             "skipped": 681,
             "not_scored": 238,
             "not_applicable": 434,
             "missing": 9,
-            "pass_rate": 0.99895,
+            "pass_rate": 1.0,
             "exclusions": {
               "DTD validity not evaluated": 238,
               "NAMESPACE=no (namespace-unaware test)": 14,
@@ -229,9 +349,7 @@ export const REPORTS = {
               "legacy XML 1.0 edition (1-4)": 313,
               "missing file": 9
             },
-            "failure_buckets": {
-              "not-wf accepted": 2
-            },
+            "failure_buckets": {},
             "categories": {
               "valid": {
                 "total": 812,
@@ -252,12 +370,12 @@ export const REPORTS = {
               },
               "not-wf": {
                 "total": 1498,
-                "accepted": 394,
-                "rejected": 1097,
+                "accepted": 392,
+                "rejected": 1099,
                 "missing": 7,
                 "scored": 1072,
-                "passed": 1070,
-                "failed": 2,
+                "passed": 1072,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 419,
                 "skipped": 426,
@@ -268,7 +386,7 @@ export const REPORTS = {
                   "missing file": 7
                 },
                 "expectation": "rejected",
-                "pass_rate": 0.998134
+                "pass_rate": 1.0
               },
               "error": {
                 "total": 33,
@@ -325,49 +443,48 @@ export const REPORTS = {
               }
             }
           },
-          "known_failure_count": 2
+          "known_failure_count": 0
         },
         "html5lib-tree-construction": {
           "metrics": {
             "total": 1792,
             "scored": 1792,
-            "passed": 1737,
-            "failed": 55,
+            "passed": 1788,
+            "failed": 4,
             "unsupported": 0,
             "missing": 0,
             "skipped": 0,
-            "pass_rate": 0.969308,
+            "pass_rate": 0.997768,
             "failure_buckets": {
-              "DOCTYPE mismatch": 3,
-              "tree mismatch": 52
+              "tree mismatch": 4
             },
             "unsupported_buckets": {},
             "categories": {
               "tree-construction": {
                 "total": 1792,
-                "passed": 1737,
-                "failed": 55,
+                "passed": 1788,
+                "failed": 4,
                 "unsupported": 0,
                 "missing": 0,
                 "scored": 1792,
                 "skipped": 0,
-                "pass_rate": 0.969308
+                "pass_rate": 0.997768
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1600,
-                "passed": 1567,
-                "failed": 33,
+                "passed": 1596,
+                "failed": 4,
                 "unsupported": 0,
-                "pass_rate": 0.979375
+                "pass_rate": 0.9975
               },
               "fragment": {
                 "scored": 192,
-                "passed": 170,
-                "failed": 22,
+                "passed": 192,
+                "failed": 0,
                 "unsupported": 0,
-                "pass_rate": 0.885417
+                "pass_rate": 1.0
               }
             },
             "scoring": {
@@ -375,30 +492,27 @@ export const REPORTS = {
               "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
             }
           },
-          "known_failure_count": 55
+          "known_failure_count": 4
         },
         "wpt-html-parsing": {
           "metrics": {
             "total": 1973,
             "scored": 1967,
-            "passed": 1806,
-            "failed": 161,
+            "passed": 1967,
+            "failed": 0,
             "unsupported": 6,
             "missing": 0,
             "skipped": 6,
-            "pass_rate": 0.918149,
-            "failure_buckets": {
-              "DOCTYPE mismatch": 3,
-              "tree mismatch": 158
-            },
+            "pass_rate": 1.0,
+            "failure_buckets": {},
             "unsupported_buckets": {
               "script-on (no scripting flag)": 6
             },
             "categories": {
               "tree-construction": {
                 "total": 1973,
-                "passed": 1806,
-                "failed": 161,
+                "passed": 1967,
+                "failed": 0,
                 "unsupported": 6,
                 "missing": 0,
                 "exclusions": {
@@ -406,23 +520,23 @@ export const REPORTS = {
                 },
                 "scored": 1967,
                 "skipped": 6,
-                "pass_rate": 0.918149
+                "pass_rate": 1.0
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1761,
-                "passed": 1624,
-                "failed": 137,
+                "passed": 1761,
+                "failed": 0,
                 "unsupported": 6,
-                "pass_rate": 0.922203
+                "pass_rate": 1.0
               },
               "fragment": {
                 "scored": 206,
-                "passed": 182,
-                "failed": 24,
+                "passed": 206,
+                "failed": 0,
                 "unsupported": 0,
-                "pass_rate": 0.883495
+                "pass_rate": 1.0
               }
             },
             "scoring": {
@@ -430,34 +544,34 @@ export const REPORTS = {
               "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
             }
           },
-          "known_failure_count": 161
+          "known_failure_count": 0
         },
         "xsd": {
           "metrics": {
             "total": 39387,
             "scored": 39268,
-            "passed": 38411,
-            "failed": 857,
+            "passed": 38454,
+            "failed": 814,
             "not_scored": 82,
             "not_applicable": 37,
             "missing": 0,
-            "pass_rate": 0.978176,
+            "pass_rate": 0.979271,
             "failure_buckets": {
               "instance: invalid accepted": 330,
               "instance: other": 3,
               "instance: valid rejected": 138,
-              "schema: invalid accepted": 386
+              "schema: invalid accepted": 343
             },
             "breakdown": {
               "schema": {
                 "total": 14342,
                 "scored": 14330,
-                "passed": 13944,
-                "failed": 386,
+                "passed": 13987,
+                "failed": 343,
                 "not_scored": 12,
                 "not_applicable": 0,
                 "missing": 0,
-                "pass_rate": 0.973064
+                "pass_rate": 0.976064
               },
               "instance": {
                 "total": 25045,
@@ -475,7 +589,47 @@ export const REPORTS = {
               "notes": "schemaTest passes when compile accepts a valid schema or rejects an invalid one; instanceTest passes when validate's valid/invalid verdict matches the catalog."
             }
           },
-          "known_failure_count": 857
+          "known_failure_count": 814
+        },
+        "xsd-1.1": {
+          "metrics": {
+            "total": 2320,
+            "scored": 2319,
+            "passed": 2319,
+            "failed": 0,
+            "not_scored": 0,
+            "not_applicable": 1,
+            "missing": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "schema": {
+                "total": 1028,
+                "scored": 1028,
+                "passed": 1028,
+                "failed": 0,
+                "not_scored": 0,
+                "not_applicable": 0,
+                "missing": 0,
+                "pass_rate": 1.0
+              },
+              "instance": {
+                "total": 1292,
+                "scored": 1291,
+                "passed": 1291,
+                "failed": 0,
+                "not_scored": 0,
+                "not_applicable": 1,
+                "missing": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "schema compile validity + instance validation validity",
+              "notes": "schemaTest passes when compile accepts a valid schema or rejects an invalid one; instanceTest passes when validate's valid/invalid verdict matches the catalog."
+            }
+          },
+          "known_failure_count": 0
         },
         "toml": {
           "metrics": {
@@ -619,55 +773,54 @@ export const REPORTS = {
           "metrics": {
             "total": 76,
             "scored": 76,
-            "passed": 24,
-            "failed": 52,
-            "pass_rate": 0.315789,
+            "passed": 73,
+            "failed": 3,
+            "pass_rate": 0.960526,
             "failure_buckets": {
-              "canonical form mismatch": 46,
-              "subset evaluation error": 6
+              "canonical form mismatch": 3
             },
             "breakdown": {
               "1-1-without-comments": {
                 "total": 28,
                 "scored": 28,
-                "passed": 4,
-                "failed": 24,
-                "pass_rate": 0.142857
+                "passed": 27,
+                "failed": 1,
+                "pass_rate": 0.964286
               },
               "full": {
                 "total": 18,
                 "scored": 18,
-                "passed": 13,
-                "failed": 5,
-                "pass_rate": 0.722222
+                "passed": 15,
+                "failed": 3,
+                "pass_rate": 0.833333
               },
               "subset": {
                 "total": 58,
                 "scored": 58,
-                "passed": 11,
-                "failed": 47,
-                "pass_rate": 0.189655
+                "passed": 58,
+                "failed": 0,
+                "pass_rate": 1.0
               },
               "exc-without-comments": {
                 "total": 21,
                 "scored": 21,
-                "passed": 8,
-                "failed": 13,
-                "pass_rate": 0.380952
+                "passed": 21,
+                "failed": 0,
+                "pass_rate": 1.0
               },
               "with-comments": {
                 "total": 7,
                 "scored": 7,
-                "passed": 4,
-                "failed": 3,
-                "pass_rate": 0.571429
+                "passed": 6,
+                "failed": 1,
+                "pass_rate": 0.857143
               },
               "without-comments": {
                 "total": 20,
                 "scored": 20,
-                "passed": 8,
-                "failed": 12,
-                "pass_rate": 0.4
+                "passed": 19,
+                "failed": 1,
+                "pass_rate": 0.95
               }
             },
             "scoring": {
@@ -675,42 +828,39 @@ export const REPORTS = {
               "notes": "each vector's canonical form is compared byte-for-byte with the expected output. Variant directories select the algorithm and comment handling; .xpath vectors compare an XPath-selected node-set subset and .ns vectors carry the Exclusive C14N InclusiveNamespaces prefix list."
             }
           },
-          "known_failure_count": 52
+          "known_failure_count": 3
         },
         "relaxng": {
           "metrics": {
             "total": 159,
             "scored": 159,
-            "passed": 142,
-            "failed": 17,
-            "pass_rate": 0.893082,
+            "passed": 156,
+            "failed": 3,
+            "pass_rate": 0.981132,
             "failure_buckets": {
-              "expected invalid, accepted": 5,
-              "expected valid, rejected": 3,
-              "schema compile failed": 5,
-              "schema unexpectedly compiled": 4
+              "expected invalid, accepted": 3
             },
             "breakdown": {
               "valid": {
                 "total": 112,
                 "scored": 112,
-                "passed": 104,
-                "failed": 8,
-                "pass_rate": 0.928571
+                "passed": 112,
+                "failed": 0,
+                "pass_rate": 1.0
               },
               "invalid": {
                 "total": 42,
                 "scored": 42,
-                "passed": 37,
-                "failed": 5,
-                "pass_rate": 0.880952
+                "passed": 39,
+                "failed": 3,
+                "pass_rate": 0.928571
               },
               "schema_error": {
                 "total": 5,
                 "scored": 5,
-                "passed": 1,
-                "failed": 4,
-                "pass_rate": 0.2
+                "passed": 5,
+                "failed": 0,
+                "pass_rate": 1.0
               }
             },
             "scoring": {
@@ -718,7 +868,7 @@ export const REPORTS = {
               "notes": "a valid instance must validate against its schema, an invalid instance must be rejected, and a schema_error case requires the schema to be rejected at compile time. The expected verdict is the result/.err line from the corpus (validates / fails to validate / schema error)."
             }
           },
-          "known_failure_count": 17
+          "known_failure_count": 3
         },
         "dtd-validation": {
           "metrics": {
@@ -746,12 +896,479 @@ export const REPORTS = {
             }
           },
           "known_failure_count": 9
+        },
+        "schematron": {
+          "metrics": {
+            "total": 20,
+            "scored": 20,
+            "passed": 20,
+            "failed": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "universalTests-xslt2": {
+                "total": 10,
+                "scored": 10,
+                "passed": 10,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "not-assert": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "report": {
+                "total": 4,
+                "scored": 4,
+                "passed": 4,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "not-report": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert": {
+                "total": 4,
+                "scored": 4,
+                "passed": 4,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "universalTests": {
+                "total": 10,
+                "scored": 10,
+                "passed": 10,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "ISO Schematron assertion/report expectation",
+              "notes": "each case is one XSpec expectation from the pinned Schematron/schematron-test fixtures: assert/report must appear as a failed-assert/successful-report finding with the expected id; not-assert/not-report must not appear."
+            }
+          },
+          "known_failure_count": 0
+        },
+        "xpath-qt3": {
+          "metrics": {
+            "total": 280,
+            "scored": 280,
+            "passed": 275,
+            "failed": 5,
+            "pass_rate": 0.982143,
+            "failure_buckets": {
+              "assert-string-value mismatch": 5
+            },
+            "breakdown": {
+              "abs": {
+                "total": 1,
+                "scored": 1,
+                "passed": 1,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-string-value": {
+                "total": 90,
+                "scored": 90,
+                "passed": 85,
+                "failed": 5,
+                "pass_rate": 0.944444
+              },
+              "boolean": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-true": {
+                "total": 65,
+                "scored": 65,
+                "passed": 65,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-false": {
+                "total": 46,
+                "scored": 46,
+                "passed": 46,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "concat": {
+                "total": 20,
+                "scored": 20,
+                "passed": 15,
+                "failed": 5,
+                "pass_rate": 0.75
+              },
+              "contains": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "count": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "assert-eq": {
+                "total": 79,
+                "scored": 79,
+                "passed": 79,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "false": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "lower-case": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "normalize-space": {
+                "total": 19,
+                "scored": 19,
+                "passed": 19,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "not": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "round": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "string-join": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "string-length": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "sum": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "true": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "upper-case": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "XPath 3.1 expression evaluation value equality",
+              "notes": "each case evaluates a self-contained QT3 fn-file expression through the XPath 2.0/3.1 lane and compares the result with the catalog's direct assertion (assert-eq/assert-true/assert-false/assert-string-value). Cases with environments, dependencies or complex result assertions are outside this subset."
+            }
+          },
+          "known_failure_count": 5
+        },
+        "xslt": {
+          "metrics": {
+            "total": 64,
+            "scored": 64,
+            "passed": 50,
+            "failed": 14,
+            "pass_rate": 0.78125,
+            "failure_buckets": {
+              "assert-xml mismatch": 8,
+              "transform/compile error": 6
+            },
+            "breakdown": {
+              "choose": {
+                "total": 43,
+                "scored": 43,
+                "passed": 42,
+                "failed": 1,
+                "pass_rate": 0.976744
+              },
+              "element": {
+                "total": 21,
+                "scored": 21,
+                "passed": 8,
+                "failed": 13,
+                "pass_rate": 0.380952
+              }
+            },
+            "scoring": {
+              "method": "XSLT assert-xml equivalence",
+              "notes": "each case compiles and applies the catalog stylesheet to its source document and compares the serialized result with the assert-xml expectation (canonical XML equality). Single-stylesheet, single-source assert-xml cases from the pinned test-set subset only."
+            }
+          },
+          "known_failure_count": 14
+        },
+        "html5lib-encoding": {
+          "metrics": {
+            "total": 82,
+            "scored": 82,
+            "passed": 75,
+            "failed": 7,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 0.914634,
+            "failure_buckets": {
+              "iso-8859-2 mismatch": 7
+            },
+            "breakdown": {
+              "encoding-sniff": {
+                "total": 82,
+                "scored": 82,
+                "passed": 75,
+                "failed": 7,
+                "not_scored": 0,
+                "pass_rate": 0.914634
+              }
+            },
+            "scoring": {
+              "method": "exact canonical HTML encoding label match",
+              "notes": "html5lib-tests encoding/*.dat: BOM > transport > first-1024-byte meta prescan > windows-1252 default. Seven legacy vectors place a meta declaration after the 1024-byte prescan limit and expect the pre-limit behavior; WHATWG and html5lib 1.1 return the default."
+            }
+          },
+          "known_failure_count": 7
+        },
+        "html5lib-serializer": {
+          "metrics": {
+            "total": 230,
+            "scored": 230,
+            "passed": 230,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "core": {
+                "total": 23,
+                "passed": 23,
+                "failed": 0,
+                "scored": 23,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "injectmeta": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "optionaltags": {
+                "total": 181,
+                "passed": 181,
+                "failed": 0,
+                "scored": 181,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "options": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "whitespace": {
+                "total": 8,
+                "passed": 8,
+                "failed": 0,
+                "scored": 8,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact serialized output match (accepting any listed expected alternative)",
+              "notes": "html5lib-tests serializer/*.test token streams: core, options, whitespace, injectmeta and optionaltags vectors. The secondary xhtml expected variants are not scored."
+            }
+          },
+          "known_failure_count": 0
+        },
+        "html5lib-tokenizer": {
+          "metrics": {
+            "total": 7036,
+            "scored": 7036,
+            "passed": 7036,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "contentModelFlags": {
+                "total": 24,
+                "passed": 24,
+                "failed": 0,
+                "scored": 24,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "domjs": {
+                "total": 59,
+                "passed": 59,
+                "failed": 0,
+                "scored": 59,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "entities": {
+                "total": 80,
+                "passed": 80,
+                "failed": 0,
+                "scored": 80,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "escapeFlag": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "namedEntities": {
+                "total": 4210,
+                "passed": 4210,
+                "failed": 0,
+                "scored": 4210,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "numericEntities": {
+                "total": 336,
+                "passed": 336,
+                "failed": 0,
+                "scored": 336,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "pendingSpecChanges": {
+                "total": 1,
+                "passed": 1,
+                "failed": 0,
+                "scored": 1,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test1": {
+                "total": 69,
+                "passed": 69,
+                "failed": 0,
+                "scored": 69,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test2": {
+                "total": 45,
+                "passed": 45,
+                "failed": 0,
+                "scored": 45,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test3": {
+                "total": 1786,
+                "passed": 1786,
+                "failed": 0,
+                "scored": 1786,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test4": {
+                "total": 85,
+                "passed": 85,
+                "failed": 0,
+                "scored": 85,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeChars": {
+                "total": 323,
+                "passed": 323,
+                "failed": 0,
+                "scored": 323,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeCharsProblematic": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0,
+                "scored": 5,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "xmlViolation": {
+                "total": 4,
+                "passed": 4,
+                "failed": 0,
+                "scored": 4,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact token-stream match (one run per initial state)",
+              "notes": "html5lib-tests tokenizer/*.test: DOCTYPE/StartTag/EndTag/Comment/Character tokens with adjacent Character tokens coalesced; doubleEscaped strings unescaped; xmlViolation vectors run with the spec's optional XML infoset coercion tweaks."
+            }
+          },
+          "known_failure_count": 0
         }
       }
     },
     "moxml-rs": {
-      "version": "0.1.23",
-      "pin": "0.1.23",
+      "version": "0.1.27",
+      "pin": "0.1.27",
       "pin_match": true,
       "language": "rust",
       "runtime": {
@@ -779,13 +1396,13 @@ export const REPORTS = {
           "metrics": {
             "total": 2585,
             "scored": 1904,
-            "passed": 1265,
-            "failed": 639,
+            "passed": 1904,
+            "failed": 0,
             "skipped": 681,
             "not_scored": 238,
             "not_applicable": 434,
             "missing": 9,
-            "pass_rate": 0.664391,
+            "pass_rate": 1.0,
             "exclusions": {
               "DTD validity not evaluated": 238,
               "NAMESPACE=no (namespace-unaware test)": 14,
@@ -794,20 +1411,16 @@ export const REPORTS = {
               "legacy XML 1.0 edition (1-4)": 313,
               "missing file": 9
             },
-            "failure_buckets": {
-              "error rejected": 26,
-              "not-wf accepted": 402,
-              "valid rejected": 211
-            },
+            "failure_buckets": {},
             "categories": {
               "valid": {
                 "total": 812,
-                "accepted": 592,
-                "rejected": 220,
+                "accepted": 801,
+                "rejected": 11,
                 "missing": 0,
                 "scored": 800,
-                "passed": 589,
-                "failed": 211,
+                "passed": 800,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 12,
                 "skipped": 12,
@@ -815,16 +1428,16 @@ export const REPORTS = {
                   "NAMESPACE=no (namespace-unaware test)": 12
                 },
                 "expectation": "accepted",
-                "pass_rate": 0.73625
+                "pass_rate": 1.0
               },
               "not-wf": {
                 "total": 1498,
-                "accepted": 705,
-                "rejected": 786,
+                "accepted": 397,
+                "rejected": 1094,
                 "missing": 7,
                 "scored": 1072,
-                "passed": 670,
-                "failed": 402,
+                "passed": 1072,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 419,
                 "skipped": 426,
@@ -835,16 +1448,16 @@ export const REPORTS = {
                   "missing file": 7
                 },
                 "expectation": "rejected",
-                "pass_rate": 0.625
+                "pass_rate": 1.0
               },
               "error": {
                 "total": 33,
-                "accepted": 7,
-                "rejected": 26,
+                "accepted": 33,
+                "rejected": 0,
                 "missing": 0,
                 "scored": 32,
-                "passed": 6,
-                "failed": 26,
+                "passed": 32,
+                "failed": 0,
                 "not_scored": 0,
                 "not_applicable": 1,
                 "skipped": 1,
@@ -852,12 +1465,12 @@ export const REPORTS = {
                   "legacy XML 1.0 edition (1-4)": 1
                 },
                 "expectation": "accepted",
-                "pass_rate": 0.1875
+                "pass_rate": 1.0
               },
               "invalid": {
                 "total": 242,
-                "accepted": 161,
-                "rejected": 79,
+                "accepted": 237,
+                "rejected": 3,
                 "missing": 2,
                 "scored": 0,
                 "passed": 0,
@@ -871,8 +1484,8 @@ export const REPORTS = {
                   "missing file": 2
                 },
                 "dtd_validity": "not_evaluated",
-                "wf_accepted": 161,
-                "wf_rejected": 79,
+                "wf_accepted": 237,
+                "wf_rejected": 3,
                 "expectation": "not_scored",
                 "pass_rate": 0.0
               }
@@ -892,49 +1505,49 @@ export const REPORTS = {
               }
             }
           },
-          "known_failure_count": 639
+          "known_failure_count": 0
         },
         "html5lib-tree-construction": {
           "metrics": {
             "total": 1792,
             "scored": 1792,
-            "passed": 1732,
-            "failed": 60,
+            "passed": 1756,
+            "failed": 36,
             "unsupported": 0,
             "missing": 0,
             "skipped": 0,
-            "pass_rate": 0.966518,
+            "pass_rate": 0.979911,
             "failure_buckets": {
-              "DOCTYPE mismatch": 8,
-              "tree mismatch": 52
+              "DOCTYPE mismatch": 3,
+              "tree mismatch": 33
             },
             "unsupported_buckets": {},
             "categories": {
               "tree-construction": {
                 "total": 1792,
-                "passed": 1732,
-                "failed": 60,
+                "passed": 1756,
+                "failed": 36,
                 "unsupported": 0,
                 "missing": 0,
                 "scored": 1792,
                 "skipped": 0,
-                "pass_rate": 0.966518
+                "pass_rate": 0.979911
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1600,
-                "passed": 1562,
-                "failed": 38,
+                "passed": 1568,
+                "failed": 32,
                 "unsupported": 0,
-                "pass_rate": 0.97625
+                "pass_rate": 0.98
               },
               "fragment": {
                 "scored": 192,
-                "passed": 170,
-                "failed": 22,
+                "passed": 188,
+                "failed": 4,
                 "unsupported": 0,
-                "pass_rate": 0.885417
+                "pass_rate": 0.979167
               }
             },
             "scoring": {
@@ -942,21 +1555,21 @@ export const REPORTS = {
               "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
             }
           },
-          "known_failure_count": 60
+          "known_failure_count": 36
         },
         "wpt-html-parsing": {
           "metrics": {
             "total": 1973,
             "scored": 1967,
-            "passed": 1801,
-            "failed": 166,
+            "passed": 1825,
+            "failed": 142,
             "unsupported": 6,
             "missing": 0,
             "skipped": 6,
-            "pass_rate": 0.915608,
+            "pass_rate": 0.927809,
             "failure_buckets": {
-              "DOCTYPE mismatch": 8,
-              "tree mismatch": 158
+              "DOCTYPE mismatch": 3,
+              "tree mismatch": 139
             },
             "unsupported_buckets": {
               "script-on (no scripting flag)": 6
@@ -964,8 +1577,8 @@ export const REPORTS = {
             "categories": {
               "tree-construction": {
                 "total": 1973,
-                "passed": 1801,
-                "failed": 166,
+                "passed": 1825,
+                "failed": 142,
                 "unsupported": 6,
                 "missing": 0,
                 "exclusions": {
@@ -973,23 +1586,23 @@ export const REPORTS = {
                 },
                 "scored": 1967,
                 "skipped": 6,
-                "pass_rate": 0.915608
+                "pass_rate": 0.927809
               }
             },
             "by_kind": {
               "document": {
                 "scored": 1761,
-                "passed": 1619,
-                "failed": 142,
+                "passed": 1625,
+                "failed": 136,
                 "unsupported": 6,
-                "pass_rate": 0.919364
+                "pass_rate": 0.922771
               },
               "fragment": {
                 "scored": 206,
-                "passed": 182,
-                "failed": 24,
+                "passed": 200,
+                "failed": 6,
                 "unsupported": 0,
-                "pass_rate": 0.883495
+                "pass_rate": 0.970874
               }
             },
             "scoring": {
@@ -997,7 +1610,7 @@ export const REPORTS = {
               "notes": "parser errors are not compared; #script-on tests, foreign (svg/math) fragment contexts and template contents are scored (template children serialize under the content pseudo-node)."
             }
           },
-          "known_failure_count": 166
+          "known_failure_count": 142
         },
         "xsd": {
           "metrics": {
@@ -1285,6 +1898,228 @@ export const REPORTS = {
             }
           },
           "known_failure_count": 20
+        },
+        "html5lib-encoding": {
+          "metrics": {
+            "total": 82,
+            "scored": 82,
+            "passed": 75,
+            "failed": 7,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 0.914634,
+            "failure_buckets": {
+              "iso-8859-2 mismatch": 7
+            },
+            "breakdown": {
+              "encoding-sniff": {
+                "total": 82,
+                "scored": 82,
+                "passed": 75,
+                "failed": 7,
+                "not_scored": 0,
+                "pass_rate": 0.914634
+              }
+            },
+            "scoring": {
+              "method": "exact canonical HTML encoding label match",
+              "notes": "html5lib-tests encoding/*.dat: BOM > transport > first-1024-byte meta prescan > windows-1252 default. Seven legacy vectors place a meta declaration after the 1024-byte prescan limit and expect the pre-limit behavior; WHATWG and html5lib 1.1 return the default."
+            }
+          },
+          "known_failure_count": 7
+        },
+        "html5lib-serializer": {
+          "metrics": {
+            "total": 230,
+            "scored": 230,
+            "passed": 230,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "core": {
+                "total": 23,
+                "passed": 23,
+                "failed": 0,
+                "scored": 23,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "injectmeta": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "optionaltags": {
+                "total": 181,
+                "passed": 181,
+                "failed": 0,
+                "scored": 181,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "options": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "whitespace": {
+                "total": 8,
+                "passed": 8,
+                "failed": 0,
+                "scored": 8,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact serialized output match (accepting any listed expected alternative)",
+              "notes": "html5lib-tests serializer/*.test token streams: core, options, whitespace, injectmeta and optionaltags vectors. The secondary xhtml expected variants are not scored."
+            }
+          },
+          "known_failure_count": 0
+        },
+        "html5lib-tokenizer": {
+          "metrics": {
+            "total": 7036,
+            "scored": 7036,
+            "passed": 7036,
+            "failed": 0,
+            "unsupported": 0,
+            "missing": 0,
+            "not_scored": 0,
+            "pass_rate": 1.0,
+            "failure_buckets": {},
+            "breakdown": {
+              "contentModelFlags": {
+                "total": 24,
+                "passed": 24,
+                "failed": 0,
+                "scored": 24,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "domjs": {
+                "total": 59,
+                "passed": 59,
+                "failed": 0,
+                "scored": 59,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "entities": {
+                "total": 80,
+                "passed": 80,
+                "failed": 0,
+                "scored": 80,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "escapeFlag": {
+                "total": 9,
+                "passed": 9,
+                "failed": 0,
+                "scored": 9,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "namedEntities": {
+                "total": 4210,
+                "passed": 4210,
+                "failed": 0,
+                "scored": 4210,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "numericEntities": {
+                "total": 336,
+                "passed": 336,
+                "failed": 0,
+                "scored": 336,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "pendingSpecChanges": {
+                "total": 1,
+                "passed": 1,
+                "failed": 0,
+                "scored": 1,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test1": {
+                "total": 69,
+                "passed": 69,
+                "failed": 0,
+                "scored": 69,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test2": {
+                "total": 45,
+                "passed": 45,
+                "failed": 0,
+                "scored": 45,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test3": {
+                "total": 1786,
+                "passed": 1786,
+                "failed": 0,
+                "scored": 1786,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "test4": {
+                "total": 85,
+                "passed": 85,
+                "failed": 0,
+                "scored": 85,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeChars": {
+                "total": 323,
+                "passed": 323,
+                "failed": 0,
+                "scored": 323,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "unicodeCharsProblematic": {
+                "total": 5,
+                "passed": 5,
+                "failed": 0,
+                "scored": 5,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              },
+              "xmlViolation": {
+                "total": 4,
+                "passed": 4,
+                "failed": 0,
+                "scored": 4,
+                "not_scored": 0,
+                "pass_rate": 1.0
+              }
+            },
+            "scoring": {
+              "method": "exact token-stream match (one run per initial state)",
+              "notes": "html5lib-tests tokenizer/*.test: DOCTYPE/StartTag/EndTag/Comment/Character tokens with adjacent Character tokens coalesced; doubleEscaped strings unescaped; xmlViolation vectors run with the spec's optional XML infoset coercion tweaks."
+            }
+          },
+          "known_failure_count": 0
         }
       }
     }
@@ -1292,29 +2127,35 @@ export const REPORTS = {
   "thresholds": {
     "xmlts": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.99895,
-        "moxml-rs": 0.664391
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
       }
     },
     "html5lib-tree-construction": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.963728,
-        "moxml-rs": 0.960938
+        "moxml-ruby": 0.997768,
+        "moxml-rs": 0.979911
       },
       "target": 0.95
     },
     "wpt-html-parsing": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.918149,
-        "moxml-rs": 0.915608
+        "moxml-ruby": 1.0,
+        "moxml-rs": 0.927809
       },
       "target": 1.0
     },
     "xsd": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.902261,
-        "moxml-rs": 0.908042
+        "moxml-ruby": 0.979271,
+        "moxml-rs": 0.975858
       }
+    },
+    "xsd-1.1": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0
+      },
+      "target": 1.0
     },
     "toml": {
       "pass_rate_floor": {
@@ -1344,20 +2185,59 @@ export const REPORTS = {
     },
     "c14n": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.315789,
-        "moxml-rs": 0.184211
+        "moxml-ruby": 0.960526,
+        "moxml-rs": 0.210526
       }
     },
     "relaxng": {
       "pass_rate_floor": {
-        "moxml-ruby": 0.761006,
-        "moxml-rs": 0.754717
+        "moxml-ruby": 0.981132,
+        "moxml-rs": 0.874214
       }
     },
     "dtd-validation": {
       "pass_rate_floor": {
         "moxml-ruby": 0.962185
       }
+    },
+    "schematron": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0
+      },
+      "target": 1.0
+    },
+    "xpath-qt3": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.982143
+      },
+      "target": 1.0
+    },
+    "xslt": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.78125
+      },
+      "target": 1.0
+    },
+    "html5lib-encoding": {
+      "pass_rate_floor": {
+        "moxml-ruby": 0.914634,
+        "moxml-rs": 0.914634
+      },
+      "target": 0.95
+    },
+    "html5lib-serializer": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 1.0
+    },
+    "html5lib-tokenizer": {
+      "pass_rate_floor": {
+        "moxml-ruby": 1.0,
+        "moxml-rs": 1.0
+      },
+      "target": 1.0
     }
   },
   "history": {
@@ -2091,34 +2971,261 @@ export const REPORTS = {
             }
           }
         }
+      },
+      {
+        "generated_at": "2027-01-01T05:33:23Z",
+        "commit": "dca5ee4",
+        "environment": {
+          "ruby": "4.0.7",
+          "cargo": "cargo 1.98.0 (797e8a9bc 2026-08-05) (Homebrew)",
+          "rustc": "rustc 1.98.0 (88d9e12ae 2026-08-18) (Homebrew)",
+          "platform": "darwin23"
+        },
+        "implementations": {
+          "moxml-ruby": {
+            "version": "0.6.98",
+            "pin": "0.6.98",
+            "engines": {
+              "leptris": "1.10.33.0",
+              "yeptris": "0.6.124.0",
+              "teptris": "0.3.42.0",
+              "canon": "0.3.146"
+            },
+            "suites": {
+              "xmlts": {
+                "total": 2585,
+                "scored": 1904,
+                "passed": 1904,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "html5lib-tree-construction": {
+                "total": 1792,
+                "scored": 1792,
+                "passed": 1788,
+                "failed": 4,
+                "pass_rate": 0.997768
+              },
+              "wpt-html-parsing": {
+                "total": 1973,
+                "scored": 1967,
+                "passed": 1967,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "xsd": {
+                "total": 39387,
+                "scored": 39268,
+                "passed": 38454,
+                "failed": 814,
+                "pass_rate": 0.979271
+              },
+              "xsd-1.1": {
+                "total": 2320,
+                "scored": 2319,
+                "passed": 2319,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "toml": {
+                "total": 679,
+                "scored": 679,
+                "passed": 679,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "yaml": {
+                "total": 402,
+                "scored": 402,
+                "passed": 399,
+                "failed": 3,
+                "pass_rate": 0.992537
+              },
+              "json": {
+                "total": 318,
+                "scored": 283,
+                "passed": 281,
+                "failed": 2,
+                "pass_rate": 0.992933
+              },
+              "json-jcs": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "c14n": {
+                "total": 76,
+                "scored": 76,
+                "passed": 73,
+                "failed": 3,
+                "pass_rate": 0.960526
+              },
+              "relaxng": {
+                "total": 159,
+                "scored": 159,
+                "passed": 156,
+                "failed": 3,
+                "pass_rate": 0.981132
+              },
+              "dtd-validation": {
+                "total": 238,
+                "scored": 238,
+                "passed": 229,
+                "failed": 9,
+                "pass_rate": 0.962185
+              },
+              "schematron": {
+                "total": 20,
+                "scored": 20,
+                "passed": 20,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "xpath-qt3": {
+                "total": 280,
+                "scored": 280,
+                "passed": 275,
+                "failed": 5,
+                "pass_rate": 0.982143
+              },
+              "xslt": {
+                "total": 64,
+                "scored": 64,
+                "passed": 50,
+                "failed": 14,
+                "pass_rate": 0.78125
+              },
+              "html5lib-encoding": {
+                "total": 82,
+                "scored": 82,
+                "passed": 75,
+                "failed": 7,
+                "pass_rate": 0.914634
+              },
+              "html5lib-serializer": {
+                "total": 230,
+                "scored": 230,
+                "passed": 230,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "html5lib-tokenizer": {
+                "total": 7036,
+                "scored": 7036,
+                "passed": 7036,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            }
+          },
+          "moxml-rs": {
+            "version": "0.1.27",
+            "pin": "0.1.27",
+            "engines": {
+              "yeptris": "0.6.126",
+              "teptris": "0.3.42"
+            },
+            "suites": {
+              "xmlts": {
+                "total": 2585,
+                "scored": 1904,
+                "passed": 1904,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "html5lib-tree-construction": {
+                "total": 1792,
+                "scored": 1792,
+                "passed": 1756,
+                "failed": 36,
+                "pass_rate": 0.979911
+              },
+              "wpt-html-parsing": {
+                "total": 1973,
+                "scored": 1967,
+                "passed": 1825,
+                "failed": 142,
+                "pass_rate": 0.927809
+              },
+              "xsd": {
+                "total": 39387,
+                "scored": 39268,
+                "passed": 38320,
+                "failed": 948,
+                "pass_rate": 0.975858
+              },
+              "toml": {
+                "total": 679,
+                "scored": 679,
+                "passed": 679,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "yaml": {
+                "total": 402,
+                "scored": 402,
+                "passed": 398,
+                "failed": 4,
+                "pass_rate": 0.99005
+              },
+              "json": {
+                "total": 318,
+                "scored": 283,
+                "passed": 283,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "json-jcs": {
+                "total": 6,
+                "scored": 6,
+                "passed": 6,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "c14n": {
+                "total": 76,
+                "scored": 76,
+                "passed": 16,
+                "failed": 60,
+                "pass_rate": 0.210526
+              },
+              "relaxng": {
+                "total": 159,
+                "scored": 159,
+                "passed": 139,
+                "failed": 20,
+                "pass_rate": 0.874214
+              },
+              "html5lib-encoding": {
+                "total": 82,
+                "scored": 82,
+                "passed": 75,
+                "failed": 7,
+                "pass_rate": 0.914634
+              },
+              "html5lib-serializer": {
+                "total": 230,
+                "scored": 230,
+                "passed": 230,
+                "failed": 0,
+                "pass_rate": 1.0
+              },
+              "html5lib-tokenizer": {
+                "total": 7036,
+                "scored": 7036,
+                "passed": 7036,
+                "failed": 0,
+                "pass_rate": 1.0
+              }
+            }
+          }
+        }
       }
     ]
   },
   "not_wired": [
-    {
-      "id": "xsd-1.1",
-      "title": "W3C XML Schema Test Suite — XSD 1.1 test sets (saxonMeta, ibmMeta, oracleMeta)",
-      "status": "not_yet_wired",
-      "reason": "XSD 1.1 features (assertions, CTA, conditional type assignment, 1.1 datatypes) are outside the XSD 1.0 processing model; the report covers the XSD 1.0 test sets only. XSD 1.1 feature work is tracked in moxml#916."
-    },
-    {
-      "id": "schematron",
-      "title": "ISO Schematron conformance suite (Schematron/schematron)",
-      "status": "not_yet_wired",
-      "reason": "A public conformance suite exists (Schematron/schematron conformance-xslt.txt), but the pinned moxml 0.6.95 / 0.1.23 releases ship no Schematron face; wire when the native Schematron validator lands."
-    },
-    {
-      "id": "xpath-qt3",
-      "title": "W3C XPath 3.1 / QT3 test suite",
-      "status": "not_yet_wired",
-      "reason": "The QT3 suite is large and targets XPath 3.1 with environment-dependent tests; the pinned runtimes expose XPath 1.0/2.0 subsets only. A pinned QT3 subset runner follows when full XPath 3.1 support lands."
-    },
-    {
-      "id": "xslt",
-      "title": "W3C XSLT test suite",
-      "status": "not_yet_wired",
-      "reason": "The W3C XSLT 2.0/3.0 test suite is not pinned and the pinned moxml 0.6.95 / 0.1.23 runtimes do not ship XSLT 2.0; wire when the XSLT track (moxml#919) lands."
-    },
     {
       "id": "xml-catalogs-xinclude",
       "title": "OASIS XML Catalogs 1.1 and W3C XInclude 1.0 test suites",
@@ -2130,24 +3237,6 @@ export const REPORTS = {
       "title": "W3C XML Signature interoperability vectors",
       "status": "not_yet_wired",
       "reason": "No pinned external XML Signature suite runner is wired; wire when the XML Signature track (moxml#920) lands."
-    },
-    {
-      "id": "wpt-html-tokenizer",
-      "title": "HTML tokenizer test suite (html5lib-tests tokenizer/*.test)",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit 2d0609126d9c957eb411405e1efe136d0d3fe338: web-platform-tests html/ has no tokenizer .dat/.test vector suite (html/syntax/parsing/resources is tree construction only). The tokenizer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under tokenizer/*.test (13 files). The moxml runtimes expose no tokenizer event API yet; wire a pinned tokenizer runner when one lands."
-    },
-    {
-      "id": "wpt-html-encoding",
-      "title": "HTML encoding sniffing / decoding suite",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/charset and html/syntax/parsing-html-fragments are browser DOM/JS tests (not standalone vector suites), and WPT encoding/ tests the Encoding Standard browser API. The only standalone HTML encoding vectors are html5lib-tests encoding/*.dat (pinned html5lib commit), which require an encoding-sniffing entry point; the moxml parse_html faces take decoded strings. Wire when byte-oriented encoding sniffing is exposed."
-    },
-    {
-      "id": "wpt-html-serializer",
-      "title": "HTML fragment serialization suite",
-      "status": "not_yet_wired",
-      "reason": "Investigated at the pinned WPT commit: WPT html/syntax/serializing-html-fragments contains browser DOM tests (JS harness + innerHTML/outerHTML expectations), not standalone vector fixtures. The standalone serializer vectors remain in html5lib-tests@9329e64694e7835d0dcff9811e22856ef6ad16f9 under serializer/*.test (230 tests), but their inputs are token streams and moxml exposes no tokenizer-to-tree serializer input API. Wire a pinned serializer runner when the token-stream/serializer API lands."
     }
   ]
 } as const;
