@@ -37,9 +37,9 @@ import { SITE, VERSIONS } from '~/data/site';
         </tr>
         <tr>
           <td><strong>TypeScript</strong></td>
-          <td><code>canon-ts</code> over the canon-rs wasm bundle</td>
-          <td><code>canon-wasm-&lt;version&gt;.tgz</code> from <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
-          <td><strong>v{VERSIONS.canonTs}</strong> · npm publish pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>)</td>
+          <td><code>@moxml/canon</code> over the canon-rs wasm bundle</td>
+          <td><code>npm install @moxml/canon</code></td>
+          <td><strong>v{VERSIONS.canonTs}</strong> · <a href={SITE.npmCanon}>npm</a></td>
         </tr>
         <tr>
           <td><strong>C ABI</strong></td>
@@ -335,7 +335,8 @@ import { SITE, VERSIONS } from '~/data/site';
         <strong>canon-ts v{VERSIONS.canonTs}</strong> adds CBOR and RDFC-1.0 wrappers, a
         parity-surface contract test, and per-dimension match options on <code>equivalent</code> /
         <code>diff</code>. YAML is refused in the wasm bundle; JSON-LD, TOML, multi-document
-        streams and XML/HTML merge are not wrapped yet; npm publish is pending (canon-ts#3). The
+        streams and XML/HTML merge are not wrapped yet; published on npm as
+        <a href={SITE.npmCanon}><code>@moxml/canon</code></a>. The
         canon-rs wasm bundle itself is attached to every canon-rs release as
         <code>canon-wasm-&lt;version&gt;.tgz</code>.
       </li>

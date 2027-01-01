@@ -21,6 +21,7 @@ export const SITE = {
   cratesCanon: 'https://crates.io/crates/canon-rs',
   crates: 'https://crates.io/crates/moxml',
   npm: 'https://www.npmjs.com/package/@moxml/moxml',
+  npmCanon: 'https://www.npmjs.com/package/@moxml/canon',
   pypi: 'https://pypi.org/project/moxml/',
   pypiCanon: 'https://pypi.org/project/moxml-canon/',
   githubCanonRefs: 'https://github.com/moxml/canon/tree/main/docs/_references',

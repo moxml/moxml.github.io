@@ -113,7 +113,7 @@ import { SITE, VERSIONS } from '~/data/site';
         published on <a href={SITE.pypiCanon}>PyPI</a> as sdist + 14 wheels; CBOR/RDFC-1.0 wrappers,
         parity-surface gate and per-dimension diff options) and <a href={SITE.githubCanonTs}>canon-ts</a> (TypeScript over the bundle,
         v{VERSIONS.canonTs}: CBOR/RDFC-1.0 wrappers, parity-surface gate and per-dimension match
-        options; npm publish pending). The gem, the crate and the corpus are pinned to each other:
+        options; published on npm as <a href={SITE.npmCanon}><code>@moxml/canon</code></a>). The gem, the crate and the corpus are pinned to each other:
         the released gem re-derives the corpus on every canon-rs CI run, canon-rs main reproduces
         it from this repository's main, a reusable identity workflow drives every runtime against
         the shared corpus's canonical digests, and each runtime's suite asserts its surface
