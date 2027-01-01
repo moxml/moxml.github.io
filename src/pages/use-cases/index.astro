@@ -1,26 +1,28 @@
 ---
 import BaseLayout from '~/components/BaseLayout.astro';
 import { USE_CASES } from '~/data/ia';
+import { AUDIENCES } from '~/data/audiences';
 ---
 
 <BaseLayout
-  title="Use cases — moxml in production"
-  description="How teams use moxml: standards publishing, polyglot parity, signed documents, multi-format data, AI agent pipelines and regulated financial documents."
+  title="Use cases — moxml and canon in production"
+  description="How teams use moxml and canon: standards publishing, polyglot parity, signed documents, multi-format data, AI agent pipelines, regulated financial documents, contract redlines and CI gates."
 >
   <section class="page-head">
     <div class="wrap">
       <p class="sec-label">Use cases</p>
       <h1 class="sec-title">Start from <em>your workload</em></h1>
       <p class="sec-lede">
-        moxml is one model, but the reason you reach for it depends on the job: validating
-        standards, keeping four languages in step, signing documents safely, unifying
-        XML/HTML/YAML/JSON/TOML in one stack, giving agents deterministic XML tools, or
-        validating regulated financial documents.
+        moxml and canon are one contract, but the reason you reach for them depends on the job:
+        validating standards, keeping four languages in step, signing documents safely, unifying
+        XML/HTML/YAML/JSON/TOML/CBOR/RDFC in one stack, giving agents deterministic tools,
+        validating regulated financial documents, running auditable redlines, or putting
+        structured-data gates in CI.
       </p>
       <div class="page-actions">
         <a class="btn solid" href="/docs/getting-started">Get started</a>
-        <a class="btn" href="/docs/canon">canon docs</a>
-        <a class="btn" href="/docs/canon#where-canon-fits">Where canon fits</a>
+        <a class="btn" href="/audiences">By audience</a>
+        <a class="btn" href="/canon">canon overview</a>
       </div>
     </div>
   </section>
@@ -34,6 +36,10 @@ import { USE_CASES } from '~/data/ia';
             <p>{useCase.lede}</p>
           </a>
         ))}
+      </div>
+      <p class="sec-label" style="margin-top:2rem">Or start from your audience</p>
+      <div class="rel-list">
+        {AUDIENCES.map((audience) => (<a href={`/audiences/${audience.slug}`}>{audience.eyebrow} →</a>))}
       </div>
     </div>
   </section>

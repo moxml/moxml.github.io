@@ -1,0 +1,165 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import CodeBlock from '~/components/CodeBlock.astro';
+import { SITE, VERSIONS } from '~/data/site';
+import {
+  CANON_PILLARS,
+  CANON_WAVE2,
+  CANON_WAVE2_UMBRELLA,
+  AUDIENCES,
+} from '~/data/audiences';
+---
+
+<BaseLayout
+  title="canon — the open canonicalization contract"
+  description="canon is the open canonicalization, comparison and merge contract for XML, HTML, JSON, YAML, TOML, CBOR, RDFC-1.0 and JSON-LD: byte-exact canonical forms, semantic diff, structural merge, streaming digests and signing preimages across Ruby, Rust, Python, TypeScript and C."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">canon · the canonicalization contract</p>
+      <h1 class="sec-title">One byte-exact answer for the <em>signed, agentic and regulated web</em></h1>
+      <p class="sec-lede">
+        <strong>canon</strong> is the open contract for deterministic structured data: canonical forms
+        pinned to the signing and provenance standards, semantic comparison, structural three-way
+        merge, streaming digests and signing preimages — the same bytes in Ruby, Rust, Python,
+        TypeScript (<code>@moxml/canon</code>) and the C ABI. Open source, hazard-bounded and
+        certified against published conformance suites.
+      </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/canon">canon documentation</a>
+        <a class="btn" href="/compare/field">Compare with the field</a>
+        <a class="btn" href="/canon#next">What's next in 2027</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="stat"><span class="n">5</span><span class="l">runtimes · Ruby · Rust · Python · TypeScript · C ABI/WASI</span></div>
+      <div class="stat"><span class="n">13</span><span class="l">conformance suites gating canonical forms, patches and streams</span></div>
+      <div class="stat"><span class="n" data-raw={VERSIONS.canon}>{VERSIONS.canon}</span><span class="l">canon gem · RubyGems</span></div>
+      <div class="stat"><span class="n" data-raw={VERSIONS.canonRs}>{VERSIONS.canonRs}</span><span class="l">canon-rs · crates.io</span></div>
+    </div>
+  </div>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="01">Why canon</p>
+      <h2 class="sec-title">The <em>USP</em></h2>
+      <p class="sec-lede">
+        Every signing, provenance and e-invoicing standard starts with a canonical preimage.
+        Most tools implement one format, in one runtime, with their own edge cases. canon is the
+        only open implementation that gives one byte-exact answer across the four signing
+        canonicalizations — C14N (XML), JCS (JSON), deterministic CBOR and RDFC-1.0 — plus
+        canonical YAML, TOML, HTML, JSON-LD and multi-document streams, and carries that answer
+        through compare, patch, merge and streaming digests in five runtimes.
+      </p>
+      <div class="card-grid">
+        {CANON_PILLARS.map((pillar) => (
+          <div class="card">
+            <span class="card-tag">{pillar.eyebrow}</span>
+            <h3>{pillar.title}</h3>
+            <p>{pillar.body}</p>
+            <p>
+              {pillar.links.map((link) => (<a href={link.href}>{link.label} →</a>))}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="02">Install</p>
+      <h2 class="sec-title">Available <em>everywhere</em></h2>
+      <div class="doc-table-wrap">
+        <table class="doc-table">
+          <thead><tr><th>Runtime</th><th>Package</th><th>Install</th><th>Version</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Ruby</strong></td><td>gem <code>canon</code></td><td><code>gem install canon</code></td><td><a href={SITE.rubygemsCanon}>v{VERSIONS.canon}</a></td></tr>
+            <tr><td><strong>Rust</strong></td><td>crate <code>canon-rs</code></td><td><code>cargo add canon-rs</code></td><td><a href={SITE.cratesCanon}>v{VERSIONS.canonRs}</a></td></tr>
+            <tr><td><strong>Python</strong></td><td><code>moxml-canon</code> (import <code>canon</code>)</td><td><code>pip install moxml-canon</code></td><td><a href={SITE.pypiCanon}>v{VERSIONS.canonPy}</a></td></tr>
+            <tr><td><strong>TypeScript</strong></td><td><code>@moxml/canon</code></td><td><code>npm install @moxml/canon</code></td><td><a href={SITE.npmCanon}>v{VERSIONS.canonTs}</a></td></tr>
+            <tr><td><strong>C ABI</strong></td><td><code>canon-c</code> (<code>canon.h</code>)</td><td>archives on <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td><td>ABI v1</td></tr>
+            <tr><td><strong>WASI</strong></td><td><code>canon-wasi-&lt;version&gt;.wasm</code></td><td>on <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td><td>wasm32-wasip1</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="max-width:46rem; margin-top:1.6rem">
+        <CodeBlock
+          lang="bash"
+          title="quickstart.sh"
+          code={`gem install canon
+
+canon digest invoice.xml
+canon diff old.xml new.xml --report redline --side-by-side --output redline.html
+canon merge --base base.json --ours ours.json --theirs theirs.json --output merged.json`}
+        />
+      </div>
+      <div class="rel-list">
+        <a href="/docs/canon/runtimes">Runtime parity matrix →</a>
+        <a href="/docs/canon">All canon guides →</a>
+        <a href={`${SITE.githubCanon}`}>moxml/canon on GitHub →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">Position</p>
+      <h2 class="sec-title">Open contract, <em>not a desktop silo</em></h2>
+      <p class="sec-lede">
+        The commercial compare suites — DeltaXignia DeltaNova, Oxygen XML, Altova XMLSpy and
+        Litera Compare — are strong at interactive review and Office/PDF redlines. canon is the
+        deterministic engine underneath the workflow: open source, embeddable in services, CI
+        and agents, byte-exact across runtimes, with published conformance evidence and a
+        reproducible field board.
+      </p>
+      <div class="card-grid">
+        <a class="card" href="/compare/field">
+          <span class="card-tag">Comparison</span>
+          <h3>canon vs the field <span class="arrow">→</span></h3>
+          <p>Side-by-side on canonicalization, diff, merge, signing, automation, evidence and price — including where the incumbents win.</p>
+        </a>
+        <a class="card" href="https://github.com/moxml/canon/blob/main/docs/_references/field-board.adoc">
+          <span class="card-tag">Field board</span>
+          <h3>Performance &amp; conformance evidence <span class="arrow">→</span></h3>
+          <p>Every operation canon sells has a row in the field board; the conformance matrix lists every vendored suite and ledgered divergence.</p>
+        </a>
+        <a class="card" href="/audiences">
+          <span class="card-tag">Audiences</span>
+          <h3>Built for your team <span class="arrow">→</span></h3>
+          <p>Standards bodies, finance and tax, legal and contracts, AI platforms, platform engineering and data/API teams.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-sage" id="next">
+    <div class="wrap">
+      <p class="sec-label" data-num="04">2027</p>
+      <h2 class="sec-title">SOTA 2027 wave 2: <em>what's next</em></h2>
+      <p class="sec-lede">
+        0.3.157 closed the 2026 roadmap. The next wave closes the remaining gap to the 2027
+        state of the art — agentic signing and receipts, CBOR-LD 1.0, the 2027 e-invoicing
+        mandates, Office/legal redlines, performance parity, schema compatibility and
+        first-party Java/.NET bindings. Every item is a public issue:
+        <a href={CANON_WAVE2_UMBRELLA.href}>{CANON_WAVE2_UMBRELLA.label} →</a>.
+      </p>
+      <div class="card-grid">
+        {CANON_WAVE2.map((track) => (
+          <a class="card" href={track.href}>
+            <span class="card-tag">{track.repo}#{track.number}</span>
+            <h3>{track.title} <span class="arrow">→</span></h3>
+            <p>{track.summary}</p>
+          </a>
+        ))}
+      </div>
+      <p class="sec-label" style="margin-top:1.4rem">Audience deep dives</p>
+      <div class="rel-list">
+        {AUDIENCES.map((audience) => (<a href={`/audiences/${audience.slug}`}>{audience.eyebrow} →</a>))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

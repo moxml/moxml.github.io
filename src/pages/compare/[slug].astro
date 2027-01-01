@@ -11,23 +11,25 @@ export function getStaticPaths() {
 
 const { comparison } = Astro.props;
 const others = COMPARISONS.filter((c) => c.slug !== comparison.slug);
+const product = comparison.product ?? 'moxml';
+const isCanon = product === 'canon';
 ---
 
 <BaseLayout
-  title={`${comparison.title} — moxml`}
+  title={`${comparison.title} — ${product}`}
   description={`${comparison.title}: ${comparison.summary}`}
 >
   <section class="page-head">
     <div class="wrap">
       <nav class="crumb" aria-label="Breadcrumb">
-        <a href="/why">Why moxml</a> <span>/</span> <span aria-current="page">{comparison.name}</span>
+        <a href={isCanon ? '/canon' : '/why'}>{isCanon ? 'canon' : 'Why moxml'}</a> <span>/</span> <span aria-current="page">{comparison.name}</span>
       </nav>
       <p class="sec-label">{comparison.eyebrow}</p>
       <h1 class="sec-title">{comparison.title}</h1>
       <p class="sec-lede">{comparison.lede}</p>
       <div class="page-actions">
-        <a class="btn solid" href="/docs/getting-started">Get started</a>
-        <a class="btn" href="/runtimes">Runtime hubs</a>
+        <a class="btn solid" href={isCanon ? '/docs/canon' : '/docs/getting-started'}>{isCanon ? 'canon documentation' : 'Get started'}</a>
+        <a class="btn" href={isCanon ? '/canon' : '/runtimes'}>{isCanon ? 'canon overview' : 'Runtime hubs'}</a>
       </div>
     </div>
   </section>
@@ -41,7 +43,7 @@ const others = COMPARISONS.filter((c) => c.slug !== comparison.slug);
       </div>
       <div class="compare-two">
         <div class="compare-col">
-          <h3>Where moxml is stronger</h3>
+          <h3>Where {product} is stronger</h3>
           <ul>
             {comparison.moxmlWins.map((item) => (<li>{item}</li>))}
           </ul>
@@ -61,7 +63,7 @@ const others = COMPARISONS.filter((c) => c.slug !== comparison.slug);
       <p class="sec-label" data-num="02">At a glance</p>
       <h2 class="sec-title">Feature by feature</h2>
       <table class="doc-table">
-        <thead><tr><th>Dimension</th><th>moxml</th><th>{comparison.name}</th></tr></thead>
+        <thead><tr><th>Dimension</th><th>{product}</th><th>{comparison.name}</th></tr></thead>
         <tbody>
           {comparison.rows.map((row) => (
             <tr><td><strong>{row.dimension}</strong></td><td>{row.moxml}</td><td>{row.other}</td></tr>

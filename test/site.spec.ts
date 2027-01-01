@@ -3,7 +3,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { DOCS_GROUP_HEADINGS, DOCS_NAV, NAV, SITE, VERSIONS } from '../src/data/site';
-import { INDUSTRY_CONTEXT, ROADMAP_TRACKS, USE_CASES } from '../src/data/ia';
+import { COMPARISONS, INDUSTRY_CONTEXT, ROADMAP_TRACKS, USE_CASES } from '../src/data/ia';
+import { AUDIENCES, CANON_PILLARS, CANON_WAVE2 } from '../src/data/audiences';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -229,6 +230,40 @@ describe('docs groups and canon pages', () => {
       '/docs/canon/runtimes',
     ]) {
       expect(hrefs, `use cases should link ${href}`).toContain(href);
+    }
+  });
+});
+
+describe('audience and canon IA', () => {
+  it('audience pages exist and every linked use case resolves', () => {
+    expect(existsSync(join(root, 'src/pages/audiences/index.astro'))).toBe(true);
+    expect(existsSync(join(root, 'src/pages/audiences/[slug].astro'))).toBe(true);
+    expect(existsSync(join(root, 'src/pages/canon.astro'))).toBe(true);
+    expect(new Set(AUDIENCES.map((a) => a.slug)).size).toBe(AUDIENCES.length);
+    for (const audience of AUDIENCES) {
+      expect(audience.canonFits.length).toBeGreaterThan(2);
+      for (const slug of audience.useCases) {
+        expect(USE_CASES.some((item) => item.slug === slug), `${audience.slug} -> ${slug}`).toBe(true);
+      }
+    }
+  });
+
+  it('use-case related slugs resolve and the field comparison is canon-scoped', () => {
+    for (const useCase of USE_CASES) {
+      for (const slug of useCase.related) {
+        expect(USE_CASES.some((item) => item.slug === slug), `${useCase.slug} related ${slug}`).toBe(true);
+      }
+    }
+    const field = COMPARISONS.find((comparison) => comparison.slug === 'field');
+    expect(field).toBeDefined();
+    expect(field?.product).toBe('canon');
+  });
+
+  it('canon page data lists pillars and wave-2 issue tracks', () => {
+    expect(CANON_PILLARS.length).toBe(4);
+    expect(CANON_WAVE2.length).toBeGreaterThanOrEqual(8);
+    for (const track of CANON_WAVE2) {
+      expect(track.href).toMatch(/^https:\/\/github\.com\/moxml\//);
     }
   });
 });

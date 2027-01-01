@@ -1,0 +1,120 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { AUDIENCES } from '~/data/audiences';
+import { USE_CASES, COMPARISONS } from '~/data/ia';
+
+export function getStaticPaths() {
+  return AUDIENCES.map((audience) => ({
+    params: { slug: audience.slug },
+    props: { audience },
+  }));
+}
+
+const { audience } = Astro.props;
+const relatedUseCases = audience.useCases
+  .map((slug) => USE_CASES.find((item) => item.slug === slug))
+  .filter((item): item is (typeof USE_CASES)[number] => Boolean(item));
+const others = AUDIENCES.filter((item) => item.slug !== audience.slug);
+const fieldCompare = COMPARISONS.find((comparison) => comparison.slug === 'field');
+---
+
+<BaseLayout
+  title={`${audience.eyebrow} — moxml and canon`}
+  description={audience.lede}
+>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/audiences">Audiences</a> <span>/</span> <span aria-current="page">{audience.eyebrow}</span>
+      </nav>
+      <p class="sec-label">{audience.eyebrow}</p>
+      <h1 class="sec-title">{audience.title}</h1>
+      <p class="sec-lede">{audience.lede}</p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/getting-started">Get started</a>
+        <a class="btn" href="/canon">canon overview</a>
+        <a class="btn" href="/compare/field">Compare with the field</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <div class="hub-grid">
+        <div>
+          <p class="sec-label" data-num="01">Who this is for</p>
+          <h2 class="sec-title">The <em>team</em></h2>
+          <p class="sec-lede" style="margin-bottom:0">{audience.who}</p>
+        </div>
+        <div>
+          <p class="sec-label" data-num="02">What is at stake</p>
+          <h2 class="sec-title">Why it <em>matters</em></h2>
+          <p class="sec-lede" style="margin-bottom:0">{audience.stakes}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="03">What ships today</p>
+      <h2 class="sec-title">What canon gives you <em>now</em></h2>
+      <ul class="check-list">
+        {audience.canonFits.map((item) => (<li>{item}</li>))}
+      </ul>
+      <p class="sec-lede" style="margin-top:1.4rem">{audience.shipped}</p>
+      {audience.track && (
+        <div class="hub-aside" style="margin-top:1.4rem">
+          <h3>2027 track</h3>
+          <p><a href={audience.track.href}>{audience.track.label} →</a></p>
+        </div>
+      )}
+      <div class="rel-list">
+        {audience.proofs.map((item) => (<a href={item.href}>{item.label} →</a>))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="04">Use cases</p>
+      <h2 class="sec-title">Related <em>workloads</em></h2>
+      <div class="card-grid">
+        {relatedUseCases.map((item) => (
+          <a class="card" href={`/use-cases/${item.slug}`}>
+            <span class="card-tag">{item.eyebrow}</span>
+            <h3>{item.title} <span class="arrow">→</span></h3>
+            <p>{item.lede}</p>
+          </a>
+        ))}
+        {fieldCompare && (
+          <a class="card" href="/compare/field">
+            <span class="card-tag">Positioning</span>
+            <h3>canon vs the field <span class="arrow">→</span></h3>
+            <p>Where canon is stronger than the commercial compare suites — and where they remain the better fit.</p>
+          </a>
+        )}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt">
+    <div class="wrap">
+      <p class="sec-label" data-num="05">Other audiences</p>
+      <div class="card-grid">
+        {others.map((item) => (
+          <a class="card" href={`/audiences/${item.slug}`}>
+            <span class="card-tag">{item.eyebrow}</span>
+            <h3>{item.title} <span class="arrow">→</span></h3>
+            <p>{item.lede}</p>
+          </a>
+        ))}
+        <a class="card" href="/audiences">
+          <span class="card-tag">Overview</span>
+          <h3>All audiences <span class="arrow">→</span></h3>
+          <p>Six audiences, one open contract.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

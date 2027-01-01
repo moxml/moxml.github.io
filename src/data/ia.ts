@@ -280,7 +280,7 @@ export const USE_CASES: UseCase[] = [
       'Canonicalize with C14N 1.0/1.1 and Exclusive C14N; sign and verify with XMLDSig/XAdES; stream C14N and digests for large files.',
       'Use canon on top of the model for the publication contract: C14N 1.1, Exclusive C14N and subset canonical XML, key-sorted canonical YAML, DOM and semantic comparison profiles, RFC 5261 XML Patch, RFC 6902/7396 JSON patches, canonical digests and structural three-way merge (JSON, YAML, XML and HTML).',
       'Run the same model from Ruby publisher tooling (Metanorma), Rust services, Python pipelines and TypeScript tooling.',
-      'Shipped in canon 0.3.156: OOXML/ODF/EPUB package digest and semantic part diff (moxml/canon#457), the word-level redline HTML report (moxml/canon#456), XML/HTML structural three-way merge and TOML 1.1 canonicalization.',
+      'Shipped in canon 0.3.157: OOXML/ODF/EPUB package digest and semantic part diff (#457), the word-level redline HTML report (#456), XML/HTML structural three-way merge, TOML 1.1 canonicalization, keyed matching (#443), near-linear semantic diff with move/rename detection and word-level spans (#450), the SOTA board refresh/conformance matrix/performance gate (#484), and the cross-runtime surface on RubyGems, crates.io, PyPI and npm (@moxml/canon).',
     ],
     example: {
       lang: 'ruby',
@@ -355,7 +355,7 @@ puts doc.canonical_digest`,
       'Sign and verify with XML Signature 1.1 algorithms, XML Encryption 1.1 and XAdES baseline profiles B-B/B-T/B-LT/B-LTA.',
       'Use canon for the canonical preimage per signature family: C14N 1.1 / Exclusive C14N / subset for XMLDSig and XAdES (ETSI TS 119 312 V2.2.1 pins C14N 1.0 / Exclusive alongside XML Signature 1.1); RFC 8785 JCS for JWS, Verifiable Credentials and A2A Agent Cards; deterministic CBOR (RFC 8949 §4.2.1) for C2PA claims and COSE in canon-rs 0.1.10; RDFC-1.0 canonical N-Quads in canon-rs 0.1.11, with hazard limits and a poison-graph work budget.',
       'Audit with pinned conformance reports, sanitizer and fuzz gates, and SBOMs on releases.',
-      'Shipped in canon 0.3.156: Ruby CBOR and RDFC-1.0 (0.3.153), the XMLDSig canonicalization toolkit and signing helpers with RFC 7638 JWK thumbprints and RFC 7515 JWS signing input (moxml/canon#448), and the Canon::AgentPayload helpers with vendored conformance vectors.',
+      'Shipped through canon 0.3.157: Ruby CBOR and RDFC-1.0 (0.3.153), the XMLDSig canonicalization toolkit and signing helpers with RFC 7638 JWK thumbprints and RFC 7515 JWS signing input (#448), Canon::AgentPayload with vendored conformance vectors, and cross-runtime parity on Ruby, Rust, Python, TypeScript (@moxml/canon) and the C ABI. Agentic signing envelopes (Data Integrity, COSE/SCITT, A2A receipts) are the next wave (#517).',
     ],
     example: {
       lang: 'ruby',
@@ -392,7 +392,7 @@ puts digest
       'XML and HTML5 share the document model with YAML 1.2 core, JSON and TOML 1.1 faces.',
       'Canonicalization and digests cover JSON (JCS) alongside XML C14N and streaming digests.',
       'Use canon for structured data operations across XML/HTML/JSON/YAML/TOML: canonical digests and streaming digest_io / canonicalize_io / equivalent_io?, directory-tree and document-package digests, DOM vs semantic diff, RFC 6902/7396/5261 and TOML patches and structural three-way merge with a git merge driver (JSON, YAML, XML, HTML).',
-      'Beyond the text formats, canon-rs ships deterministic CBOR (RFC 8949 §4.2.1, 0.1.10), RDFC-1.0 canonical N-Quads (0.1.11) and JSON-LD 1.1 expansion (0.1.12); Ruby CBOR, RDFC-1.0, JSON-LD, TOML and multi-document streams ship in canon 0.3.156.',
+      'Beyond the text formats, canon-rs 0.1.13 ships deterministic CBOR (RFC 8949 §4.2.1), RDFC-1.0 canonical N-Quads, JSON-LD 1.1 expansion, TOML on teptris, multi-document streams and agent-payload helpers; Ruby CBOR, RDFC-1.0, JSON-LD, TOML, multi-document streams and XML/HTML merge ship in canon 0.3.157.',
       'The engine family — leptris (XML/HTML), yeptris (YAML/JSON), teptris (TOML) — is shared by every runtime.',
       'One error taxonomy and one capability report tell you exactly which face is available on each runtime.',
     ],
@@ -433,9 +433,9 @@ puts Moxml::Formats.capabilities.inspect
       'Feed agents structured diagnostics with line/column/offset positions so a validate → explain → patch → revalidate loop has machine-checkable stop conditions.',
       'Run the same checks in CI and at the agent boundary under safe defaults: DOCTYPE rejected, entity-expansion and depth caps.',
       'Use canon for the signing and verification layer of the agentic web: A2A Agent Cards are JWS over JCS-canonicalized cards; IETF 2026 drafts (VERNOT signed MCP/A2A messages, agenttrust trace verification) build JCS preimages with ML-DSA/Ed25519; x402 payment receipts and SCITT signed statements register jcs; C2PA claims are deterministic CBOR; verifiable credentials use RDFC-1.0 or JCS cryptosuites including quantum-resistant ML-DSA/SLH-DSA suites.',
-      'canon gives byte-exact RFC 8785 JCS across Ruby, Rust, Python and TypeScript, deterministic CBOR (RFC 8949 §4.2.1), RDFC-1.0 with poison-graph hazard limits, and one contract across signer and verifier languages; Ruby CBOR/RDFC, JSON-LD 1.1 expansion and the agent-payload helpers ship in canon 0.3.156.',
+      'canon gives byte-exact RFC 8785 JCS / OSTER TS 1000 across Ruby, Rust, Python, TypeScript (@moxml/canon) and the C ABI, deterministic CBOR (RFC 8949 §4.2.1), RDFC-1.0 with poison-graph hazard limits, and one contract across signer and verifier languages; Ruby CBOR/RDFC, JSON-LD 1.1 expansion and the agent-payload helpers ship in canon 0.3.157. Signed tool receipts and Data Integrity/COSE envelopes are the next wave (canon#517, canon-rs#61).',
       'Use the first-party MCP server (moxml mcp --stdio) and XSD schema oracle merged in moxml-rs (moxml-rs#88): 12 deterministic tools (parse/format, validate, XPath/XSLT, C14N, diff, sign/verify, capabilities) and allowed-children/attributes/types at a path; 6 integration + 7 unit tests pass. Ships in moxml-rs 0.1.24 (GitHub release; crates.io publish pending); stdio-only, with DTD/XAdES/merge explicitly unsupported.',
-      'Shipped in canon 0.3.156: RFC 7638 JWK thumbprints and RFC 7515 JWS signing input (moxml/canon#448), Canon::AgentPayload, and published conformance vectors for the agent payload profiles (RFC 8785, RFC 7638, and synthetic A2A, VERNOT, x402, SCITT and C2PA payloads).',
+      'Shipped in canon 0.3.157: RFC 7638 JWK thumbprints and RFC 7515 JWS signing input (#448), Canon::AgentPayload, published conformance vectors for the agent payload profiles (RFC 8785, RFC 7638, A2A, VERNOT, x402, SCITT and C2PA-style payloads), and the @moxml/canon 0.1.0 TypeScript package on npm.',
     ],
     example: {
       lang: 'ruby',
@@ -471,7 +471,7 @@ puts doc.canonical_digest
     title: 'Validated XML for regulated finance documents',
     lede: 'E-invoicing mandates and financial reporting depend on layered validation — XSD structure, semantic bindings and Schematron business rules. moxml gives that pipeline one deterministic XML engine across four runtimes.',
     problem:
-      'EN 16931 is a semantic data model with UBL 2.1 and UN/CEFACT CII syntax bindings and Schematron business rules; XSD validation proves structure only. Germany phases in e-invoice issuance from Jan 1 2027 for businesses above €800k turnover and Jan 1 2028 for others; France requires SMEs and micro-enterprises from Sep 1 2027. Factur-X 1.10 / ZUGFeRD 2.6, effective Jan 4 2027, moves to CII D25A-1 with updated schemas and Schematron. XBRL adds XSD, XLink and XPath-based validation. Pipelines typically split parsing, schema validation and business rules across different libraries and languages.',
+      'EN 16931 is a semantic data model with UBL 2.1 and UN/CEFACT CII syntax bindings and Schematron business rules; XSD validation proves structure only. Germany phases in e-invoice issuance from Jan 1 2027 for businesses above €800k turnover and Jan 1 2028 for others; Slovakia (Peppol B2B/B2G) and Poland (KSeF final stage) mandate domestic e-invoicing on Jan 1 2027; France requires SMEs and micro-enterprises from Sep 1 2027. Factur-X 1.10 / ZUGFeRD 2.6, effective Jan 4 2027, moves to CII D25A-1 with updated schemas and Schematron, and EN 16931-1:2026 opens a dual-version window from 1 Oct 2027 to 30 Sep 2028. XBRL adds XSD, XLink and XPath-based validation. Pipelines typically split parsing, schema validation and business rules across different libraries and languages.',
     approach: [
       'Parse UBL, CII and XBRL XML under safe defaults: DOCTYPE rejected, entity-expansion and nesting-depth caps.',
       'Validate structure with the XSD 1.0/1.1 engine across Ruby, Rust, Python and TypeScript; evaluate Schematron business rules with the native ISO Schematron layer (Rust, Python and Ruby today — see the capability matrix).',
@@ -498,6 +498,8 @@ puts doc.canonical_digest
     },
     proof: [
       { label: 'Vertical recipes and validation CLI (moxml-ruby#966)', href: `${SITE.githubRuby}/issues/966` },
+      { label: 'E-invoicing reference', href: 'https://github.com/moxml/canon/blob/main/docs/_references/e-invoicing.adoc' },
+      { label: '2026–2028 mandate profiles track (canon#519)', href: 'https://github.com/moxml/canon/issues/519' },
       { label: '2027 roadmap', href: '/roadmap#regulated-documents' },
       { label: 'Capability matrix', href: '/docs/capabilities' },
       { label: 'Conformance reports', href: '/reports' },
@@ -505,13 +507,83 @@ puts doc.canonical_digest
       { label: 'canon digests & streaming', href: '/docs/canon/digests-and-streaming' },
       { label: 'canon patch & merge', href: '/docs/canon/patch-and-merge' },
     ],
-    related: ['standards-publishing', 'signed-documents'],
+    related: ['signed-documents', 'contract-redline'],
+  },
+  {
+    slug: 'contract-redline',
+    eyebrow: 'Legal & contract redline',
+    title: 'A deterministic redline that holds up to review',
+    lede: 'Contract review is splitting into a deterministic compare engine and an AI explanation layer. canon gives the engine: reproducible, word-level, clause-aware differences across XML, HTML, JSON and YAML — with an open contract you can embed anywhere.',
+    problem:
+      'Legal reviewers and legal-tech builders need to know exactly what changed between two versions of a clause, schedule or structured agreement, and the answer must be identical every time it is recomputed. Text-line diffs obscure moved clauses and formatting noise, proprietary tools lock the evidence in a desktop UI, and AI-only summaries cannot be audited. Agents and MCP tools now call comparison APIs directly, so the diff has to be deterministic and machine-checkable.',
+    approach: [
+      'Compare with structure: the semantic tree diff finds moved, renamed and reordered nodes (opt-in move_matching and rename_detection), and identity-keyed matching aligns clauses and array items by @id, xml:id or a key field.',
+      'Report at word level: text and attribute updates carry Canon::Redline::MarkSet word-level spans, rendered in the self-contained redline HTML report (`canon diff --report redline|html --side-by-side`).',
+      'Explain deterministically: `canon explain` turns the diff into an offline, deterministic change summary — an auditable input for an AI layer rather than a replacement for the diff.',
+      'Reconcile versions: structural three-way merge (XML/HTML/JSON/YAML) with identity attributes, conflict styles and a git merge driver; RFC 6902/7396/5261 and TOML patches.',
+      'Wrap documents: OOXML, ODF and EPUB package digest and semantic part diff; streaming and directory-tree digests for archives.',
+      'Proof and provenance: canonical forms (C14N, JCS, CBOR, RDFC-1.0), XMLDSig/JWS preimages and agent-payload helpers for signed review artefacts.',
+    ],
+    example: {
+      lang: 'bash',
+      title: 'redline.sh',
+      code: `# Deterministic word-level redline report (self-contained HTML)
+canon diff old.xml new.xml --report redline --side-by-side --output redline.html
+
+# Keyed clause alignment: moved clauses are MOVE, not DELETE + INSERT
+canon diff old.xml new.xml --match-by "@id" --output-format json
+
+# Deterministic change summary for a review trail
+canon explain old.xml new.xml`,
+    },
+    proof: [
+      { label: 'Redline HTML report', href: 'https://github.com/moxml/canon/blob/main/docs/features/diff-formatting/redline-report.adoc' },
+      { label: 'Change explanations', href: 'https://github.com/moxml/canon/blob/main/docs/features/explain.adoc' },
+      { label: 'canon compare & diff', href: '/docs/canon/compare-and-diff' },
+      { label: 'canon patch & merge', href: '/docs/canon/patch-and-merge' },
+      { label: 'Field board', href: 'https://github.com/moxml/canon/blob/main/docs/_references/field-board.adoc' },
+      { label: 'Office redline track (canon#520)', href: 'https://github.com/moxml/canon/issues/520' },
+    ],
+    related: ['signed-documents', 'platform-ci'],
+  },
+  {
+    slug: 'platform-ci',
+    eyebrow: 'Platform & CI gates',
+    title: 'Structured-data gates that belong in your pipeline',
+    lede: 'Treat XML, HTML, JSON, YAML and TOML like source code: canonical formatting checks, semantic diff with exit codes and SARIF, three-way merge in git, and streaming digest gates — in any runtime your CI runs.',
+    problem:
+      'Structured files drift when formatting and key order change; textual diffs drown reviewers in noise; merge conflicts in generated JSON or XML stall releases; and digest gates are usually bolted on with per-language scripts. The same gate should run identically on a laptop, a GitHub runner and an air-gapped server.',
+    approach: [
+      'Gate canonical form with `canon format --check` (exit 0 clean, 1 would change, 2 error) and recursive directory modes.',
+      'Gate semantic equivalence with `canon diff --exit-code --output-format sarif` (SARIF 2.1.0 for GitHub code scanning) or the versioned diff-v1 JSON report.',
+      'Gate digests with `canon digest --check EXPECTED` and `--tree` for directory trees; streaming digest_io keeps memory bounded.',
+      'Merge structurally with `canon merge` (conflict styles report, markers, JSON) and the git merge driver / diff textconv recipes instead of line merge.',
+      'Automate with the first-party GitHub Action (`canon-action`), pre-commit hooks, `canon serve` for an HTTP review service, and the Docker image.',
+      'Run the same contract from Ruby, Rust, Python, TypeScript (@moxml/canon) or the C ABI/WASI archives.',
+    ],
+    example: {
+      lang: 'bash',
+      title: 'ci-gates.sh',
+      code: `canon format --check --recursive contracts/
+canon diff old.xml new.xml --output-format sarif > canon.sarif
+canon digest --check "$EXPECTED_SHA256" invoice.xml
+canon merge --base base.json --ours ours.json --theirs theirs.json --output merged.json`,
+    },
+    proof: [
+      { label: 'CI integration guide', href: 'https://github.com/moxml/canon/blob/main/docs/guides/ci-integration.adoc' },
+      { label: 'CLI options reference', href: 'https://github.com/moxml/canon/blob/main/docs/reference/cli-options.adoc' },
+      { label: 'canon digests & streaming', href: '/docs/canon/digests-and-streaming' },
+      { label: 'canon patch & merge', href: '/docs/canon/patch-and-merge' },
+      { label: 'canon runtimes', href: '/docs/canon/runtimes' },
+    ],
+    related: ['multi-format', 'polyglot-parity'],
   },
 ];
 
 export interface Comparison {
   slug: string;
   name: string;
+  product?: string;
   eyebrow: string;
   title: string;
   lede: string;
@@ -665,6 +737,52 @@ export const COMPARISONS: Comparison[] = [
       { label: 'Conformance reports', href: '/reports' },
       { label: 'Benchmarks', href: '/benchmarks' },
       { label: 'Trust & evidence', href: '/trust' },
+    ],
+  },
+  {
+    slug: 'field',
+    name: 'the incumbents',
+    product: 'canon',
+    eyebrow: 'canon · field comparison (2027)',
+    title: 'canon vs the field: DeltaNova, Oxygen XML, XMLSpy and Litera Compare',
+    lede: 'Commercial compare and merge suites — DeltaXignia DeltaNova, Oxygen XML, Altova XMLSpy and Litera Compare — have long served desktop and enterprise review. canon is the open, deterministic contract underneath the workflow: byte-exact canonicalization, semantic diff and structural merge across five runtimes.',
+    summary:
+      'Use the commercial suites for interactive desktop review, tracked-changes DOCX/PDF redlines and enterprise workflow integration. Use canon when you need a reproducible, embeddable engine: canonical forms pinned to the signing and provenance standards, semantic diff and three-way merge, CI gates, streaming digests, and identical bytes in Ruby, Rust, Python, TypeScript and C. The two can coexist — canon emits deterministic reports (JSON, SARIF, redline HTML) and merges; incumbents handle human review. Competitor capabilities are summarised from public product material as of January 2027; verify current details with each vendor.',
+    moxmlWins: [
+      'One byte-exact canonicalization contract across five runtimes — C14N, RFC 8785 JCS / OSTER TS 1000, deterministic CBOR, RDFC-1.0, JSON-LD 1.1, YAML and TOML — certified by CI suites and an identity corpus',
+      'Open source (MIT) Rust core with a stable C ABI and WASI build: embeddable in services, CI, agents and three-party tools without seat licences',
+      'Deterministic semantic tree diff with move/rename detection, identity-keyed matching and word-level spans; DOM and semantic pipelines are separate, documented algorithms',
+      'Structural three-way merge for XML/HTML/JSON/YAML with conflict styles, standard patches and a git merge driver',
+      'Streaming canonical output and digests plus package/tree digests for large artefacts (OOXML/ODF/EPUB, gigabyte streams)',
+      'Published conformance matrix and field board, versioned releases on RubyGems, crates.io, PyPI and npm',
+      'Agent and signing preimages — RFC 7638 JWK thumbprints, RFC 7515 JWS input, deterministic CBOR, RDFC-1.0 — with hazard limits, CLI 2.0, SARIF output, GitHub Action and canon serve',
+    ],
+    otherWins: [
+      'Interactive desktop review UI and years of Office/PDF fidelity: tracked-changes DOCX output, PDF redlines and human review workflows (Litera Compare, DeltaNova, XMLSpy, Oxygen)',
+      'Document-format breadth beyond structured data (Word, PowerPoint, spreadsheets, PDF) in DeltaNova, and deep S1000D/DITA/DocBook authoring profiles in Oxygen and XMLSpy',
+      'Enterprise procurement: vendor support, SLAs, Java/REST/COM integration and decades of installed base',
+      'Litera Compare remains the legal-industry incumbent, now layering an AI agent over its deterministic compare engine; DeltaNova consolidates Check/Compare/Merge into an enterprise change-intelligence platform',
+      'canon\'s DOCX tracked-changes, XLSX and PDF lanes are wave-2 work (canon#520) — not shipped yet',
+    ],
+    rows: [
+      { dimension: 'Licence and model', moxml: 'Open source (MIT), library/CLI/service', other: 'Proprietary commercial licences (desktop, API, cloud)' },
+      { dimension: 'Canonicalization', moxml: 'C14N 1.0/1.1, Exclusive, subset, HTML, JCS/OSTER TS 1000, YAML, TOML, CBOR RFC 8949 §4.2.1, RDFC-1.0, JSON-LD 1.1', other: 'Document/XML compare focus; canonicalization depth varies by product' },
+      { dimension: 'Cross-runtime parity', moxml: 'Five runtimes: Ruby, Rust, Python, TypeScript, C ABI/WASI', other: 'Vendor desktop app, Java/REST SDKs or cloud API' },
+      { dimension: 'Diff model', moxml: 'DOM comparator + semantic tree diff with move/rename, keyed matching, word-level spans', other: 'Deterministic XML/JSON compare and configurable rules (DeltaNova, Oxygen, XMLSpy); redline (Litera, DeltaNova)' },
+      { dimension: 'Three-way merge', moxml: 'XML/HTML/JSON/YAML merge with conflict styles and git merge driver', other: 'Three-way merge in DeltaNova/Oxygen/XMLSpy (edition-dependent)' },
+      { dimension: 'Office and PDF redline', moxml: 'OOXML/ODF/EPUB package digest + semantic part diff; DOCX tracked changes and PDF lane on the wave-2 track (#520)', other: 'Native tracked-changes DOCX and PDF redline (Litera, DeltaNova, Apryse, DocsCorp)' },
+      { dimension: 'Signing and provenance', moxml: 'XMLDSig/XAdES preimages, JCS/JWK/JWS, deterministic CBOR, RDFC-1.0, agent payloads, hazard limits', other: 'Not a core feature of compare suites' },
+      { dimension: 'Automation', moxml: 'CLI 2.0, SARIF, GitHub Action, pre-commit, canon serve, C ABI/WASI', other: 'REST API, Java/COM SDKs, desktop batch workflows' },
+      { dimension: 'Evidence', moxml: 'Open conformance reports, identity corpus and field board', other: 'Vendor benchmarks and customer case studies' },
+      { dimension: 'Price', moxml: 'Free and open source', other: 'Quote-only or per-seat subscriptions (Draftable publishes a low-cost per-user plan)' },
+    ],
+    migration:
+      'Run canon as the deterministic gate and service layer beside the incumbent review UI: canon diff/merge in CI (SARIF/JSON), redline HTML for review links, canonical digests for signing and archiving. Move human tracked-changes workflows to canon once the Office lane in canon#520 ships.',
+    evidence: [
+      { label: 'Field board', href: 'https://github.com/moxml/canon/blob/main/docs/_references/field-board.adoc' },
+      { label: 'canon docs', href: '/docs/canon' },
+      { label: 'Parser comparisons', href: '/compare' },
+      { label: 'Conformance reports', href: '/reports' },
     ],
   },
 ];

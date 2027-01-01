@@ -54,9 +54,11 @@ export const NAV: NavEntry[] = [
   { href: '/why', label: 'Why moxml' },
   { href: '/runtimes', label: 'Runtimes' },
   { href: '/use-cases', label: 'Use cases' },
+  { href: '/audiences', label: 'Audiences' },
+  { href: '/canon', label: 'canon' },
+  { href: '/docs', label: 'Docs' },
   { href: '/capabilities', label: 'Capabilities', extra: true },
   { href: '/trust', label: 'Trust', extra: true },
-  { href: '/docs', label: 'Docs' },
   { href: '/benchmarks', label: 'Benchmarks', extra: true },
   { href: '/changelog', label: 'Changelog', extra: true },
 ];
