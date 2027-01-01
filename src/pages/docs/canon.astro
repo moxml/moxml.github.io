@@ -144,9 +144,9 @@ import { SITE, VERSIONS } from '~/data/site';
         </tr>
         <tr>
           <td><strong>TypeScript</strong></td>
-          <td><code>canon-ts</code> over the canon-rs wasm bundle</td>
-          <td>npm tarball / <code>canon-wasm-&lt;version&gt;.tgz</code> from <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a></td>
-          <td><strong>v{VERSIONS.canonTs}</strong> · npm publish pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>)</td>
+          <td><code>@moxml/canon</code> over the canon-rs wasm bundle</td>
+          <td><code>npm install @moxml/canon</code></td>
+          <td><strong>v{VERSIONS.canonTs}</strong> · <a href={SITE.npmCanon}>npm</a></td>
         </tr>
         <tr>
           <td><strong>C ABI</strong></td>
@@ -168,7 +168,7 @@ import { SITE, VERSIONS } from '~/data/site';
       Rust <strong>v{VERSIONS.canonRs}</strong> on <a href={SITE.cratesCanon}>crates.io</a> and as a GitHub release
       with wasm, C ABI and WASI assets; Python <strong>v{VERSIONS.canonPy}</strong>
       on <a href={SITE.pypiCanon}>PyPI</a> (sdist + 14 wheels); TypeScript <strong>v{VERSIONS.canonTs}</strong>
-      with npm publish pending. Source:
+      on <a href={SITE.npmCanon}>npm</a> as <code>@moxml/canon</code>. Source:
       <a href={SITE.githubCanon}>moxml/canon</a> ·
       <a href={SITE.githubCanonRs}>moxml/canon-rs</a> ·
       <a href={SITE.githubCanonPy}>moxml/canon-py</a> ·
@@ -538,7 +538,7 @@ canon serve --port 0`} />
         forms, comparison with profiles and per-dimension match options, semantic diff, CBOR and
         RDFC-1.0 wrappers, patches, merge and streaming, with a parity-surface contract test.
         YAML is refused in the wasm bundle until the YAML engine has a freestanding wasm build;
-        npm publish is pending (<a href={`${SITE.githubCanonTs}/issues/3`}>canon-ts#3</a>).
+        published on npm as <a href={SITE.npmCanon}><code>@moxml/canon</code></a>.
       </li>
       <li>
         <strong>canon-c</strong> (C ABI) — <a href={SITE.githubCanonRs}>source</a>.
@@ -556,7 +556,7 @@ canon serve --port 0`} />
     <h2>Release and source</h2>
     <ul>
       <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a> (<span class="pill periwinkle">{VERSIONS.canonDate}</span>) · <a href={`${SITE.githubCanon}/releases/tag/v${VERSIONS.canon}`}>GitHub release</a>.</li>
-      <li>Runtimes this wave: canon-rs <strong>v{VERSIONS.canonRs}</strong> (<a href={SITE.cratesCanon}>crates.io</a> plus GitHub release with wasm, C ABI and WASI assets), moxml-canon <strong>v{VERSIONS.canonPy}</strong> (published on <a href={SITE.pypiCanon}>PyPI</a>), canon-ts <strong>v{VERSIONS.canonTs}</strong> (npm publish pending).</li>
+      <li>Runtimes this wave: canon-rs <strong>v{VERSIONS.canonRs}</strong> (<a href={SITE.cratesCanon}>crates.io</a> plus GitHub release with wasm, C ABI and WASI assets), moxml-canon <strong>v{VERSIONS.canonPy}</strong> (published on <a href={SITE.pypiCanon}>PyPI</a>), canon-ts <strong>v{VERSIONS.canonTs}</strong> (<a href={SITE.npmCanon}>npm <code>@moxml/canon</code></a>).</li>
       <li>Source, issues and the full documentation source: <a href={SITE.githubCanon}>moxml/canon</a> · <a href={`${SITE.githubCanon}/tree/main/docs`}>docs/</a> · <a href={SITE.githubCanonRefs}>reference docs (docs/_references)</a>.</li>
       <li><a href="/docs/ruby">Ruby runtime</a> — the moxml gem canon runs on.</li>
       <li><a href="/docs/formats">Formats</a> — the syntaxes canon compares.</li>
