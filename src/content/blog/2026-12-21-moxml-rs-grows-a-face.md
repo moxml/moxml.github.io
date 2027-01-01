@@ -16,8 +16,7 @@ do with each other on paper, and everything to do with each other in practice.
 HTML parsing and serialization arrived on the same arena as XML, XSD
 validation arrived with a structural content model behind it instead of a
 lexical check alone, and source byte spans arrived so a parsed node can point
-back at the input that produced it. Together they turn the crate from "the
-model, in Rust" into something a tool can be built on: read HTML the way a
+back at the input that produced it. Together they give you a crate you can build a tool on: read HTML the way a
 browser or libxml2 would, validate the result against a schema, and report
 errors against the original bytes.
 
