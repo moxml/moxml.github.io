@@ -151,8 +151,8 @@ describe('2027 roadmap data', () => {
     const aiText = [...ai!.approach, ai!.problem].join(' ');
     expect(aiText).toMatch(/MCP server/);
     expect(aiText).toMatch(/moxml-rs#88/);
-    expect(aiText).toMatch(/Ships in moxml-rs 0\.1\.24/);
-    expect(aiText).toMatch(/crates\.io publish pending/);
+    expect(aiText).toMatch(/Ships in moxml-rs 0\.1\.28/);
+    expect(aiText).toMatch(/crates\.io and GitHub release/);
     expect(ai!.proof.some((item) => item.href === `${SITE.githubRs}/issues/88`)).toBe(true);
 
     const financeText = [...finance!.approach, finance!.problem].join(' ');
