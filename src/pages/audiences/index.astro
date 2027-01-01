@@ -1,0 +1,71 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import { AUDIENCES } from '~/data/audiences';
+import { USE_CASES } from '~/data/ia';
+---
+
+<BaseLayout
+  title="Audiences — moxml and canon by team"
+  description="How standards bodies, finance and tax platforms, legal teams, AI platform teams, platform engineering and data/API teams use moxml and canon: the shipped capabilities, the evidence and the 2027 tracks."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <p class="sec-label">Audiences</p>
+      <h1 class="sec-title">Built for your <em>seat at the table</em></h1>
+      <p class="sec-lede">
+        The same open contract serves very different jobs. Start from the team you are on:
+        the standards body that signs an archival standard, the finance platform racing the
+        2027 e-invoicing deadlines, the legal team that needs an auditable redline, the AI
+        platform signing agent payloads, or the platform team putting structured-data gates
+        in CI.
+      </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/canon">canon overview</a>
+        <a class="btn" href="/use-cases">Browse use cases</a>
+        <a class="btn" href="/compare/field">Compare with the field</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap">
+      <p class="sec-label" data-num="01">Who it is for</p>
+      <h2 class="sec-title">Six audiences, <em>one contract</em></h2>
+      <div class="card-grid">
+        {AUDIENCES.map((audience) => (
+          <a class="card" href={`/audiences/${audience.slug}`}>
+            <span class="card-tag">{audience.eyebrow}</span>
+            <h3>{audience.title} <span class="arrow">→</span></h3>
+            <p>{audience.lede}</p>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec-alt sec-tint-periwinkle">
+    <div class="wrap">
+      <p class="sec-label" data-num="02">By workload</p>
+      <h2 class="sec-title">Audience, then <em>workload</em></h2>
+      <p class="sec-lede">
+        Each audience page links to the use cases and canon guides that cover the job in
+        depth. Or start from the workload catalogue instead.
+      </p>
+      <div class="card-grid">
+        {USE_CASES.map((useCase) => (
+          <a class="card" href={`/use-cases/${useCase.slug}`}>
+            <span class="card-tag">{useCase.eyebrow}</span>
+            <h3>{useCase.title} <span class="arrow">→</span></h3>
+            <p>{useCase.lede}</p>
+          </a>
+        ))}
+      </div>
+      <div class="rel-list">
+        <a href="/use-cases">All use cases →</a>
+        <a href="/canon">canon product overview →</a>
+        <a href="/docs/canon">canon documentation →</a>
+        <a href="/compare">Comparisons →</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
