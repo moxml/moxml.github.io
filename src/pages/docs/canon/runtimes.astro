@@ -27,7 +27,7 @@ import { SITE, VERSIONS } from '~/data/site';
           <td><strong>Rust</strong></td>
           <td>crate <code>canon-rs</code></td>
           <td><code>cargo add canon-rs</code></td>
-          <td><strong>v{VERSIONS.canonRs}</strong> · <a href={`${SITE.githubCanonRs}/releases/tag/v${VERSIONS.canonRs}`}>GitHub release</a> (attaches <code>canon-wasm-{VERSIONS.canonRs}.tgz</code> and the C ABI archives); crates.io publish pending (<a href={SITE.cratesCanon}>crates.io</a> 0.1.11)</td>
+          <td><strong>v{VERSIONS.canonRs}</strong> · <a href={SITE.cratesCanon}>crates.io</a> · <a href={`${SITE.githubCanonRs}/releases/tag/v${VERSIONS.canonRs}`}>GitHub release</a> (attaches <code>canon-wasm-{VERSIONS.canonRs}.tgz</code>, the C ABI archives and the WASI wasm)</td>
         </tr>
         <tr>
           <td><strong>Python</strong></td>
@@ -322,7 +322,7 @@ import { SITE, VERSIONS } from '~/data/site';
         agent-payload helpers (0.1.13), the wasm face (with <code>diff_options</code> /
         <code>equivalent_options</code> / <code>merge_options</code>), the C ABI and the
         <code>canon-wasi</code> command. The GitHub release v{VERSIONS.canonRs} is out with the
-        wasm, C ABI and WASI assets; crates.io publish is pending (0.1.11 is the latest crate).
+        wasm, C ABI and WASI assets; published on <a href={SITE.cratesCanon}>crates.io</a> as 0.1.13.
       </li>
       <li>
         <strong>moxml-canon v{VERSIONS.canonPy}</strong> adds the CBOR and RDFC-1.0 wrappers, a
