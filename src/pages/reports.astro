@@ -43,7 +43,7 @@ interface SuiteInfo {
   title: string;
   version: string;
   source_url: string;
-  sha256: string;
+  sha256: string | null;
   status: string;
   total: number;
   categories?: Record<string, number>;
@@ -208,8 +208,8 @@ const labels: Record<string, string> = {
         <section class="report-suite">
           <h2>{suite.title}</h2>
           <p class="report-suite-source">
-            <a href={suite.source_url}>pinned source</a> · <code>{suite.version}</code> ·
-            sha256 <code>{suite.sha256.slice(0, 12)}…</code> · {fmtCount(suite.total)} cases
+            <a href={suite.source_url}>pinned source</a> · <code>{suite.version}</code>
+            {suite.sha256 && <> · sha256 <code>{suite.sha256.slice(0, 12)}…</code></>} · {fmtCount(suite.total)} cases
             {suite.missing ? ` · ${suite.missing} catalog entries with missing files` : ''}
             {suite.groups
               ? ` · ${fmtCount(suite.groups)} groups (${fmtCount(suite.schema_tests ?? 0)} schema, ${fmtCount(suite.instance_tests ?? 0)} instance)`
