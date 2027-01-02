@@ -243,9 +243,9 @@
       "language": "rust",
       "repo": "moxml/moxml-rs",
       "package": { "registry": "crates.io", "name": "moxml" },
-      "version": "0.1.33",
+      "version": "0.1.34",
       "released_status": "current",
-      "released_version": "0.1.33",
+      "released_version": "0.1.34",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
     },
