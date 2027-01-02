@@ -2,7 +2,7 @@
 import BaseLayout from '~/components/BaseLayout.astro';
 import DocsShell from '~/components/DocsShell.astro';
 import CodeBlock from '~/components/CodeBlock.astro';
-import { SITE } from '~/data/site';
+import { SITE, VERSIONS } from '~/data/site';
 ---
 
 <BaseLayout
@@ -63,13 +63,13 @@ import { SITE } from '~/data/site';
           <td><strong>CBOR</strong></td>
           <td>RFC 8949 §4.2.1 core deterministic encoding</td>
           <td>Shortest argument encoding, definite lengths only, map keys sorted bytewise on their deterministic encodings, shortest float, canonical NaN <code>0xf9 7e00</code>; tags preserved; hazard limits <code>MAX_DEPTH</code> 128, <code>MAX_NODES</code> 1,000,000.</td>
-          <td>Ruby 0.3.156, Rust 0.1.10, wasm, C ABI; Python 0.1.4 and TypeScript 0.1.0 wrappers.</td>
+          <td>Ruby {VERSIONS.canon}, Rust {VERSIONS.canonRs}, wasm, C ABI; Python {VERSIONS.canonPy} and TypeScript {VERSIONS.canonTs} wrappers.</td>
         </tr>
         <tr>
           <td><strong>RDF</strong></td>
           <td>RDFC-1.0 — canonical N-Quads</td>
           <td>Strict RDF 1.1 N-Quads parse; canonical issuer, first-degree hashes, N-degree refinement; canonical N-Quads serializer (sorted statements, Appendix A escaping, <code>xsd:string</code> omitted); hazard limits <code>MAX_QUADS</code> 1,000,000, depth 512, work-budget poison-graph guard.</td>
-          <td>Ruby 0.3.156, Rust 0.1.11, wasm, C ABI; Python 0.1.4 and TypeScript 0.1.0 wrappers.</td>
+          <td>Ruby {VERSIONS.canon}, Rust {VERSIONS.canonRs}, wasm, C ABI; Python {VERSIONS.canonPy} and TypeScript {VERSIONS.canonTs} wrappers.</td>
         </tr>
         <tr>
           <td><strong>JSON-LD</strong></td>

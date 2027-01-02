@@ -59,15 +59,17 @@ const reportDate = report.generated_at.slice(0, 10);
       <p class="sec-label" data-num="01">Current releases</p>
       <h2 class="sec-title">Versions across <em>every runtime</em></h2>
       <div class="release-strip">
-        <div class="release-item"><span class="tag">Ruby gem</span><strong>v{VERSIONS.gem}</strong><span class="date">{VERSIONS.gemDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.rubygems}>RubyGems</a> · <a href={`${SITE.githubRuby}/releases`}>release notes</a></p></div>
-        <div class="release-item"><span class="tag">Rust crate</span><strong>v{VERSIONS.rs}</strong><span class="date">{VERSIONS.rsDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.crates}>crates.io</a> · <a href={`${SITE.githubRs}/releases`}>release notes</a></p></div>
-        <div class="release-item"><span class="tag">Python package</span><strong>v{VERSIONS.py}</strong><span class="date">{VERSIONS.pyDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.pypi}>PyPI</a> · <a href={`${SITE.githubPy}/releases`}>release notes</a></p></div>
-        <div class="release-item"><span class="tag">TypeScript package</span><strong>v{VERSIONS.ts}</strong><span class="date">{VERSIONS.tsDate}</span><p style="margin:0.5rem 0 0"><a href={SITE.npm}>npm</a> · <a href={`${SITE.githubTs}/releases`}>release notes</a></p></div>
+        <div class="release-item"><span class="tag">Ruby gem</span><strong>v{VERSIONS.gem}</strong><span class="date">registry {VERSIONS.updated}</span><p style="margin:0.5rem 0 0"><a href={SITE.rubygems}>RubyGems</a> · <a href={`${SITE.githubRuby}/releases`}>release notes</a></p></div>
+        <div class="release-item"><span class="tag">Rust crate</span><strong>v{VERSIONS.rs}</strong><span class="date">registry {VERSIONS.updated}</span><p style="margin:0.5rem 0 0"><a href={SITE.crates}>crates.io</a> · <a href={`${SITE.githubRs}/releases`}>release notes</a></p></div>
+        <div class="release-item"><span class="tag">Python package</span><strong>v{VERSIONS.py}</strong><span class="date">registry {VERSIONS.updated}</span><p style="margin:0.5rem 0 0"><a href={SITE.pypi}>PyPI</a> · <a href={`${SITE.githubPy}/releases`}>release notes</a></p></div>
+        <div class="release-item"><span class="tag">TypeScript package</span><strong>v{VERSIONS.ts}</strong><span class="date">registry {VERSIONS.updated}</span><p style="margin:0.5rem 0 0"><a href={SITE.npm}>npm</a> · <a href={`${SITE.githubTs}/releases`}>release notes</a></p></div>
       </div>
       <p class="sec-lede" style="margin-top:1.4rem; margin-bottom:0">
         Every release carries a CycloneDX SBOM (<code>sbom.cdx.json</code>) on its GitHub release; the moxml-rs release also
         ships the pinned WebAssembly bundle. Full history: <a href="/changelog">changelog</a> and
-        <a href="/blog">blog</a>.
+        <a href="/blog">blog</a>. Version tables, release state and pins are generated from the
+        <a href="/docs/versions">moxml/conformance registry</a>; standards deadlines and coverage live in the
+        <a href="/docs/standards-horizon">standards horizon</a>.
       </p>
     </div>
   </section>

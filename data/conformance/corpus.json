@@ -1,0 +1,204 @@
+{
+  "schema": "moxml-conformance-corpus/1",
+  "version": "0.1.0",
+  "title": "moxml conformance corpus",
+  "description": "Normative conformance vectors for the canon/moxml contract: canonical forms, canonical digests, signing preimages, schema-aware diff/merge semantics, hazard behaviour and cross-runtime identity.",
+  "license": "Per-family vector licences; tooling and schemas BSD-2-Clause",
+  "families": [
+    {
+      "id": "cbor",
+      "title": "RFC 8949 deterministic CBOR (§4.2)",
+      "manifest": "manifests/cbor.json",
+      "case_count": 25,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize",
+        "digest"
+      ],
+      "spec": "RFC 8949 (CBOR)"
+    },
+    {
+      "id": "diffs",
+      "title": "Structured document differences (JSON and YAML comparison profiles)",
+      "manifest": "manifests/diffs.json",
+      "case_count": 12,
+      "hazard_count": 0,
+      "operations": [
+        "diff"
+      ],
+      "spec": "canon structured diff"
+    },
+    {
+      "id": "digests",
+      "title": "Cross-format canonical digests (whole-document, stability and streaming lanes)",
+      "manifest": "manifests/digests.json",
+      "case_count": 74,
+      "hazard_count": 0,
+      "operations": [
+        "digest"
+      ],
+      "spec": "canon canonical digest contract"
+    },
+    {
+      "id": "equivalence",
+      "title": "Cross-format document equivalence profiles (XML, YAML, JSON, HTML)",
+      "manifest": "manifests/equivalence.json",
+      "case_count": 69,
+      "hazard_count": 0,
+      "operations": [
+        "verify"
+      ],
+      "spec": "canon document equivalence"
+    },
+    {
+      "id": "hazard",
+      "title": "Adversarial and hazard vectors (poison graphs, depth bombs, entity expansion, zip bombs, size limits)",
+      "manifest": "manifests/hazard.json",
+      "case_count": 36,
+      "hazard_count": 36,
+      "operations": [
+        "canonicalize",
+        "parse"
+      ],
+      "spec": "canon hazard limits (moxml/canon#449) + referenced standards"
+    },
+    {
+      "id": "html-canonical",
+      "title": "canon HTML canonical form",
+      "manifest": "manifests/html-canonical.json",
+      "case_count": 37,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize"
+      ],
+      "spec": "canon HTML canonical form"
+    },
+    {
+      "id": "jcs",
+      "title": "JSON Canonicalization Scheme (RFC 8785 / OSTERA TS 1000 v1.0)",
+      "manifest": "manifests/jcs.json",
+      "case_count": 91,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize",
+        "digest"
+      ],
+      "spec": "RFC 8785 + OSTERA TS 1000 v1.0"
+    },
+    {
+      "id": "json-formatter",
+      "title": "canon JSON pretty-print formatter",
+      "manifest": "manifests/json-formatter.json",
+      "case_count": 13,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize"
+      ],
+      "spec": "canon JSON formatter"
+    },
+    {
+      "id": "jsonld11",
+      "title": "W3C JSON-LD 1.1 toRdf evaluation with RDFC-1.0 canonical output",
+      "manifest": "manifests/jsonld11.json",
+      "case_count": 78,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize"
+      ],
+      "spec": "W3C JSON-LD 1.1 Processing Algorithms and API"
+    },
+    {
+      "id": "jsonld12",
+      "title": "W3C JSON-LD 1.2 draft toRdf delta subset",
+      "manifest": "manifests/jsonld12.json",
+      "case_count": 8,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize"
+      ],
+      "spec": "W3C JSON-LD 1.2 draft toRdf delta subset"
+    },
+    {
+      "id": "patch",
+      "title": "Document patch and merge-patch generation and application (JSON, YAML, XML)",
+      "manifest": "manifests/patch.json",
+      "case_count": 89,
+      "hazard_count": 0,
+      "operations": [
+        "merge",
+        "patch"
+      ],
+      "spec": "RFC 6902 / RFC 7396 / RFC 5261"
+    },
+    {
+      "id": "rdfc10",
+      "title": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+      "manifest": "manifests/rdfc10.json",
+      "case_count": 89,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize",
+        "digest"
+      ],
+      "spec": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)"
+    },
+    {
+      "id": "semantic-diff",
+      "title": "Semantic tree diff output (operations, differences, statistics, matches)",
+      "manifest": "manifests/semantic-diff.json",
+      "case_count": 40,
+      "hazard_count": 0,
+      "operations": [
+        "diff"
+      ],
+      "spec": "canon semantic tree diff"
+    },
+    {
+      "id": "signing-preimages",
+      "title": "Signing preimages (Data Integrity, A2A, JWS/JWK, COSE, SCITT, C2PA)",
+      "manifest": "manifests/signing-preimages.json",
+      "case_count": 83,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize",
+        "digest",
+        "preimage"
+      ],
+      "spec": "RFC 8785, RFC 7515 §5.1, RFC 7638, RFC 9052, RFC 8949 §4.2.1, C2PA 2.2 §10.1, A2A 1.0, SCITT"
+    },
+    {
+      "id": "toml",
+      "title": "TOML 1.1 canonical form",
+      "manifest": "manifests/toml.json",
+      "case_count": 12,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize"
+      ],
+      "spec": "TOML 1.1"
+    },
+    {
+      "id": "xml-c14n",
+      "title": "W3C XML Canonicalization 1.0/1.1, Exclusive C14N, subset canonicalization and canon W1.1 comparison form",
+      "manifest": "manifests/xml-c14n.json",
+      "case_count": 180,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize",
+        "digest"
+      ],
+      "spec": "W3C Canonical XML 1.1 / Exclusive XML Canonicalization 1.0 / canon XML canonical form (W1.1)"
+    },
+    {
+      "id": "yaml-canon",
+      "title": "canon YAML canonical form",
+      "manifest": "manifests/yaml-canon.json",
+      "case_count": 18,
+      "hazard_count": 0,
+      "operations": [
+        "canonicalize"
+      ],
+      "spec": "canon YAML canonical form"
+    }
+  ]
+}

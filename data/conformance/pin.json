@@ -1,0 +1,16 @@
+{
+  "schema": "moxml-site-conformance-pin/1",
+  "repo": "moxml/conformance",
+  "ref": "11c7aecb3fb3c12adb5b5d6351aa64050b584b78",
+  "registry_updated": "2027-01-02",
+  "source": "https://github.com/moxml/conformance/tree/11c7aecb3fb3c12adb5b5d6351aa64050b584b78",
+  "note": "Pinned moxml/conformance artifacts read by scripts/generate-site.mjs. Refresh with scripts/sync-conformance-snapshot.mjs and regenerate with npm run generate:site.",
+  "files": {
+    "corpus.json": "d169fac70775f257bdc1e43b3284185a6185f1e050c17c7122d0e408e94f0844",
+    "dist/parity-matrix.json": "a735c6b880f17a849bf5b333b26aaf94cf2e10e836ebc2b0e0131e30424200de",
+    "dist/pins.json": "01f232671d54d544e743c8808f0e5d8b3766106fd4af2b2eef7686bc3e8481d0",
+    "registry/standards-horizon.coverage.json": "69a11c4d26240fceedc872668baa837568301ffe594fe6eac639c07ef8fadc48",
+    "registry/standards-horizon.json": "d761b76b7ccddb77c95b926376c4227080e52e8894c4284fcf6b3867c6e4b18a",
+    "registry/versions.json": "13ec427ddd0db87af280171a7d320814516ab7fb47c379b45a8d5fc036375b26"
+  }
+}

@@ -1,0 +1,432 @@
+{
+  "schema": "moxml-standards-horizon/1",
+  "description": "Single source of truth for 2027 standards versions, publication status, enforcement deadlines and corpus coverage across the canon/moxml program (moxml/conformance#4). Roadmaps, tests, the corpus coverage report and the site read this registry instead of hard-coded dates.",
+  "updated": "2027-01-01",
+  "review": {
+    "cadence": "quarterly",
+    "last_reviewed": "2027-01-01",
+    "next_review_due": "2027-04-01",
+    "owner": "moxml conformance maintainers",
+    "process": "docs/standards-horizon-review.md"
+  },
+  "entries": [
+    {
+      "id": "rfc-8785-jcs",
+      "family": "canonicalization",
+      "standard": "RFC 8785",
+      "title": "JSON Canonicalization Scheme (JCS)",
+      "version": "RFC 8785 (June 2020)",
+      "status": "superseded",
+      "status_note": "Obsoleted by OSTERA TS 1000 v1.0 (published 2026-12-30); RFC 8785 vectors remain in the jcs family because deployed implementations still emit the same canonical bytes, and the canonicalization algorithm is unchanged.",
+      "publication_date": "2020-06",
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["international"],
+      "url": "https://www.rfc-editor.org/rfc/rfc8785",
+      "corpus": {
+        "families": ["jcs"],
+        "coverage": "covered",
+        "gaps": []
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Corpus family jcs mixes RFC 8785 and OSTERA TS 1000 v1.0 vectors because v1.0 leaves the algorithm unchanged (§6.2, Annex A)."
+    },
+    {
+      "id": "ostera-ts-1000",
+      "family": "canonicalization",
+      "standard": "OSTERA TS 1000",
+      "title": "JSON Canonicalization Scheme (JCS) v1.0",
+      "version": "1.0",
+      "status": "published",
+      "status_note": "Published 2026-12-30 after the 2026-12-29 review close; obsoletes RFC 8785; adds the I-JSON input MUST (§6.1), the duplicate-property-name error requirement (§6.2) and normative negative-zero text (§8.1).",
+      "publication_date": "2026-12-30",
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["international"],
+      "url": "https://pub.ostera.org/jcs/v1.0/",
+      "corpus": {
+        "families": ["jcs"],
+        "coverage": "covered",
+        "gaps": []
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Authoritative PDF: https://pub.ostera.org/jcs/v1.0/OSTERA-TS-1000-2026-JCS-v1.0-en.pdf — the jcs family vectors cite the RFC 8785 and OSTERA TS 1000 sections side by side; see moxml-rs/canon-rs jcs_vectors PROVENANCE.txt."
+    },
+    {
+      "id": "w3c-json-ld-1-2",
+      "family": "linked-data",
+      "standard": "W3C JSON-LD 1.2",
+      "title": "JSON-LD 1.2 Processing Algorithms and API / Syntax",
+      "version": "1.2 (draft)",
+      "status": "draft",
+      "status_note": "W3C JSON-LD Working Group drafts; Q4 2027 target per the canon 2027 roadmap and canon-rs R5 (moxml/canon-rs#68).",
+      "publication_date": null,
+      "target_date": "2027-Q4",
+      "deadlines": [
+        {
+          "date": "2027-12-31",
+          "kind": "target",
+          "jurisdiction": "W3C",
+          "note": "Q4 2027 target for the JSON-LD 1.2 Recommendation"
+        }
+      ],
+      "jurisdictions": ["W3C"],
+      "url": "https://www.w3.org/groups/wg/json-ld/",
+      "corpus": {
+        "families": [
+          "jsonld11",
+          "jsonld12"
+        ],
+        "coverage": "partial",
+        "gaps": [
+          "5 JSON-LD 1.2 draft toRdf delta tests (container_null 1, graph_container_array 4) are seeded in the jsonld12 family behind the spec/jsonld-1.2 capability but do not yet pass in canon; the full JSON-LD 1.2 Recommendation surface is not covered"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "canon implements JSON-LD 1.1 only; the corpus jsonld12 family carries all 8 tests of the W3C JSON-LD 1.2 draft toRdf delta subset: 3 expected-pass cases (spec/jsonld-1.1) and 5 new-feature cases gated by spec/jsonld-1.2, ledgered as canon divergences tracked as canon-rs R5 (moxml/canon-rs#68)."
+    },
+    {
+      "id": "cbor-ld-1-0",
+      "family": "linked-data",
+      "standard": "W3C CBOR-LD 1.0",
+      "title": "CBOR-LD 1.0",
+      "version": "1.0 (draft)",
+      "status": "draft",
+      "status_note": "W3C Community Group specification expected Q1 2027; canon refuses cbor_ld_encode/decode with a clear error until the specification is published.",
+      "publication_date": null,
+      "target_date": "2027-Q1",
+      "deadlines": [
+        {
+          "date": "2027-03-31",
+          "kind": "target",
+          "jurisdiction": "W3C",
+          "note": "Q1 2027 expected publication"
+        }
+      ],
+      "jurisdictions": ["W3C"],
+      "url": "https://w3c.github.io/cbor-ld/",
+      "corpus": {
+        "families": [],
+        "coverage": "none",
+        "gaps": [
+          "No CBOR-LD vectors: the specification is not published and canon ships only the readiness hook (Canon::Jsonld.cbor_ld_available? == false)"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "A decoded CBOR-LD payload enters Canon::Jsonld.canonical_rdf unchanged once the codec exists; add a cborld family at that point."
+    },
+    {
+      "id": "rdfc-1-0",
+      "family": "rdf",
+      "standard": "W3C RDF Dataset Canonicalization 1.0 (RDFC-1.0)",
+      "title": "RDF Dataset Canonicalization 1.0",
+      "version": "1.0",
+      "status": "recommendation",
+      "status_note": "W3C Recommendation 21 May 2024.",
+      "publication_date": "2024-05-21",
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["W3C"],
+      "url": "https://www.w3.org/TR/rdf-canon/",
+      "corpus": {
+        "families": ["rdfc10"],
+        "coverage": "covered",
+        "gaps": []
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "The rdfc10 family pins the W3C rdf-canon evaluation suite (SHA-256 vectors, issued identifiers maps) and the Recommendation §4.4.2 examples; the poison-clique negative test is a hazard vector (moxml/conformance#5); the upstream test075 SHA-384 files are carried in the family gated by spec/rdfc-1.0-sha384 and skipped by SHA-256 implementations."
+    },
+    {
+      "id": "rdf-1-2",
+      "family": "rdf",
+      "standard": "W3C RDF 1.2 / RDF-star",
+      "title": "RDF 1.2 Concepts and Abstract Data Model / RDF-star",
+      "version": "1.2 (Candidate Recommendation Draft)",
+      "status": "candidate-recommendation",
+      "status_note": "W3C Candidate Recommendation Draft 16 November 2026; Recommendation targeted in 2027.",
+      "publication_date": "2026-11-16",
+      "target_date": "2027",
+      "deadlines": [
+        {
+          "date": "2027-12-31",
+          "kind": "target",
+          "jurisdiction": "W3C",
+          "note": "RDF 1.2 Recommendation targeted in 2027"
+        }
+      ],
+      "jurisdictions": ["W3C"],
+      "url": "https://www.w3.org/TR/rdf12-concepts/",
+      "corpus": {
+        "families": ["rdfc10"],
+        "coverage": "partial",
+        "gaps": [
+          "RDF 1.2 triple terms, reifiers and RDF-star are not covered; rdfc10 covers RDFC-1.0 over RDF 1.1 datasets"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Tracked with canon-rs RDF core work (moxml/canon-rs#73)."
+    },
+    {
+      "id": "c2pa-2-2",
+      "family": "provenance",
+      "standard": "C2PA 2.2",
+      "title": "Coalition for Content Provenance and Authenticity Specification 2.2 §10.1",
+      "version": "2.2",
+      "status": "published",
+      "status_note": "C2PA 2.2 §10.1 deterministic CBOR claim encoding. C2PA 2.3 was released 2026-01-11 and is scheduled for review at the next quarterly review; the 2.2 publication date is unverified at the 2027-01-01 review.",
+      "publication_date": null,
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["international"],
+      "url": "https://c2pa.org/specifications/specifications/2.2/index.html",
+      "corpus": {
+        "families": ["signing-preimages"],
+        "coverage": "partial",
+        "gaps": [
+          "Synthetic claim map only (C2PA 2.2 §10.1 deterministic CBOR); no C2PA reference-implementation or manifest-store vectors"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "The c2pa-claim-synthetic vector is illustrative of the claim-map shape, not a byte-compatibility claim against C2PA reference implementations; only the RFC 8949 §4.2.1 deterministic encoding is asserted."
+    },
+    {
+      "id": "scitt-rfc-9942-9943",
+      "family": "provenance",
+      "standard": "IETF SCITT (RFC 9942 COSE Receipts; RFC 9943 Architecture)",
+      "title": "Supply Chain Integrity, Transparency, and Trust",
+      "version": "RFC 9942 / RFC 9943",
+      "status": "published",
+      "status_note": "RFC 9942 (CBOR Object Signing and Encryption (COSE) Receipts) published 2026-06-15; RFC 9943 (An Architecture for Trustworthy and Transparent Digital Supply Chains) published 2026-06-30.",
+      "publication_date": "2026-06-30",
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["IETF"],
+      "url": "https://www.rfc-editor.org/rfc/rfc9942",
+      "corpus": {
+        "families": ["signing-preimages"],
+        "coverage": "partial",
+        "gaps": [
+          "JWS signing input and SCITT statement JCS preimage only; RFC 9942 COSE receipt structures and transparency-service vectors not covered"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "RFC 9943: https://www.rfc-editor.org/rfc/rfc9943. Receipt helpers are tracked as canon-rs R1 (moxml/canon-rs#64)."
+    },
+    {
+      "id": "w3c-data-integrity-eddsa-jcs-2022",
+      "family": "signing",
+      "standard": "W3C Verifiable Credential Data Integrity 1.0 / eddsa-jcs-2022",
+      "title": "Verifiable Credential Data Integrity 1.0 and Data Integrity EdDSA Cryptosuites v1.0",
+      "version": "1.0",
+      "status": "recommendation",
+      "status_note": "W3C Recommendations 15 May 2025 (VC Data Integrity 1.0; Data Integrity EdDSA Cryptosuites v1.0).",
+      "publication_date": "2025-05-15",
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["W3C"],
+      "url": "https://www.w3.org/TR/vc-data-integrity/",
+      "corpus": {
+        "families": ["signing-preimages"],
+        "coverage": "partial",
+        "gaps": [
+          "JCS preimage helpers only; Data Integrity proof configuration, cryptosuite transform and verification vectors not covered"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "EdDSA cryptosuite: https://www.w3.org/TR/vc-di-eddsa/. Proof preimage helpers are tracked as canon-rs R2 (moxml/canon-rs#65)."
+    },
+    {
+      "id": "a2a-signed-receipts-agent-card",
+      "family": "agent-interop",
+      "standard": "A2A Protocol 1.0 (Agent Card, signed receipts)",
+      "title": "Agent2Agent Protocol 1.0 — Agent Card and signed receipts",
+      "version": "1.0",
+      "status": "published",
+      "status_note": "A2A Protocol specification; the Agent Card and JWS signing input are exercised through the agent-payload vectors (moxml/canon#480). Publication date of the 1.0 specification is unverified at the 2027-01-01 review.",
+      "publication_date": null,
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["international"],
+      "url": "https://a2a-protocol.org/latest/specification/",
+      "corpus": {
+        "families": ["signing-preimages"],
+        "coverage": "partial",
+        "gaps": [
+          "Agent Card JCS preimage and JWS signing input only; signed-receipts envelope and Agent Card signature verification not covered"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Signed-receipt helpers are tracked as canon-rs R3 (moxml/canon-rs#66)."
+    },
+    {
+      "id": "ietf-draft-durga-pquip-pqc-agentic-delegation",
+      "family": "agent-interop",
+      "standard": "IETF draft-durga-pquip-pqc-agentic-delegation",
+      "title": "Post-Quantum Cryptography for Agentic Delegation",
+      "version": "Internet-Draft",
+      "status": "draft",
+      "status_note": "IETF Internet-Draft; no RFC number and no stable wire format yet.",
+      "publication_date": null,
+      "target_date": null,
+      "deadlines": [],
+      "jurisdictions": ["IETF"],
+      "url": "https://datatracker.ietf.org/doc/draft-durga-pquip-pqc-agentic-delegation/",
+      "corpus": {
+        "families": [],
+        "coverage": "none",
+        "gaps": [
+          "Internet-Draft: no published specification and no corpus vectors"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Re-read at each quarterly review; add a family only after a stable published format exists."
+    },
+    {
+      "id": "xades-en-319-132-1",
+      "family": "e-signature",
+      "standard": "ETSI EN 319 132-1 (XAdES) / EU Implementing Act",
+      "title": "XAdES digital signatures and the EU Implementing Act on e-signature standards",
+      "version": "EN 319 132-1",
+      "status": "legislated",
+      "status_note": "EU Implementing Act on e-signature standards applicability date 2027-02-23 (per the 2027-01-01 issue corpus).",
+      "publication_date": null,
+      "target_date": "2027-02-23",
+      "deadlines": [
+        {
+          "date": "2027-02-23",
+          "kind": "applicability",
+          "jurisdiction": "EU",
+          "note": "EU Implementing Act on e-signature standards applicable"
+        }
+      ],
+      "jurisdictions": ["EU"],
+      "url": "https://www.etsi.org/deliver/etsi_en/319100_319199/31913201/",
+      "corpus": {
+        "families": [],
+        "coverage": "none",
+        "gaps": [
+          "No XAdES/xmldsig corpus family yet; canon ships Xmldsig digest and reference preimage helpers as implementation tests only"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "PQC XMLDSig/XAdES work is tracked in the moxml-ruby SOTA 2027 programme; add an xades/xmldsig corpus family when the reference vectors land."
+    },
+    {
+      "id": "en-16931-1-2026",
+      "family": "e-invoicing",
+      "standard": "EN 16931-1:2026",
+      "title": "Electronic invoicing — Part 1: Semantic data model of the core elements of an electronic invoice",
+      "version": "EN 16931-1:2026",
+      "status": "legislated",
+      "status_note": "Approved by CEN in February 2026; EU Implementing Decision 2026/2692 sets a dual-version window from 2027-10-01 to 2028-09-30; national mandates start January 2027 (Germany issuance mandate above EUR 800k turnover, Slovakia Peppol B2B/B2G); EU ViDA cross-border structured e-invoicing starts 2030-07-01.",
+      "publication_date": "2026-02",
+      "target_date": null,
+      "deadlines": [
+        {
+          "date": "2027-10-01",
+          "kind": "transition-start",
+          "jurisdiction": "EU",
+          "note": "EU Implementing Decision 2026/2692 dual-version window opens (EN 16931-1:2017 and EN 16931-1:2026 both accepted)"
+        },
+        {
+          "date": "2028-09-30",
+          "kind": "transition-end",
+          "jurisdiction": "EU",
+          "note": "Dual-version window closes; EN 16931-1:2026 only"
+        }
+      ],
+      "jurisdictions": ["EU"],
+      "url": "https://ec.europa.eu/digital-building-blocks/sites/display/DIGITAL/eInvoicing",
+      "corpus": {
+        "families": [],
+        "coverage": "none",
+        "gaps": [
+          "E-invoice profile fixtures live in canon spec/fixtures/einvoice (implementation tests); no corpus family yet"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Dates cross-checked against canon docs/_references/e-invoicing.adoc §7; verify against official CEN and EU publications before relying on them for compliance."
+    },
+    {
+      "id": "factur-x-1-10-zugferd-2-6",
+      "family": "e-invoicing",
+      "standard": "Factur-X 1.10 / ZUGFeRD 2.6",
+      "title": "Factur-X 1.10 / ZUGFeRD 2.6 hybrid e-invoice profile",
+      "version": "1.10 / 2.6",
+      "status": "pending-publication",
+      "status_note": "Scheduled release 2027-01-04 (FeRD).",
+      "publication_date": null,
+      "target_date": "2027-01-04",
+      "deadlines": [
+        {
+          "date": "2027-01-04",
+          "kind": "publication",
+          "jurisdiction": "FR, DE",
+          "note": "Factur-X 1.10 / ZUGFeRD 2.6 scheduled release"
+        }
+      ],
+      "jurisdictions": ["FR", "DE"],
+      "url": "https://www.ferd-net.de/standards/zugferd",
+      "corpus": {
+        "families": [],
+        "coverage": "none",
+        "gaps": [
+          "No Factur-X 1.10 / ZUGFeRD 2.6 corpus family yet; canon einvoice profiles are implementation fixtures"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Confirm the released profile schematron/XSD and guideline URNs at the next quarterly review."
+    },
+    {
+      "id": "eu-ai-act-annex-iii-i",
+      "family": "regulation",
+      "standard": "Regulation (EU) 2024/1689 (EU AI Act), Annex III and Annex I",
+      "title": "EU Artificial Intelligence Act — high-risk obligations timelines",
+      "version": "Regulation (EU) 2024/1689",
+      "status": "legislated",
+      "status_note": "Published in the Official Journal 2024-07-12; Annex III high-risk obligations apply from 2027-12-02 and Annex I product-safety obligations from 2028-08-02.",
+      "publication_date": "2024-07-12",
+      "target_date": null,
+      "deadlines": [
+        {
+          "date": "2027-12-02",
+          "kind": "applicability",
+          "jurisdiction": "EU",
+          "note": "Annex III high-risk AI system obligations apply"
+        },
+        {
+          "date": "2028-08-02",
+          "kind": "applicability",
+          "jurisdiction": "EU",
+          "note": "Annex I product-safety high-risk AI system obligations apply"
+        }
+      ],
+      "jurisdictions": ["EU"],
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj",
+      "corpus": {
+        "families": [],
+        "coverage": "none",
+        "gaps": [
+          "Not a canonicalization standard; tracked for product-horizon and evidence-page scheduling"
+        ]
+      },
+      "owner": "moxml conformance maintainers",
+      "last_reviewed": "2027-01-01",
+      "notes": "Satellite dates: GPAI obligations 2025-08-02; general applicability 2026-08-02 (already in force at this review)."
+    }
+  ]
+}

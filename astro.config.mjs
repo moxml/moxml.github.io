@@ -48,12 +48,12 @@ export default defineConfig({
   redirects: { ...ARCHIVED_POST_REDIRECTS },
   vite: {
     plugins: [tailwindcss(), moxmlNodeOnlyEngineStubs()],
-    // @moxml/moxml locates its bundled .wasm files with
-    // `new URL("./…wasm", import.meta.url)`. Keep the package out of
+    // @moxml/moxml and @moxml/canon locate their bundled .wasm files with
+    // `new URL("./…wasm", import.meta.url)`. Keep both packages out of
     // dependency pre-bundling so Vite rewrites those URLs to emitted
     // assets, and register .wasm as an asset so the build copies them.
     optimizeDeps: {
-      exclude: ['@moxml/moxml'],
+      exclude: ['@moxml/moxml', '@moxml/canon'],
     },
     assetsInclude: ['**/*.wasm'],
   },

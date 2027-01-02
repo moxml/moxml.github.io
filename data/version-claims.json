@@ -1,0 +1,168 @@
+{
+  "schema": "moxml-site-version-claims/1",
+  "description": "Register of historical version mentions permitted in hand-written site source. Current version claims live in the generated registry (src/data/generated/registry.ts); every other '<package> <semver>' mention must either equal the current registry version or be listed here with the reason it is historical. scripts/check-site-versions.mjs fails on unregistered or obsolete entries.",
+  "claims": [
+    {
+      "file": "src/data/ia.ts",
+      "token": "@moxml/canon",
+      "version": "0.1.0",
+      "reason": "historical: first @moxml/canon npm release that shipped the agent-payload surface"
+    },
+    {
+      "file": "src/data/ia.ts",
+      "token": "canon",
+      "version": "0.3.157",
+      "reason": "historical: canon 0.3.157 feature cohort (keyed matching, near-linear semantic diff, field board refresh)"
+    },
+    {
+      "file": "src/data/ia.ts",
+      "token": "canon-rs",
+      "version": "0.1.10",
+      "reason": "historical: deterministic CBOR shipped in canon-rs 0.1.10"
+    },
+    {
+      "file": "src/data/ia.ts",
+      "token": "canon-rs",
+      "version": "0.1.11",
+      "reason": "historical: RDFC-1.0 shipped in canon-rs 0.1.11"
+    },
+    {
+      "file": "src/data/ia.ts",
+      "token": "canon-rs",
+      "version": "0.1.13",
+      "reason": "historical: agent-payload helpers and TOML/multidoc/JSON-LD wave landed in canon-rs 0.1.13"
+    },
+    {
+      "file": "src/data/ia.ts",
+      "token": "moxml-rs",
+      "version": "0.1.24",
+      "reason": "historical: post-quantum signature track merged for the moxml-rs 0.1.24 line"
+    },
+    {
+      "file": "src/data/ia.ts",
+      "token": "moxml-rs",
+      "version": "0.1.28",
+      "reason": "historical: MCP server and XSD schema oracle first published in moxml-rs 0.1.28"
+    },
+    {
+      "file": "src/data/ia.ts",
+      "token": "moxml-ruby",
+      "version": "0.6.97",
+      "reason": "historical: ISO Schematron, validation CLI and vertical recipes first shipped in moxml-ruby 0.6.97"
+    },
+    {
+      "file": "src/pages/benchmarks.astro",
+      "token": "moxml-py",
+      "version": "0.1.4",
+      "reason": "historical: the committed benchmark snapshot measured moxml-py 0.1.4"
+    },
+    {
+      "file": "src/pages/docs/canon.astro",
+      "token": "canon-py",
+      "version": "0.1.4",
+      "reason": "historical: CBOR/RDFC-1.0 wrappers first shipped in canon-py 0.1.4"
+    },
+    {
+      "file": "src/pages/docs/canon.astro",
+      "token": "canon-rs",
+      "version": "0.1.10",
+      "reason": "historical: deterministic CBOR shipped in canon-rs 0.1.10"
+    },
+    {
+      "file": "src/pages/docs/canon.astro",
+      "token": "canon-rs",
+      "version": "0.1.11",
+      "reason": "historical: RDFC-1.0 shipped in canon-rs 0.1.11"
+    },
+    {
+      "file": "src/pages/docs/canon.astro",
+      "token": "canon-rs",
+      "version": "0.1.12",
+      "reason": "historical: JSON-LD, TOML and XML/HTML merge shipped in canon-rs 0.1.12"
+    },
+    {
+      "file": "src/pages/docs/canon.astro",
+      "token": "canon-ts",
+      "version": "0.1.0",
+      "reason": "historical: CBOR/RDFC-1.0 wrappers first shipped in canon-ts 0.1.0"
+    },
+    {
+      "file": "src/pages/docs/canon/canonical-forms.astro",
+      "token": "canon-py",
+      "version": "0.1.4",
+      "reason": "historical: CBOR/RDFC-1.0 wrappers first shipped in canon-py 0.1.4"
+    },
+    {
+      "file": "src/pages/docs/canon/canonical-forms.astro",
+      "token": "canon-rs",
+      "version": "0.1.12",
+      "reason": "historical: JSON-LD and TOML canonical forms shipped in canon-rs 0.1.12"
+    },
+    {
+      "file": "src/pages/docs/canon/canonical-forms.astro",
+      "token": "canon-ts",
+      "version": "0.1.0",
+      "reason": "historical: CBOR/RDFC-1.0 wrappers first shipped in canon-ts 0.1.0"
+    },
+    {
+      "file": "src/pages/docs/canon/compare-and-diff.astro",
+      "token": "canon-rs",
+      "version": "0.1.12",
+      "reason": "historical: per-dimension diff options exported to wasm in canon-rs 0.1.12"
+    },
+    {
+      "file": "src/pages/docs/canon/compare-and-diff.astro",
+      "token": "canon-rs",
+      "version": "0.1.9",
+      "reason": "historical: near-linear semantic diff matcher shipped in canon-rs 0.1.9"
+    },
+    {
+      "file": "src/pages/docs/canon/digests-and-streaming.astro",
+      "token": "canon-rs",
+      "version": "0.1.12",
+      "reason": "historical: multi-document streams shipped in canon-rs 0.1.12"
+    },
+    {
+      "file": "src/pages/docs/canon/patch-and-merge.astro",
+      "token": "canon-rs",
+      "version": "0.1.12",
+      "reason": "historical: XML/HTML merge and TOML patch shipped in canon-rs 0.1.12"
+    },
+    {
+      "file": "src/pages/docs/canon/patch-and-merge.astro",
+      "token": "canon-rs",
+      "version": "0.1.6",
+      "reason": "historical: structural three-way merge first shipped in canon-rs 0.1.6"
+    },
+    {
+      "file": "src/pages/docs/canon/signing-and-verification.astro",
+      "token": "canon-rs",
+      "version": "0.1.12",
+      "reason": "historical: canon_rs::agent_payload counterpart shipped in canon-rs 0.1.12"
+    },
+    {
+      "file": "src/pages/index.astro",
+      "token": "moxml-rs",
+      "version": "0.1.28",
+      "reason": "historical: MCP server and XSD schema oracle first published in moxml-rs 0.1.28"
+    },
+    {
+      "file": "src/pages/index.astro",
+      "token": "moxml-ruby",
+      "version": "0.6.97",
+      "reason": "historical: ISO Schematron, validation CLI and vertical recipes first shipped in moxml-ruby 0.6.97"
+    },
+    {
+      "file": "src/pages/why.astro",
+      "token": "moxml-rs",
+      "version": "0.1.28",
+      "reason": "historical: MCP server and XSD schema oracle first published in moxml-rs 0.1.28"
+    },
+    {
+      "file": "src/pages/why.astro",
+      "token": "moxml-ruby",
+      "version": "0.6.97",
+      "reason": "historical: ISO Schematron, validation CLI and vertical recipes first shipped in moxml-ruby 0.6.97"
+    }
+  ]
+}

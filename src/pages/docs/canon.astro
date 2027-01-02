@@ -50,6 +50,16 @@ import { SITE, VERSIONS } from '~/data/site';
         <h3>Canon runtimes <span class="arrow">→</span></h3>
         <p>Ruby, Rust, Python, TypeScript wasm and the C ABI — the parity matrix, including what is not wrapped yet.</p>
       </a>
+      <a class="card" href="/docs/canon/parity">
+        <span class="card-tag">Generated</span>
+        <h3>Parity matrix <span class="arrow">→</span></h3>
+        <p>Every canon operation and option, the public symbols per runtime and every documented gap — generated from the moxml/conformance parity manifest.</p>
+      </a>
+      <a class="card" href="/canon/playground">
+        <span class="card-tag">Interactive</span>
+        <h3>Playground &amp; verifier <span class="arrow">→</span></h3>
+        <p>Verify JCS, C14N, RDFC-1.0, CBOR (COSE/C2PA), JWS (A2A/SCITT) and JWK preimage digests, and diff documents in your browser over the published @moxml/canon wasm.</p>
+      </a>
     </div>
 
     <h2 id="where-canon-fits">Where canon fits</h2>
@@ -118,6 +128,8 @@ import { SITE, VERSIONS } from '~/data/site';
       <a href={SITE.githubCanonPy}>moxml/canon-py →</a>
       <a href={SITE.githubCanonTs}>moxml/canon-ts →</a>
       <a href={SITE.canonFieldBoard}>Field comparison board →</a>
+      <a href={SITE.canonConformanceMatrix}>Conformance matrix →</a>
+      <a href="/docs/standards-horizon">Standards horizon →</a>
     </div>
 
     <h2>Install</h2>
@@ -128,7 +140,7 @@ import { SITE, VERSIONS } from '~/data/site';
           <td><strong>Ruby</strong></td>
           <td>gem <code>canon</code></td>
           <td><code>gem install canon</code></td>
-          <td><strong>v{VERSIONS.canon}</strong> · <span class="pill periwinkle">{VERSIONS.canonDate}</span></td>
+          <td><strong>v{VERSIONS.canon}</strong> · <span class="pill periwinkle">registry {VERSIONS.updated}</span></td>
         </tr>
         <tr>
           <td><strong>Rust</strong></td>
@@ -555,7 +567,7 @@ canon serve --port 0`} />
 
     <h2>Release and source</h2>
     <ul>
-      <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a> (<span class="pill periwinkle">{VERSIONS.canonDate}</span>) · <a href={`${SITE.githubCanon}/releases/tag/v${VERSIONS.canon}`}>GitHub release</a>.</li>
+      <li>Current release: <strong>v{VERSIONS.canon}</strong> on <a href={SITE.rubygemsCanon}>RubyGems</a> (<span class="pill periwinkle">registry {VERSIONS.updated}</span>) · <a href={`${SITE.githubCanon}/releases/tag/v${VERSIONS.canon}`}>GitHub release</a>.</li>
       <li>Runtimes this wave: canon-rs <strong>v{VERSIONS.canonRs}</strong> (<a href={SITE.cratesCanon}>crates.io</a> plus GitHub release with wasm, C ABI and WASI assets), moxml-canon <strong>v{VERSIONS.canonPy}</strong> (published on <a href={SITE.pypiCanon}>PyPI</a>), canon-ts <strong>v{VERSIONS.canonTs}</strong> (<a href={SITE.npmCanon}>npm <code>@moxml/canon</code></a>).</li>
       <li>Source, issues and the full documentation source: <a href={SITE.githubCanon}>moxml/canon</a> · <a href={`${SITE.githubCanon}/tree/main/docs`}>docs/</a> · <a href={SITE.githubCanonRefs}>reference docs (docs/_references)</a>.</li>
       <li><a href="/docs/ruby">Ruby runtime</a> — the moxml gem canon runs on.</li>
