@@ -21,7 +21,7 @@ import { SITE, VERSIONS } from '~/data/site';
           <td><strong>Ruby</strong></td>
           <td>gem <code>canon</code></td>
           <td><code>gem install canon</code></td>
-          <td><strong>v{VERSIONS.canon}</strong> · <span class="pill periwinkle">{VERSIONS.canonDate}</span> · <a href={SITE.rubygemsCanon}>RubyGems</a></td>
+          <td><strong>v{VERSIONS.canon}</strong> · <span class="pill periwinkle">registry {VERSIONS.updated}</span> · <a href={SITE.rubygemsCanon}>RubyGems</a></td>
         </tr>
         <tr>
           <td><strong>Rust</strong></td>
@@ -51,7 +51,7 @@ import { SITE, VERSIONS } from '~/data/site';
           <td><strong>WASI</strong></td>
           <td><code>canon-wasi</code> — <code>canon-wasi-&lt;version&gt;.wasm</code> (<code>wasm32-wasip1</code>)</td>
           <td>attached to <a href={`${SITE.githubCanonRs}/releases`}>canon-rs releases</a>; run under wasmtime or any WASI preview1 runtime</td>
-          <td><code>canon-wasi-{VERSIONS.canonRs}.wasm</code></td>
+          <td><code>canon-wasi-{VERSIONS.canonWasi}.wasm</code></td>
         </tr>
       </tbody>
     </table>
@@ -63,6 +63,12 @@ import { SITE, VERSIONS } from '~/data/site';
     </p>
 
     <h2>Operation parity</h2>
+    <p>
+      The authoritative, generated matrix — every operation, option, public symbol and gap per
+      runtime, read from the pinned <code>moxml/conformance</code> parity manifest — is on the
+      <a href="/docs/canon/parity">cross-runtime parity matrix page</a>. The curated summary below
+      adds the release-line notes.
+    </p>
     <table>
       <thead>
         <tr>
@@ -322,7 +328,7 @@ import { SITE, VERSIONS } from '~/data/site';
         agent-payload helpers (0.1.13), the wasm face (with <code>diff_options</code> /
         <code>equivalent_options</code> / <code>merge_options</code>), the C ABI and the
         <code>canon-wasi</code> command. The GitHub release v{VERSIONS.canonRs} is out with the
-        wasm, C ABI and WASI assets; published on <a href={SITE.cratesCanon}>crates.io</a> as 0.1.13.
+        wasm, C ABI and WASI assets; published on <a href={SITE.cratesCanon}>crates.io</a> as v{VERSIONS.canonRs}.
       </li>
       <li>
         <strong>moxml-canon v{VERSIONS.canonPy}</strong> adds the CBOR and RDFC-1.0 wrappers, a
@@ -371,14 +377,19 @@ import { SITE, VERSIONS } from '~/data/site';
         The published <a href={`${SITE.githubCanonRefs}/parity-matrix.adoc`}>cross-runtime API
         parity matrix</a> (<a href={`${SITE.githubCanonRefs}/parity-matrix.json`}>parity-matrix.json</a>)
         records every operation's status per runtime, the public symbols that carry it and the
-        option vocabulary each runtime accepts. Each runtime's test suite carries a
-        contract gate that asserts its shipped surface against the manifest.
+        option vocabulary each runtime accepts; the generated
+        <a href="/docs/canon/parity">parity matrix page</a> renders the same pinned manifest with
+        its gaps. Each runtime's test suite carries a contract gate that asserts its shipped
+        surface against the manifest.
       </p>
     </div>
 
     <h2>Reference</h2>
     <ul>
+      <li><a href="/docs/canon/parity">Cross-runtime API parity matrix</a> — generated from the pinned moxml/conformance parity manifest, with every gap.</li>
       <li><a href={`${SITE.githubCanonRefs}/parity-matrix.adoc`}>docs/_references/parity-matrix.adoc</a> — the cross-runtime API parity matrix.</li>
+      <li><a href="/canon/playground">canon playground</a> — verify preimage digests and diff documents in the browser.</li>
+      <li><a href="/docs/versions">Versions &amp; registry</a> — generated runtime versions and dependency pins.</li>
       <li><a href={`${SITE.githubCanonRefs}/c-abi-and-wasi.adoc`}>docs/_references/c-abi-and-wasi.adoc</a> — the C ABI and WASI distribution.</li>
       <li><a href="/docs/canon">canon guide</a> · <a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon/signing-and-verification">Signing and verification</a>.</li>
       <li><a href={SITE.githubCanonRefs}>docs/_references/</a> — canonical-form specifications · <a href={SITE.canonFieldBoard}>the field board</a>.</li>

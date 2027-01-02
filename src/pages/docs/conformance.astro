@@ -61,6 +61,19 @@ import { SITE } from '~/data/site';
       <a href={`${SITE.githubTestsuite}/blob/main/docs/reports.md`}>docs/reports.md</a>.
     </p>
 
+    <h2>Generated views</h2>
+    <p>
+      The registries and corpus index in <a href={SITE.githubConformance}>moxml/conformance</a> drive
+      the generated pages on this site; none of their numbers are typed by hand.
+    </p>
+    <ul>
+      <li><a href="/docs/conformance/matrix">Conformance matrix</a> — every vector family, case and hazard count, operation and covered standard.</li>
+      <li><a href="/docs/standards-horizon">Standards horizon</a> — 2027 standards status, deadlines and corpus coverage.</li>
+      <li><a href="/docs/canon/parity">Cross-runtime API parity matrix</a> — every canon operation, option, symbol and gap.</li>
+      <li><a href="/docs/versions">Versions &amp; registry</a> — package versions, release state, dependency pins and the corpus pin.</li>
+      <li><a href={SITE.canonFieldBoard}>Field board</a> — reference performance and competitor runs (<a href={`${SITE.githubCanon}/issues/541`}>canon#541</a>, <a href={`${SITE.githubCanon}/issues/542`}>canon#542</a>).</li>
+    </ul>
+
     <h2>Runners</h2>
     <ul>
       <li>The Ruby runner: <a href={SITE.githubTestsuite}>moxml-testsuite</a>.</li>

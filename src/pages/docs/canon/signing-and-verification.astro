@@ -14,6 +14,13 @@ import { SITE, VERSIONS } from '~/data/site';
     title="Signing and verification — the canonical preimage, per standard"
     lede="A signature verifies only if the verifier rebuilds exactly the bytes the signer signed. canon implements each standard's canonicalization once, pins the vectors across runtimes, and supplies the signing input — reference octets and digests, SignedInfo octets, JWS signing inputs, JWK thumbprints and canonical digests — while cryptography stays with your crypto library."
   >
+    <p>
+      Try it in the browser: the <a href="/canon/playground">canon playground</a> runs the
+      published <code>@moxml/canon</code> wasm bundle client-side to canonicalize JCS, C14N,
+      RDFC-1.0, deterministic CBOR (COSE/C2PA), JWS signing input (A2A/SCITT) and JWK
+      thumbprints, inspect the preimage and verify its SHA-256 digest.
+    </p>
+
     <h2>Which canonicalization each standard demands</h2>
     <table>
       <thead><tr><th>Standard family</th><th>Canonicalization</th><th>canon entry point</th><th>Availability</th></tr></thead>
@@ -34,13 +41,13 @@ import { SITE, VERSIONS } from '~/data/site';
           <td><strong>COSE / C2PA / WebAuthn / CTAP2</strong></td>
           <td>Deterministic CBOR, RFC 8949 §4.2.1 (C2PA 2.2 §10.1 mandates core deterministic encoding for claims; draft-ietf-cbor-serialization-08 CDE + COSE Appendix).</td>
           <td>Rust: <code>canon_rs::cbor::canonical_form</code> (root <code>cbor_canonical_form</code>). Ruby: <code>Canon::Cbor.canonical_form</code>. Python: <code>canon.cbor_canonical_form</code>. TypeScript: <code>cborCanonicalForm</code>.</td>
-          <td>Ruby 0.3.156 · Rust 0.1.10 · wasm · C ABI · Python 0.1.4 · TypeScript 0.1.0.</td>
+          <td>Ruby {VERSIONS.canon} · Rust {VERSIONS.canonRs} · wasm · C ABI · Python {VERSIONS.canonPy} · TypeScript {VERSIONS.canonTs}.</td>
         </tr>
         <tr>
           <td><strong>JSON-LD Data Integrity / RDF / NGSI-LD</strong></td>
           <td>RDFC-1.0 — canonical N-Quads (W3C Recommendation; ETSI TS 104 179 NGSI-LD mandates RDFC-1.0).</td>
           <td>Rust: <code>canon_rs::rdfc::canonicalize</code> (root <code>rdfc_canonicalize</code>), <code>canon_rs::jsonld</code>. Ruby: <code>Canon::Rdfc.canonicalize</code>, <code>Canon::Jsonld.canonical_rdf</code>. Python: <code>canon.rdfc_canonicalize</code>. TypeScript: <code>rdfcCanonicalize</code>.</td>
-          <td>Ruby 0.3.156 · Rust 0.1.11 · wasm · C ABI · Python 0.1.4 · TypeScript 0.1.0.</td>
+          <td>Ruby {VERSIONS.canon} · Rust {VERSIONS.canonRs} · wasm · C ABI · Python {VERSIONS.canonPy} · TypeScript {VERSIONS.canonTs}.</td>
         </tr>
       </tbody>
     </table>
@@ -92,7 +99,7 @@ Canon::Rdfc.canonicalize(nquads)`} />
       </li>
       <li>
         <strong>wasm / TypeScript</strong>: <code>canonicalForm</code>,
-        <code>jcs_canonicalize</code> (wasm face); the canon-ts 0.1.0 wrapper exports
+        <code>jcs_canonicalize</code> (wasm face); the canon-ts {VERSIONS.canonTs} wrapper exports
         <code>canonicalForm</code>, <code>jcsCanonicalize</code>, <code>cborCanonicalForm</code>,
         <code>rdfcCanonicalize</code> and their digest/equivalence/diff siblings.
       </li>
@@ -283,6 +290,7 @@ Canon::AgentPayload.cbor_digest(claim)   # => SHA-256 hex of deterministic CBOR`
       <li><a href={`${SITE.githubCanonRefs}/agent-payload-canonicalization.adoc`}>docs/_references/agent-payload-canonicalization.adoc</a> — signing agent payloads with canon.</li>
       <li><a href={`${SITE.githubCanonRefs}/hazard-limits.adoc`}>docs/_references/hazard-limits.adoc</a> — hazard limits and the error taxonomy.</li>
       <li><a href={SITE.canonFieldBoard}>the field comparison board</a> — canon against the field.</li>
+      <li><a href="/canon/playground">canon playground</a> — browser preimage verifier and diff demo.</li>
       <li><a href="/docs/canon/canonical-forms">Canonical forms</a> · <a href="/docs/canon">canon guide</a> · <a href="/use-cases/signed-documents">Signed documents use case</a>.</li>
     </ul>
   </DocsShell>

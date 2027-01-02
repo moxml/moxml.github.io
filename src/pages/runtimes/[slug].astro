@@ -42,7 +42,7 @@ const others = RUNTIMES.filter((r) => r.slug !== runtime.slug);
           <h2 class="sec-title">Add moxml to <em>your project</em></h2>
           <p class="sec-lede">
             Current release: <strong>v{runtime.version}</strong>
-            <span class="pill periwinkle">{runtime.versionDate}</span>
+            <span class="pill periwinkle">registry {runtime.versionDate}</span>
             — published on <a href={runtime.registryHref}>{runtime.registryLabel}</a>.
             Full release history: <a href={runtime.releasesHref}>GitHub releases</a>.
           </p>

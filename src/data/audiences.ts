@@ -1,3 +1,5 @@
+import { VERSIONS } from './site';
+
 export interface Audience {
   slug: string;
   eyebrow: string;
@@ -28,7 +30,7 @@ export const AUDIENCES: Audience[] = [
       'XMLDSig/XAdES preimages, RFC 7638 JWK thumbprints, JWS signing input and agent-payload vectors.',
     ],
     shipped:
-      'canon 0.3.157 on RubyGems · canon-rs 0.1.13 on crates.io · moxml-canon 0.1.4 on PyPI · @moxml/canon 0.1.0 on npm · C ABI and WASI archives on canon-rs releases.',
+      `canon ${VERSIONS.canon} on RubyGems · canon-rs ${VERSIONS.canonRs} on crates.io · moxml-canon ${VERSIONS.canonPy} on PyPI · @moxml/canon ${VERSIONS.canonTs} on npm · C ABI and WASI archives on canon-rs releases.`,
     useCases: ['standards-publishing', 'polyglot-parity', 'signed-documents'],
     proofs: [
       { label: 'Conformance matrix', href: '/reports' },
@@ -52,7 +54,7 @@ export const AUDIENCES: Audience[] = [
       'XMLDSig/XAdES canonical preimages and C14N across five runtimes so sender and receiver recompute the same bytes.',
     ],
     shipped:
-      'canon 0.3.157 (EN 16931 profiles, keyed matching, near-linear semantic diff) · canon-rs 0.1.13 (XML/HTML merge, TOML, multi-document) · moxml-canon 0.1.4 · @moxml/canon 0.1.0.',
+      `canon ${VERSIONS.canon} (EN 16931 profiles, keyed matching, near-linear semantic diff) · canon-rs ${VERSIONS.canonRs} (XML/HTML merge, TOML, multi-document) · moxml-canon ${VERSIONS.canonPy} · @moxml/canon ${VERSIONS.canonTs}.`,
     useCases: ['financial-documents', 'multi-format', 'signed-documents'],
     proofs: [
       { label: 'E-invoicing reference', href: 'https://github.com/moxml/canon/blob/main/docs/_references/e-invoicing.adoc' },
@@ -76,7 +78,7 @@ export const AUDIENCES: Audience[] = [
       'OOXML/ODF/EPUB package digest and semantic part diff; agent-payload and signing helpers for verifiable outputs.',
     ],
     shipped:
-      'canon 0.3.157 (keyed matching, near-linear semantic diff, word-level spans, explain, package formats, redline report).',
+      `canon ${VERSIONS.canon} (keyed matching, near-linear semantic diff, word-level spans, explain, package formats, redline report).`,
     useCases: ['contract-redline', 'signed-documents', 'multi-format'],
     proofs: [
       { label: 'canon compare and diff', href: '/docs/canon/compare-and-diff' },
@@ -99,7 +101,7 @@ export const AUDIENCES: Audience[] = [
       'Streaming canonical digest and equivalence for gigabyte-scale logs and payload archives.',
     ],
     shipped:
-      'canon 0.3.157 · canon-rs 0.1.13 (CBOR, RDFC-1.0, JSON-LD, agent payloads, deterministic CBOR) · canon-py 0.1.4 · @moxml/canon 0.1.0.',
+      `canon ${VERSIONS.canon} · canon-rs ${VERSIONS.canonRs} (CBOR, RDFC-1.0, JSON-LD, agent payloads, deterministic CBOR) · canon-py ${VERSIONS.canonPy} · @moxml/canon ${VERSIONS.canonTs}.`,
     useCases: ['ai-agent-pipelines', 'signed-documents', 'polyglot-parity'],
     proofs: [
       { label: 'Agent payload canonicalization', href: 'https://github.com/moxml/canon/blob/main/docs/_references/agent-payload-canonicalization.adoc' },
@@ -122,7 +124,7 @@ export const AUDIENCES: Audience[] = [
       'Five runtime surfaces (Ruby gem, Rust crate, Python wheels, npm @moxml/canon, C ABI/WASI) from one contract.',
     ],
     shipped:
-      'canon 0.3.157 · canon-rs 0.1.13 · moxml-canon 0.1.4 · @moxml/canon 0.1.0 · canon-c archives and canon-wasi.',
+      `canon ${VERSIONS.canon} · canon-rs ${VERSIONS.canonRs} · moxml-canon ${VERSIONS.canonPy} · @moxml/canon ${VERSIONS.canonTs} · canon-c archives and canon-wasi.`,
     useCases: ['platform-ci', 'multi-format', 'polyglot-parity'],
     proofs: [
       { label: 'CI integration guide', href: 'https://github.com/moxml/canon/blob/main/docs/guides/ci-integration.adoc' },
@@ -145,7 +147,7 @@ export const AUDIENCES: Audience[] = [
       'Streaming canonical output and digest for bounded-memory pipelines.',
     ],
     shipped:
-      'canon 0.3.157 · canon-rs 0.1.13 · moxml-canon 0.1.4 · @moxml/canon 0.1.0.',
+      `canon ${VERSIONS.canon} · canon-rs ${VERSIONS.canonRs} · moxml-canon ${VERSIONS.canonPy} · @moxml/canon ${VERSIONS.canonTs}.`,
     useCases: ['multi-format', 'polyglot-parity', 'platform-ci'],
     proofs: [
       { label: 'canon canonical forms', href: '/docs/canon/canonical-forms' },

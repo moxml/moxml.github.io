@@ -75,10 +75,22 @@ const breadcrumbJsonLd = {
     <hr class="asterism" />
     <p> <a href="/blog">← More from the blog</a> · <a href="/docs">The docs</a> · <a href="/changelog">The changelog</a>
     </p>
+    <p class="release-data">
+      Current versions and coverage are generated from the pinned
+      <a href={SITE.githubConformance}>moxml/conformance</a> registry:
+      <a href="/docs/versions">Versions &amp; registry</a> ·
+      <a href="/docs/conformance/matrix">Conformance matrix</a> ·
+      <a href="/docs/standards-horizon">Standards horizon</a> ·
+      <a href="/canon/playground">canon playground</a>.
+    </p>
   </div>
 </BaseLayout>
 
 <style>
+  .release-data {
+    font-size: 0.82rem;
+    color: var(--color-ink-muted);
+  }
   .byline {
     margin-top: 1.4rem;
     font-family: var(--font-mono);

@@ -1,0 +1,67 @@
+---
+import BaseLayout from '~/components/BaseLayout.astro';
+import CanonPlayground from '~/components/CanonPlayground.vue';
+import { SITE, VERSIONS } from '~/data/site';
+---
+
+<BaseLayout
+  title="canon playground — verify preimages & diff documents"
+  description="Client-side canon playground over the published @moxml/canon WebAssembly bundle: verify JCS, C14N, RDFC-1.0, deterministic CBOR (COSE/C2PA), JWS (A2A/SCITT) and JWK preimage digests, inspect canonical output, and run structural, semantic and schema-overlaid document diffs."
+>
+  <section class="page-head">
+    <div class="wrap">
+      <nav class="crumb" aria-label="Breadcrumb">
+        <a href="/canon">canon</a> <span>/</span> <span aria-current="page">Playground</span>
+      </nav>
+      <p class="sec-label">canon · browser playground</p>
+      <h1 class="sec-title">Verify the <em>preimage</em>, inspect the <em>diff</em></h1>
+      <p class="sec-lede">
+        A live run of the <code>@moxml/canon</code> v{VERSIONS.canonTs} WebAssembly package
+        (canon-rs wasm): verify JCS, C14N, RDFC-1.0, deterministic CBOR (COSE/C2PA),
+        JWS (A2A/SCITT) and JWK preimage digests; inspect canonical output; and diff two
+        documents with structural, semantic and schema-overlaid results. Everything runs
+        locally on this page — no upload and no server call.
+      </p>
+      <div class="page-actions">
+        <a class="btn solid" href="/docs/canon/signing-and-verification">Signing &amp; verification guide</a>
+        <a class="btn" href="/docs/canon/compare-and-diff">Compare &amp; diff guide</a>
+        <a class="btn" href="/docs/versions">Versions &amp; registry</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" style="padding:2.5rem 0 4rem">
+    <div class="wrap">
+      <noscript>
+        <div class="callout warn">
+          <p>The canon playground runs in your browser with WebAssembly and needs JavaScript enabled.</p>
+        </div>
+      </noscript>
+      <div class="callout">
+        <p>
+          <strong>Pinned and client-side.</strong> The page loads the published
+          <code>@moxml/canon</code> v{VERSIONS.canonTs} package (pinned exactly in
+          <code>package.json</code>; wasm bundle version shown in the status bar) and performs no
+          network requests once the page is loaded. The canonicalization, digests and diffs are
+          computed in your browser by the same wasm bundle the runtime ships.
+        </p>
+        <p style="margin-top:0.5rem">
+          Known gaps in the published {VERSIONS.canonTs} wasm bundle (reported honestly in the UI): YAML and
+          TOML are refused (no freestanding yeptris/teptris wasm build); COSE, SCITT and A2A are
+          served through deterministic CBOR / JCS / JWS / JWK preimage primitives rather than
+          envelope parsers; and canon schema-aware diff (canon#545) is Ruby-only, so the demo
+          layers XSD / JSON Schema validation alongside the wasm structural and semantic diff.
+          See <a href={`${SITE.githubCanon}/issues/527`}>canon#527</a> (verify CLI) and
+          <a href="/docs/standards-horizon">the standards horizon</a> for coverage state.
+        </p>
+      </div>
+      <CanonPlayground client:only="vue" packageVersion={VERSIONS.canonTs} />
+      <p style="margin-top:1.5rem; font-size:0.84rem; color:var(--color-ink-muted)">
+        Related: <a href="/docs/canon/parity">cross-runtime parity matrix</a> ·
+        <a href="/docs/conformance/matrix">conformance matrix</a> ·
+        <a href="/playground">moxml XML/XPath/C14N/XSD playground</a> ·
+        <a href={SITE.canonFieldBoard}>field board</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

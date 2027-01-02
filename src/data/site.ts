@@ -1,3 +1,7 @@
+import { VERSIONS } from './generated/registry';
+
+export { VERSIONS };
+
 export const SITE = {
   name: 'moxml',
   title: 'moxml — one XML/HTML processing model for Ruby, Rust, Python and TypeScript',
@@ -26,22 +30,9 @@ export const SITE = {
   pypiCanon: 'https://pypi.org/project/moxml-canon/',
   githubCanonRefs: 'https://github.com/moxml/canon/tree/main/docs/_references',
   canonFieldBoard: 'https://github.com/moxml/canon/blob/main/docs/_references/field-board.adoc',
-} as const;
-
-export const VERSIONS = {
-  gem: '0.6.99',
-  gemDate: '2027-01-01',
-  rs: '0.1.30',
-  rsDate: '2027-01-01',
-  ts: '0.1.22',
-  tsDate: '2027-01-02',
-  py: '0.1.13',
-  pyDate: '2027-01-01',
-  canon: '0.3.157',
-  canonDate: '2026-12-31',
-  canonRs: '0.1.13',
-  canonPy: '0.1.4',
-  canonTs: '0.1.0',
+  canonConformanceMatrix: 'https://github.com/moxml/canon/blob/main/docs/_references/conformance-matrix.adoc',
+  canonParityMatrix: 'https://github.com/moxml/canon/blob/main/docs/_references/parity-matrix.adoc',
+  githubConformance: 'https://github.com/moxml/conformance',
 } as const;
 
 export interface NavEntry {
@@ -103,6 +94,20 @@ export const DOCS_NAV: DocsEntry[] = [
     section: 'Formats & standards',
   },
   {
+    href: '/docs/conformance/matrix',
+    label: 'Conformance matrix',
+    blurb: 'Every canon/moxml vector family, its case counts, operations and standards coverage.',
+    group: 'moxml',
+    section: 'Formats & standards',
+  },
+  {
+    href: '/docs/standards-horizon',
+    label: 'Standards horizon',
+    blurb: '2027 standards status, deadlines and corpus coverage, generated from the horizon registry.',
+    group: 'moxml',
+    section: 'Formats & standards',
+  },
+  {
     href: '/docs/capabilities',
     label: 'Capabilities',
     blurb: 'The cross-runtime capability matrix and the identity-corpus verdicts.',
@@ -159,6 +164,13 @@ export const DOCS_NAV: DocsEntry[] = [
     section: 'Architecture & tools',
   },
   {
+    href: '/docs/versions',
+    label: 'Versions & registry',
+    blurb: 'Runtime versions, release state, dependency pins and the corpus pin, generated from the version registry.',
+    group: 'moxml',
+    section: 'Architecture & tools',
+  },
+  {
     href: '/docs/canon',
     label: 'canon',
     blurb:
@@ -201,10 +213,24 @@ export const DOCS_NAV: DocsEntry[] = [
     group: 'canon',
   },
   {
+    href: '/canon/playground',
+    label: 'Playground & verifier',
+    blurb:
+      'Browser preimage verifier and semantic diff demo over the published @moxml/canon wasm bundle — client-side only.',
+    group: 'canon',
+  },
+  {
     href: '/docs/canon/runtimes',
     label: 'Canon runtimes',
     blurb:
       'Runtime and API parity: the Ruby gem, Rust crate, Python package, TypeScript bindings and C ABI — the parity matrix, including the gaps.',
+    group: 'canon',
+  },
+  {
+    href: '/docs/canon/parity',
+    label: 'Parity matrix',
+    blurb:
+      'The generated cross-runtime canon API parity matrix: every operation, option, symbol and gap.',
     group: 'canon',
   },
 ];

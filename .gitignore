@@ -3,3 +3,7 @@ dist/
 .astro/
 .DS_Store
 *.log
+
+# Pinned moxml/conformance snapshot includes upstream dist/ artifacts
+!data/conformance/dist/
+!data/conformance/dist/**

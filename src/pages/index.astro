@@ -233,11 +233,12 @@ const standards = CAPABILITY_GROUPS.map((group) => ({
         ))}
       </div>
       <div class="release-strip" style="margin-top:1.4rem">
-        <div class="release-item"><span class="tag">Ruby gem</span><strong>v{VERSIONS.gem}</strong><span class="date">{VERSIONS.gemDate}</span></div>
-        <div class="release-item"><span class="tag">Rust crate</span><strong>v{VERSIONS.rs}</strong><span class="date">{VERSIONS.rsDate}</span></div>
-        <div class="release-item"><span class="tag">Python package</span><strong>v{VERSIONS.py}</strong><span class="date">{VERSIONS.pyDate}</span></div>
-        <div class="release-item"><span class="tag">TypeScript package</span><strong>v{VERSIONS.ts}</strong><span class="date">{VERSIONS.tsDate}</span></div>
+        <div class="release-item"><span class="tag">Ruby gem</span><strong>v{VERSIONS.gem}</strong><span class="date">registry {VERSIONS.updated}</span></div>
+        <div class="release-item"><span class="tag">Rust crate</span><strong>v{VERSIONS.rs}</strong><span class="date">registry {VERSIONS.updated}</span></div>
+        <div class="release-item"><span class="tag">Python package</span><strong>v{VERSIONS.py}</strong><span class="date">registry {VERSIONS.updated}</span></div>
+        <div class="release-item"><span class="tag">TypeScript package</span><strong>v{VERSIONS.ts}</strong><span class="date">registry {VERSIONS.updated}</span></div>
       </div>
+      <p style="margin-top:0.7rem; font-size:0.82rem; color:var(--color-ink-muted)">Versions are generated from the pinned <a href="/docs/versions">moxml/conformance registry</a>.</p>
     </div>
   </section>
 

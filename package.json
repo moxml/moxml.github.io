@@ -12,7 +12,10 @@
     "check:conformance": "node scripts/site-conformance-check.mjs",
     "lint": "eslint .",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "generate:site": "node scripts/generate-site.mjs",
+    "check:generated": "node scripts/generate-site.mjs --check && node scripts/check-site-versions.mjs",
+    "sync:conformance": "node scripts/sync-conformance-snapshot.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
@@ -21,6 +24,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@moxml/canon": "0.1.1",
     "@moxml/moxml": "^0.1.14",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",

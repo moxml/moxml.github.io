@@ -26,7 +26,7 @@ canonical: every docs page links back to the source, and content facts
 - **Astro 7** — site framework, islands
 - **Vite 8** — bundled by Astro
 - **Tailwind 4** via `@tailwindcss/vite` — CSS-first config
-- **Vue 3** via `@astrojs/vue` — interactive islands only (`CodeTabs.vue`)
+- **Vue 3** via `@astrojs/vue` — interactive islands only (`CodeTabs.vue`, `Playground.vue`, `CanonPlayground.vue`)
 - **TypeScript** strict
 - **Vitest** — data-integrity tests (nav ↔ pages, versions, links)
 
@@ -39,6 +39,9 @@ npm run build             # production build to ./dist + NewsML feed
 npm run preview           # serve the built site
 npm run check             # astro check
 npm run check:conformance # Ribose property-site conformance baseline
+npm run check:generated   # snapshot digest + generated files + version-claim staleness
+npm run generate:site     # regenerate manifest-backed data and pages
+npm run sync:conformance  # refresh data/conformance snapshot (--ref <commit>)
 npm run lint              # eslint
 npm test                  # vitest run
 ```
@@ -47,9 +50,16 @@ npm test                  # vitest run
 
 ### Data is the source of truth for site chrome
 
-`src/data/site.ts` holds versions (`VERSIONS`), repo URLs (`SITE`), the top
-nav (`NAV`), and the docs nav (`DOCS_NAV`). Components import from it; never
-hardcode versions or nav links in pages. `test/site.spec.ts` verifies every
+`src/data/site.ts` holds repo URLs (`SITE`), the top nav (`NAV`), and the
+docs nav (`DOCS_NAV`). Versions (`VERSIONS`) are re-exported from
+`src/data/generated/registry.ts`, generated from the pinned
+`moxml/conformance` snapshot in `data/conformance/` (see
+`docs/site-data-pipeline.md`); never hardcode versions or nav links in pages.
+The generated pages (`/docs/versions`, `/docs/canon/parity`,
+`/docs/conformance/matrix`, `/docs/standards-horizon`) and
+`src/data/generated/*` are produced by `scripts/generate-site.mjs` — do not
+edit them by hand; `npm run check:generated` fails on stale output and on
+unregistered hand-typed version claims. `test/site.spec.ts` verifies every
 nav entry resolves to a page in `src/pages/` — keep that green when adding
 pages.
 
