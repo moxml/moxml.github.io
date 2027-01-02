@@ -1,16 +1,16 @@
 {
   "schema": "moxml-site-conformance-pin/1",
   "repo": "moxml/conformance",
-  "ref": "aade2712bc308649711f5a0f97ac466116ec7a2f",
+  "ref": "5e9aaffcba5206ee0a2a07b4a0b47e39165ceb76",
   "registry_updated": "2027-01-02",
-  "source": "https://github.com/moxml/conformance/tree/aade2712bc308649711f5a0f97ac466116ec7a2f",
+  "source": "https://github.com/moxml/conformance/tree/5e9aaffcba5206ee0a2a07b4a0b47e39165ceb76",
   "note": "Pinned moxml/conformance artifacts read by scripts/generate-site.mjs. Refresh with scripts/sync-conformance-snapshot.mjs and regenerate with npm run generate:site.",
   "files": {
     "corpus.json": "d169fac70775f257bdc1e43b3284185a6185f1e050c17c7122d0e408e94f0844",
-    "dist/parity-matrix.json": "4df5c7818c53a8b3e3140e93c9117a7d585b256eae3c370e670263cbb9b808c6",
-    "dist/pins.json": "e0492b03b652bdeefa7d0c125414ccc0bdf8357ba11945fd754d21f92567ef6a",
+    "dist/parity-matrix.json": "5988ca13c9d219912c77bebe9fe11c64f931f2a86a83cf0c857402dfcfaa2659",
+    "dist/pins.json": "c6e210b1264e372d1d54dc67a12a814e384c343936655ee97ef44bafcfcb564c",
     "registry/standards-horizon.coverage.json": "69a11c4d26240fceedc872668baa837568301ffe594fe6eac639c07ef8fadc48",
     "registry/standards-horizon.json": "d761b76b7ccddb77c95b926376c4227080e52e8894c4284fcf6b3867c6e4b18a",
-    "registry/versions.json": "5be30b6782754edbba27f3f51f92c06a0193d0c63b4583315cecc48a719d639c"
+    "registry/versions.json": "b1ca8de4cc449f02f367bb6badecc6bc608148d1f7c039fb190dd0efe33bb3db"
   }
 }
