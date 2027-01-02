@@ -66,11 +66,11 @@
       "consumer_repo": "moxml/canon",
       "dependency": "moxml-ruby",
       "dependency_package": "moxml",
-      "dependency_version": "0.6.98",
+      "dependency_version": "0.6.99",
       "kind": "gemspec-dependency",
       "policy": "range-satisfied-by-current",
       "file": "canon.gemspec",
-      "snippet": "spec.add_dependency \"moxml\", \"~> 0.6.98\""
+      "snippet": "spec.add_dependency \"moxml\", \"~> 0.6.99\""
     },
     {
       "id": "canon-rs-leptris",

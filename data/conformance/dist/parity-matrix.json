@@ -1091,9 +1091,11 @@
       "name": "CBOR-LD 1.0 encode/decode",
       "runtimes": {
         "python": {
-          "note": "no CBOR-LD wrapper on the Python surface yet",
-          "ref": "moxml/canon#528",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "cborld_encode",
+            "cborld_decode"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -1124,9 +1126,11 @@
           ]
         },
         "typescript": {
-          "note": "the wasm face exports cborld_encode and cborld_decode; no TypeScript wrapper yet",
-          "ref": "moxml/canon#528",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "cborldEncode",
+            "cborldDecode"
+          ]
         }
       },
       "summary": "CBOR-LD 1.0 encode/decode over JSON-LD with registry entries, offline contexts and the URL/XSD/multibase codecs"
@@ -1204,8 +1208,31 @@
       "name": "COSE_Sign1, C2PA and SCITT preimages",
       "runtimes": {
         "python": {
-          "ref": "moxml/canon-py#23",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "cose_sig_structure",
+            "cose_protected_header_encode",
+            "cose_sign1_create",
+            "cose_sign1_verify",
+            "cose_sign1_verify_detached",
+            "c2pa_claim_cbor",
+            "c2pa_claim_digest",
+            "c2pa_sig_structure",
+            "c2pa_sign_claim",
+            "c2pa_verify_claim",
+            "scitt_inclusion_proof_content",
+            "scitt_consistency_proof_content",
+            "scitt_signed_statement_sig_structure",
+            "scitt_signed_statement",
+            "scitt_verify_signed_statement",
+            "scitt_verify_signed_statement_detached",
+            "scitt_inclusion_receipt_sig_structure",
+            "scitt_consistency_receipt_sig_structure",
+            "scitt_inclusion_receipt",
+            "scitt_consistency_receipt",
+            "scitt_verify_receipt",
+            "scitt_verify_receipt_detached"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -1289,8 +1316,31 @@
           ]
         },
         "typescript": {
-          "ref": "moxml/canon-ts#21",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "coseSigStructure",
+            "coseProtectedHeaderEncode",
+            "coseSign1Create",
+            "coseSign1Verify",
+            "coseSign1VerifyDetached",
+            "c2paClaimCbor",
+            "c2paClaimDigest",
+            "c2paSigStructure",
+            "c2paSignClaim",
+            "c2paVerifyClaim",
+            "scittInclusionProofContent",
+            "scittConsistencyProofContent",
+            "scittSignedStatementSigStructure",
+            "scittSignedStatement",
+            "scittVerifySignedStatement",
+            "scittVerifySignedStatementDetached",
+            "scittInclusionReceiptSigStructure",
+            "scittConsistencyReceiptSigStructure",
+            "scittInclusionReceipt",
+            "scittConsistencyReceipt",
+            "scittVerifyReceipt",
+            "scittVerifyReceiptDetached"
+          ]
         }
       },
       "summary": "Deterministic-CBOR COSE_Sign1, C2PA 2.2 claim preimages and SCITT (RFC 9942/9943) Signed Statements and receipts with a pluggable signing backend"
@@ -1300,8 +1350,15 @@
       "name": "Data Integrity proof preimages (eddsa-jcs/rdfc, ML-DSA/SLH-DSA)",
       "runtimes": {
         "python": {
-          "ref": "moxml/canon-py#23",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "data_integrity_proof_configuration",
+            "data_integrity_transformed_document",
+            "data_integrity_hash_data",
+            "data_integrity_hash_data_hex",
+            "data_integrity_create_proof",
+            "data_integrity_verify_proof"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -1343,8 +1400,15 @@
           ]
         },
         "typescript": {
-          "ref": "moxml/canon-ts#21",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "dataIntegrityProofConfiguration",
+            "dataIntegrityTransformedDocument",
+            "dataIntegrityHashData",
+            "dataIntegrityHashDataHex",
+            "dataIntegrityCreateProof",
+            "dataIntegrityVerifyProof"
+          ]
         }
       },
       "summary": "W3C Data Integrity 1.1 proof configuration, transformed document and hashData preimages for eddsa-jcs-2022, eddsa-rdfc-2022, ML-DSA and SLH-DSA suites (JCS and RDFC-1.0, SHA-256/384/512)"
@@ -1354,8 +1418,28 @@
       "name": "Agent-payload signing preimages (JWS, A2A receipts, PQ delegation)",
       "runtimes": {
         "python": {
-          "ref": "moxml/canon-py#23",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "jws_encode_protected_header",
+            "jws_decode_protected_header",
+            "jws_sign",
+            "jws_sign_bytes",
+            "jws_verify",
+            "jws_verify_bytes",
+            "agent_card_canonical_payload",
+            "agent_card_sign",
+            "agent_card_verify",
+            "signed_receipt_content_id",
+            "signed_receipt_signature_preimage",
+            "signed_receipt_sign",
+            "signed_receipt_verify",
+            "pq_delegation_canonical_bytes",
+            "pq_delegation_preimage",
+            "pq_delegation_preimage_hex",
+            "pq_delegation_composite_kid",
+            "pq_delegation_sign",
+            "pq_delegation_verify"
+          ]
         },
         "ruby": {
           "status": "shipped",
@@ -1421,8 +1505,30 @@
           ]
         },
         "typescript": {
-          "ref": "moxml/canon-ts#21",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "jwsEncodeProtectedHeader",
+            "jwsDecodeProtectedHeader",
+            "jwsSigningInput",
+            "jwsSigningInputBytes",
+            "jwsSign",
+            "jwsSignBytes",
+            "jwsVerify",
+            "jwsVerifyBytes",
+            "agentCardCanonicalPayload",
+            "agentCardSign",
+            "agentCardVerify",
+            "signedReceiptContentId",
+            "signedReceiptSignaturePreimage",
+            "signedReceiptSign",
+            "signedReceiptVerify",
+            "pqDelegationCanonicalBytes",
+            "pqDelegationPreimage",
+            "pqDelegationPreimageHex",
+            "pqDelegationCompositeKid",
+            "pqDelegationSign",
+            "pqDelegationVerify"
+          ]
         }
       },
       "summary": "RFC 7515 JWS signing inputs, A2A Agent Card and signed-receipt envelopes, and the draft-durga-pquip PQ hybrid delegation preimage (PQ-AGENTIC-DELEGATION-V1, SHAKE256 composite kid)"
@@ -1724,14 +1830,14 @@
       "name": "Python canon-py",
       "package": "moxml-canon",
       "repo": "moxml/canon-py",
-      "version": "0.1.5"
+      "version": "0.1.6"
     },
     "ruby": {
       "check": "spec/canon/parity_matrix_spec.rb",
       "name": "Ruby canon",
       "package": "canon",
       "repo": "moxml/canon",
-      "version": "0.3.161"
+      "version": "0.3.162"
     },
     "rust": {
       "check": "tests/parity_surface.rs",
@@ -1745,7 +1851,7 @@
       "name": "TypeScript canon-ts",
       "package": "@moxml/canon",
       "repo": "moxml/canon-ts",
-      "version": "0.1.1"
+      "version": "0.1.2"
     }
   },
   "schema_version": 1
