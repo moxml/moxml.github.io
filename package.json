@@ -24,7 +24,7 @@
     "@fontsource-variable/bricolage-grotesque": "^5.3.2",
     "@fontsource/ibm-plex-mono": "^5.2.5",
     "@fontsource/ibm-plex-sans": "^5.2.5",
-    "@moxml/canon": "0.1.2",
+    "@moxml/canon": "0.4.0",
     "@moxml/moxml": "^0.1.14",
     "@tailwindcss/vite": "^4.3.5",
     "astro": "^7.4.14",

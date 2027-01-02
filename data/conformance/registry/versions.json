@@ -299,8 +299,8 @@
       "repo": "moxml/canon",
       "package": { "registry": "rubygems", "name": "canon" },
       "version": "0.4.0",
-      "released_status": "behind",
-      "released_version": "0.3.163",
+      "released_status": "current",
+      "released_version": "0.4.0",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "lib/canon/version.rb", "field": "ruby-version-constant" }]
     },
@@ -312,8 +312,8 @@
       "repo": "moxml/canon-rs",
       "package": { "registry": "crates.io", "name": "canon-rs" },
       "version": "0.4.0",
-      "released_status": "behind",
-      "released_version": "0.1.16",
+      "released_status": "current",
+      "released_version": "0.4.0",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
     },
@@ -353,8 +353,8 @@
       "repo": "moxml/canon-py",
       "package": { "registry": "pypi", "name": "moxml-canon" },
       "version": "0.4.0",
-      "released_status": "behind",
-      "released_version": "0.1.6",
+      "released_status": "current",
+      "released_version": "0.4.0",
       "corpus_tag": "v0.1.0",
       "manifests": [
         { "path": "Cargo.toml", "field": "cargo-package-version" },
@@ -369,8 +369,8 @@
       "repo": "moxml/canon-ts",
       "package": { "registry": "npm", "name": "@moxml/canon" },
       "version": "0.4.0",
-      "released_status": "behind",
-      "released_version": "0.1.2",
+      "released_status": "current",
+      "released_version": "0.4.0",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "package.json", "field": "package-json-version" }]
     }
