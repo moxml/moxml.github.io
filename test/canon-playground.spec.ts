@@ -336,23 +336,30 @@ describe('document diff and schema overlay', () => {
     expect(withSchema.message).toMatch(/HTML/);
   });
 
-  it('YAML and TOML are refused by the published wasm bundle with the exact package error', async () => {
-    for (const [id, format, engine] of [
-      ['yaml-invoice', 'yaml', 'yeptris'],
-      ['toml-invoice', 'toml', 'teptris'],
-    ] as const) {
-      const sample = DIFF_SAMPLES.find((item) => item.id === id)!;
-      const result = await runDocumentDiff(diffRequest(sample));
-      expect(result.wasmSupported).toBe(false);
-      expect(result.structural).toBeNull();
-      expect(result.semantic).toBeNull();
-      expect(result.error).toMatch(
-        new RegExp(`Unsupported format: ${format} is not available in the wasm bundle`, 'i'),
-      );
-      expect(result.error).toContain(engine);
-      expect(result.schema.applied).toBe(false);
-      expect(result.notes.join(' ')).toMatch(/refus/i);
-    }
+  it('YAML is refused by the published wasm bundle with the exact package error', async () => {
+    const sample = DIFF_SAMPLES.find((item) => item.id === 'yaml-invoice')!;
+    const result = await runDocumentDiff(diffRequest(sample));
+    expect(result.wasmSupported).toBe(false);
+    expect(result.structural).toBeNull();
+    expect(result.semantic).toBeNull();
+    expect(result.error).toMatch(
+      /Unsupported format: yaml is not available in the wasm bundle/i,
+    );
+    expect(result.error).toContain('yeptris');
+    expect(result.schema.applied).toBe(false);
+    expect(result.notes.join(' ')).toMatch(/refus/i);
+  });
+
+  it('TOML invoice: structural and semantic diff run in the published wasm bundle', async () => {
+    const sample = DIFF_SAMPLES.find((item) => item.id === 'toml-invoice')!;
+    const result = await runDocumentDiff(diffRequest(sample));
+    expect(result.wasmSupported).toBe(true);
+    expect(result.error).toBeNull();
+    expect(result.structural).not.toBeNull();
+    expect(result.structural?.equivalent).toBe(false);
+    expect(result.structural!.differences.length).toBeGreaterThan(0);
+    expect(result.semantic).not.toBeNull();
+    expect(result.schema.applied).toBe(false);
   });
 
   it('structural-only diff leaves the semantic result null', async () => {

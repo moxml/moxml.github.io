@@ -476,11 +476,11 @@ export const DIFF_SAMPLES: DiffSample[] = [
   {
     id: 'toml-invoice',
     format: 'toml',
-    label: 'TOML invoice (refused in the published wasm bundle)',
+    label: 'TOML invoice (diff in the wasm bundle)',
     profile: 'default',
     first: TOML_INVOICE_A,
     second: TOML_INVOICE_B,
-    note: 'TOML is refused by the published @moxml/canon wasm bundle (no freestanding teptris build); the demo shows the exact package error.',
+    note: 'TOML structural and semantic diff run in the @moxml/canon wasm bundle.',
   },
 ];
 

@@ -46,8 +46,8 @@ import { SITE, VERSIONS } from '~/data/site';
           computed in your browser by the same wasm bundle the runtime ships.
         </p>
         <p style="margin-top:0.5rem">
-          Known gaps in the published {VERSIONS.canonTs} wasm bundle (reported honestly in the UI): YAML and
-          TOML are refused (no freestanding yeptris/teptris wasm build); COSE, SCITT and A2A are
+          Known gaps in the published {VERSIONS.canonTs} wasm bundle (reported honestly in the UI): YAML
+          is refused (no freestanding yeptris wasm build), while TOML diff runs in the bundle; COSE, SCITT and A2A are
           served through deterministic CBOR / JCS / JWS / JWK preimage primitives rather than
           envelope parsers; and canon schema-aware diff (canon#545) is Ruby-only, so the demo
           layers XSD / JSON Schema validation alongside the wasm structural and semantic diff.

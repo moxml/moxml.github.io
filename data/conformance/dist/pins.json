@@ -70,7 +70,7 @@
       "kind": "gemspec-dependency",
       "policy": "range-satisfied-by-current",
       "file": "canon.gemspec",
-      "snippet": "spec.add_dependency \"moxml\", \"~> 0.7.1\""
+      "snippet": "spec.add_dependency \"moxml\", \"~> 0.7\""
     },
     {
       "id": "canon-rs-leptris",
