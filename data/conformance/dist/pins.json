@@ -18,11 +18,11 @@
       "consumer_repo": "moxml/canon-py",
       "dependency": "canon-rs",
       "dependency_package": "canon-rs",
-      "dependency_version": "0.1.15",
+      "dependency_version": "0.1.16",
       "kind": "cargo-dependency",
       "policy": "exact-current",
       "file": "Cargo.toml",
-      "snippet": "canon-rs = \"0.1.15\""
+      "snippet": "canon-rs = \"0.1.16\""
     },
     {
       "id": "canon-ts-canon-rs",
@@ -30,11 +30,11 @@
       "consumer_repo": "moxml/canon-ts",
       "dependency": "canon-rs",
       "dependency_package": "canon-rs",
-      "dependency_version": "0.1.15",
+      "dependency_version": "0.1.16",
       "kind": "wasm-release",
       "policy": "exact-current",
       "file": "scripts/fetch-wasm.sh",
-      "snippet": "CANON_RS_RELEASE=v0.1.15"
+      "snippet": "CANON_RS_RELEASE=v0.1.16"
     },
     {
       "id": "canon-leptris",
@@ -66,11 +66,11 @@
       "consumer_repo": "moxml/canon",
       "dependency": "moxml-ruby",
       "dependency_package": "moxml",
-      "dependency_version": "0.6.99",
+      "dependency_version": "0.6.103",
       "kind": "gemspec-dependency",
       "policy": "range-satisfied-by-current",
       "file": "canon.gemspec",
-      "snippet": "spec.add_dependency \"moxml\", \"~> 0.6.99\""
+      "snippet": "spec.add_dependency \"moxml\", \"~> 0.6.103\""
     },
     {
       "id": "canon-rs-leptris",
@@ -102,11 +102,11 @@
       "consumer_repo": "moxml/canon-rs",
       "dependency": "teptris-rs",
       "dependency_package": "teptris",
-      "dependency_version": "0.4.12",
+      "dependency_version": "0.4.13",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "teptris = \"0.4.12\""
+      "snippet": "teptris = \"0.4.13\""
     },
     {
       "id": "moxml-rs-leptris",
@@ -138,11 +138,11 @@
       "consumer_repo": "moxml/moxml-rs",
       "dependency": "teptris-rs",
       "dependency_package": "teptris",
-      "dependency_version": "0.4.12",
+      "dependency_version": "0.4.13",
       "kind": "cargo-dependency",
       "policy": "range-satisfied-by-current",
       "file": "Cargo.toml",
-      "snippet": "teptris = \"0.4.12\""
+      "snippet": "teptris = \"0.4.13\""
     },
     {
       "id": "moxml-ruby-yeptris",
