@@ -298,9 +298,9 @@
       "language": "ruby",
       "repo": "moxml/canon",
       "package": { "registry": "rubygems", "name": "canon" },
-      "version": "0.4.0",
+      "version": "0.4.1",
       "released_status": "current",
-      "released_version": "0.4.0",
+      "released_version": "0.4.1",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "lib/canon/version.rb", "field": "ruby-version-constant" }]
     },
@@ -312,8 +312,8 @@
       "repo": "moxml/canon-rs",
       "package": { "registry": "crates.io", "name": "canon-rs" },
       "version": "0.4.1",
-      "released_status": "behind",
-      "released_version": "0.4.0",
+      "released_status": "current",
+      "released_version": "0.4.1",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "Cargo.toml", "field": "cargo-package-version" }]
     },
@@ -343,7 +343,7 @@
       "released_version": null,
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "canon-wasi/Cargo.toml", "field": "cargo-package-version" }],
-      "notes": "WASI build of the canon-rs static library; tracks the canon-rs 0.4.0 release line."
+      "notes": "WASI build of the canon-rs static library; tracks the canon-rs 0.4.1 release line."
     },
     {
       "id": "canon-py",
@@ -353,8 +353,8 @@
       "repo": "moxml/canon-py",
       "package": { "registry": "pypi", "name": "moxml-canon" },
       "version": "0.4.1",
-      "released_status": "behind",
-      "released_version": "0.4.0",
+      "released_status": "current",
+      "released_version": "0.4.1",
       "corpus_tag": "v0.1.0",
       "manifests": [
         { "path": "Cargo.toml", "field": "cargo-package-version" },
@@ -369,8 +369,8 @@
       "repo": "moxml/canon-ts",
       "package": { "registry": "npm", "name": "@moxml/canon" },
       "version": "0.4.1",
-      "released_status": "behind",
-      "released_version": "0.4.0",
+      "released_status": "current",
+      "released_version": "0.4.1",
       "corpus_tag": "v0.1.0",
       "manifests": [{ "path": "package.json", "field": "package-json-version" }]
     }
@@ -417,7 +417,8 @@
       "dependency": "moxml-ruby",
       "kind": "gemspec-dependency",
       "policy": "range-satisfied-by-current",
-      "file": "canon.gemspec"
+      "file": "canon.gemspec",
+      "constraint": "~> 0.7"
     },
     {
       "id": "canon-rs-leptris",

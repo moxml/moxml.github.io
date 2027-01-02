@@ -486,8 +486,8 @@ export const DIFF_FORMATS: DiffFormatInfo[] = [
   {
     id: 'toml',
     label: 'TOML',
-    wasmSupported: false,
-    note: 'Refused in the published @moxml/canon wasm bundle: the teptris TOML engine has no freestanding wasm build.',
+    wasmSupported: true,
+    note: 'TOML structural and semantic diff run in the @moxml/canon wasm bundle.',
   },
 ];
 
@@ -758,7 +758,7 @@ export async function runDocumentDiff(request: DiffRequest): Promise<DiffRun> {
   if (info && !info.wasmSupported) {
     notes.push(info.note);
     notes.push(
-      'The published @moxml/canon wasm bundle refuses YAML and TOML (no freestanding yeptris/teptris build); use the Ruby, Rust or Python canon runtime for those formats.',
+      'The published @moxml/canon wasm bundle refuses YAML (no freestanding yeptris build); use the Ruby, Rust or Python canon runtime for YAML.',
     );
   }
   notes.push(
