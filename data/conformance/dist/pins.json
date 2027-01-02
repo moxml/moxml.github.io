@@ -18,11 +18,11 @@
       "consumer_repo": "moxml/canon-py",
       "dependency": "canon-rs",
       "dependency_package": "canon-rs",
-      "dependency_version": "0.4.0",
+      "dependency_version": "0.4.1",
       "kind": "cargo-dependency",
       "policy": "exact-current",
       "file": "Cargo.toml",
-      "snippet": "canon-rs = \"0.4.0\""
+      "snippet": "canon-rs = \"0.4.1\""
     },
     {
       "id": "canon-ts-canon-rs",
@@ -30,11 +30,11 @@
       "consumer_repo": "moxml/canon-ts",
       "dependency": "canon-rs",
       "dependency_package": "canon-rs",
-      "dependency_version": "0.4.0",
+      "dependency_version": "0.4.1",
       "kind": "wasm-release",
       "policy": "exact-current",
       "file": "scripts/fetch-wasm.sh",
-      "snippet": "CANON_RS_RELEASE=v0.4.0"
+      "snippet": "CANON_RS_RELEASE=v0.4.1"
     },
     {
       "id": "canon-leptris",
@@ -66,11 +66,11 @@
       "consumer_repo": "moxml/canon",
       "dependency": "moxml-ruby",
       "dependency_package": "moxml",
-      "dependency_version": "0.7.0",
+      "dependency_version": "0.7.1",
       "kind": "gemspec-dependency",
       "policy": "range-satisfied-by-current",
       "file": "canon.gemspec",
-      "snippet": "spec.add_dependency \"moxml\", \"~> 0.7.0\""
+      "snippet": "spec.add_dependency \"moxml\", \"~> 0.7.1\""
     },
     {
       "id": "canon-rs-leptris",

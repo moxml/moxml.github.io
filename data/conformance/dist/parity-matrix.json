@@ -1029,8 +1029,16 @@
           ]
         },
         "typescript": {
-          "ref": "moxml/canon#444",
-          "status": "planned"
+          "status": "shipped",
+          "symbols": [
+            "canonicalForm",
+            "canonicalBytes",
+            "canonicalDigest",
+            "equivalent",
+            "diff",
+            "patchGenerate",
+            "patchApply"
+          ]
         }
       },
       "summary": "TOML 1.1 canonical form, digest, equivalence, diff and patch"
@@ -1830,7 +1838,7 @@
       "name": "Python canon-py",
       "package": "moxml-canon",
       "repo": "moxml/canon-py",
-      "version": "0.4.0"
+      "version": "0.4.1"
     },
     "ruby": {
       "check": "spec/canon/parity_matrix_spec.rb",
@@ -1844,14 +1852,14 @@
       "name": "Rust canon-rs",
       "package": "canon-rs",
       "repo": "moxml/canon-rs",
-      "version": "0.4.0"
+      "version": "0.4.1"
     },
     "typescript": {
       "check": "test/parity.test.mjs",
       "name": "TypeScript canon-ts",
       "package": "@moxml/canon",
       "repo": "moxml/canon-ts",
-      "version": "0.4.0"
+      "version": "0.4.1"
     }
   },
   "schema_version": 1
