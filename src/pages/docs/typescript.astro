@@ -34,6 +34,7 @@ console.log(doc.toXml());`} />
       <li><code>canonicalizeXml(xml)</code> / <code>canonicalDigestXml(xml)</code> — inclusive C14N and the lowercase SHA-256 canonical digest (the moxml-rs model faces).</li>
       <li>An engine-family interface: <code>leptris</code>, <code>yeptris</code> and <code>teptris</code> bindings are re-exported, with <code>parseJson</code>/<code>serializeJson</code>, <code>parseYaml</code>/<code>parseYamlAll</code>/<code>serializeYaml</code> and <code>parseToml</code>/<code>serializeToml</code> helpers.</li>
       <li><code>parseHtml(html)</code> — WHATWG HTML parsing through the engine tier; <code>compileXsd(schema)</code> + <code>Schema.validate(doc)</code> — XSD validation.</li>
+      <li><code>Stylesheet.compile</code> / <code>applyToString</code> / <code>applyTo</code> and <code>xsltTransform</code> — XSLT 1.0–3.0 on the wasm engine tier with top-level params, transform-scoped extension functions, streaming (<code>streamToString</code>/<code>streamToSink</code>) and schema-aware compile/<code>validateSource</code>.</li>
       <li>The harmonization faces mirrored from the Rust implementation.</li>
     </ul>
 
